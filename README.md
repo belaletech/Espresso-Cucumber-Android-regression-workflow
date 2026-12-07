@@ -437,6 +437,7 @@ Full regression on 2026-12-07: **Go with known issues**. See [reports/regression
 |---|---|
 | Way 1, local emulator | Tested: demo cucumber 4.x and 7.x 8 tests (7 pass, 1 fail on purpose), plain Espresso 4 pass; README tested from a fresh clone |
 | Way 2, physical phone | Not tested (no phone connected) |
-| Way 3, TestMu AI REST API | Tested: all filter checks pass on 4.x and 7.x; emulator selection blocked (no device found) |
+| Way 3, TestMu AI REST API | Tested: all filter checks pass on 4.x and 7.x; emulator selection blocked (no device found), so emulators are not verified |
 | Way 4, HyperExecute | Tested: autosplit, tag shards, class shards and reports pass |
-| Counts (119 checks) | 101 Pass, 1 Fail (test input), 5 Known issue, 3 Info, 6 Blocked, 3 Not tested |
+| Counts (119 checks) | 102 Pass, 1 Fail, 4 Known issue, 3 Info, 6 Blocked, 3 Not tested |
+| The 1 Fail | F06: a tag filter added inside a custom runner is ignored on TestMu AI. Workaround: put `not @Ignore` in the tags |

@@ -4,7 +4,7 @@ Made from `results.csv` by `scripts/make-report.py`. Raw proof is in `evidence/r
 
 ## Verdict
 
-**Go with known issues.** No A, B, E or report-count check failed. Small failures: D02; Known issues: L12, L16, F06, F08-4x, F09-4x; Blocked: A18-4x, A18-7x, D12, D14, F02, F10.
+**Go with known issues.** No A, B, E or report-count check failed. Product bugs with a workaround: F06; Known issues: L12, L16, F08-4x, F09-4x; Blocked: A18-4x, A18-7x, D12, D14, F02, F10. Emulators are not verified.
 
 ## Summary counts
 
@@ -15,10 +15,10 @@ Made from `results.csv` by `scripts/make-report.py`. Raw proof is in `evidence/r
 | A. Filters, REST API | 34 | 0 | 0 | 0 | 2 | 0 | 36 |
 | B. HyperExecute | 10 | 0 | 0 | 1 | 0 | 0 | 11 |
 | C. Reports | 11 | 0 | 0 | 0 | 0 | 0 | 11 |
-| D. Wrong input | 12 | 1 | 0 | 0 | 2 | 0 | 15 |
+| D. Wrong input | 13 | 0 | 0 | 0 | 2 | 0 | 15 |
 | E. Old features | 5 | 0 | 0 | 2 | 0 | 0 | 7 |
-| F. Known risks | 6 | 0 | 3 | 0 | 2 | 2 | 13 |
-| **All** | **101** | **1** | **5** | **3** | **6** | **3** | **119** |
+| F. Known risks | 6 | 1 | 2 | 0 | 2 | 2 | 13 |
+| **All** | **102** | **1** | **4** | **3** | **6** | **3** | **119** |
 
 ## Scope
 
@@ -34,6 +34,7 @@ Made from `results.csv` by `scripts/make-report.py`. Raw proof is in `evidence/r
 
 ## Bugs
 
+- **A tag filter set inside a custom runner is ignored on TestMu AI (F06).** A cucumber-android 4.x runner that adds "~@Ignore" itself gives 3 tests locally but 4 on TestMu AI ("Ignored item" also runs), on the REST API (builds 32827679, 32827945) and on HyperExecute (job f12a985c). The device log shows that TestMu AI starts each scenario by name (cucumberAndroidTestClass=Checkout#Ignored item), so the runner's tags=@smoke--~@Ignore has no effect. Workaround: put "not @Ignore" in the request tags (F07 = 3).
 - **Build errors give no reason through the API.** REST builds that end with status error (D12, D14, F10) show no remark in the builds, sessions or report APIs. The report API only says "no tests found for this build". The documented messages ("No tests found", "Cucumber could not start", the comma/hash message) cannot be read without the dashboard.
 - **HyperExecute hides the real cause for cucumber-android 4.x.** F09-4x: the CLI says "Cucumber could not start ... Please check the tags expression, the feature paths and the name regular expression. Cause: java.lang.Exception:" with an empty cause. The real cause is "Duplicate scenario name 'Same name' in feature 'Duplicate names'" (seen locally). The 4.x message starts with a line break, so it is cut off, and the hint points to the wrong thing.
 - **HyperExecute job error with an empty remark.** B07-7x: a 4.x-style shard value ("@smoke--@HH--@FI") on a 7.x suite ends with "Job error!", Status ERROR and an empty Remark, so the user gets no reason.
@@ -42,7 +43,6 @@ Made from `results.csv` by `scripts/make-report.py`. Raw proof is in `evidence/r
 
 ## Known issues
 
-- **Custom runner tag filter is not applied on TestMu AI (F06).** A cucumber-android 4.x runner that adds "~@Ignore" itself gives 3 tests locally but 4 on TestMu AI ("Ignored item" also runs). Same on rerun. Use "not @Ignore" in cucumberOptions instead (F07 = 3).
 - **cucumber-android 4.x does not allow duplicate scenario names (F08-4x, F09-4x, L16).** 4.x stops before any test runs. 7.x runs both scenarios ("Same name 1", "Same name 2").
 - **cucumber-android 4.x on local adb runs: no spaces in tags (L12).** "@smoke and not @Ignore" fails locally with "Not a file or directory: /Ignore". Use "@smoke--~@Ignore". Not a TestMu AI problem: the same tags work there (S1, A03-4x).
 
@@ -56,6 +56,7 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 - **Duplicate scenario names.** Not mentioned. 4.x refuses them, 7.x runs them as "Same name 1" and "Same name 2".
 - **Runner-level @Ignore.** Not mentioned. The page says custom runners are supported, but a tag filter added by the runner is not applied (F06).
 - **How to select an emulator.** The Espresso Cucumber page lists "Virtual devices (Android emulators) | Yes" but shows no request for it. Only the Getting Started page shows "isVirtualDevice": true, and that returned "no device found" (A18).
+- **One build per device.** Not mentioned. A REST request with 2 devices returns 2 build IDs, one per device (A17).
 
 ## Not tested and blocked
 
@@ -74,7 +75,8 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 ## Notes about this run
 
 - Batch A1 was run twice. In the first try, 12 builds started in the same second and our run.sh wrote their request files to the same name, so some builds got another check's options. Those results were thrown away (kept in evidence/regression/invalid-batch-A1/). run.sh now uses unique file names, and every result was checked against the build name on TestMu AI.
-- D02 is marked Fail, but it is a test-input problem, not a product bug: "0000000" is 0, and the API correctly answers HTTP 400 "build_id must be a positive number". An unknown positive ID gives the expected 404.
+- D02 first used the input "0000000" and got HTTP 400 "build_id must be a positive number" (correct, because 0 is not a valid ID). The input was corrected to an unknown positive build ID (99999999): HTTP 404, as expected.
+- Jira drafts with logs for 5 bugs and 1 docs task are kept locally in evidence/jira/ (not in Git).
 - With 2 devices the REST API makes one build per device (A17). run.sh --wait now waits for all of them.
 
 ## Local runs
@@ -193,7 +195,7 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 | ID | Check | Expected | Actual | Status | Build / Job ID |
 |---|---|---|---|---|---|
 | D01 | Any script with wrong LT_ACCESS_KEY | HTTP 401; key not printed anywhere | HTTP 401 (one request with a fake key); key not printed or saved | Pass | 32823187 |
-| D02 | scripts/report.sh --build 0000000 | HTTP 404 | HTTP 400 {"message":"build_id must be a positive number"} (same on rerun) | Fail | 0000000 |
+| D02 | testmu-api/report.sh --build 99999999 (unknown positive build ID; corrected input) | HTTP 404 | HTTP 404 {"message":"Either resource not found or already deleted","status":"failed"} | Pass | 99999999 |
 | D03 | scripts/report.sh --build <id> --test-id NOT_IN_BUILD | HTTP 404 | HTTP 404 | Pass | 32823187 |
 | D04 | run.sh with espresso-plain APK as --suite + --tags | Build rejected: [INVALID_TEST_SUITE_APP_ID] | HTTP 200 with status Failed, buildId empty: [INVALID_TEST_SUITE_APP_ID] cucumberOptions needs a test suite built with cucumber-android, but the test suite lt://APP1016044391796652342751674 has no cucumber-android runner. Please remove cucumberOptions or upload a cucumber-android test suite | Pass | none (no build) |
 | D05 | run.sh --plugins pdf | HTTP 400 validation error | HTTP 400: invalid cucumberOptions plugin "pdf". Allowed values are json, junit, html | Pass | none |
@@ -229,7 +231,7 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 | F03 | Retries of Intentional failure | Report shows last attempt = fail | retries 1: 2 attempts of Intentional failure, both failed (sessions ...982065UIM at 15:10:54, ...018932GQE at 15:11:04); report XML has 1 testcase, failed | Pass | 32827673 |
 | F04 | Feature path format differs: 4.x 'features/x.feature', 7.x '/features/x.feature' | features filter works for both versions | features=["features/login.feature"] gives 2 tests and ["features/checkout.feature:4"] gives 1 test on both 4.x and 7.x | Pass | 32827403; 32827407; 32827411; 32827421 |
 | F05 | Reports in dashboard | Not shown yet; API only | Dashboard not checked in this run (API only). Docs say: Cucumber reports are available through the API; the dashboard does not show them yet | Not tested |  |
-| F06 | F1 APK (custom runner adds ~@Ignore), REST, tags="@smoke" | 3 tests = the runner filter works (Pass); 4 = @Ignore scenarios also run (Known issue) | 4 tests: Login valid, Login invalid, Checkout item, Ignored item; all passed. Same on rerun (32827945). The runner's own ~@Ignore filter is not applied on TestMu AI (locally the same APK gives 3, see L15) | Known issue | 32827679; rerun 32827945 |
+| F06 | F1 APK (custom runner adds ~@Ignore), REST, tags="@smoke" | 3 tests = the runner filter works (Pass); 4 = @Ignore scenarios also run (Known issue) | 4 tests: Login valid, Login invalid, Checkout item, Ignored item; all passed. Same on rerun (32827945) and on HyperExecute (job f12a985c-53a8-49ff-81de-0b834cb9a135, 4 tests). The runner's own ~@Ignore filter is not applied on TestMu AI (locally the same APK gives 3, see L15) | Fail | 32827679; rerun 32827945; HyperExecute job f12a985c-53a8-49ff-81de-0b834cb9a135 |
 | F07 | F1 APK, REST, tags="@smoke and not @Ignore" | 3 tests, all pass | 3 tests: Checkout item passed; Login invalid passed; Login valid passed ({'Pixel 8 14': 3}); build status passed | Pass | 32827689 |
 | F08-4x | F2 APK 4.x (two scenarios named "Same name"), REST, tags="@dup" | 2 tests, both pass (else save the exact error; Known issue) | Build status error, 0 tests; same on rerun (32827947). Local run of the same APK: initializationError java.lang.Exception: Duplicate scenario name 'Same name' in feature 'Duplicate names' | Known issue | 32827681; rerun 32827947 |
 | F08-7x | F2 APK 7.x, REST, tags="@dup" | 2 tests, both pass (else save the exact error; Known issue) | 2 tests: Same name passed x2 ({'Pixel 8 14': 2}); build status passed | Pass | 32827687 |

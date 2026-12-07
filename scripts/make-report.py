@@ -37,6 +37,11 @@ SCOPE = [
 
 NOTES = {
     "bugs": [
+        ("A tag filter set inside a custom runner is ignored on TestMu AI (F06)",
+         "A cucumber-android 4.x runner that adds \"~@Ignore\" itself gives 3 tests locally but 4 on TestMu AI "
+         "(\"Ignored item\" also runs), on the REST API (builds 32827679, 32827945) and on HyperExecute (job f12a985c). "
+         "The device log shows that TestMu AI starts each scenario by name (cucumberAndroidTestClass=Checkout#Ignored item), "
+         "so the runner's tags=@smoke--~@Ignore has no effect. Workaround: put \"not @Ignore\" in the request tags (F07 = 3)."),
         ("Build errors give no reason through the API",
          "REST builds that end with status error (D12, D14, F10) show no remark in the builds, sessions or report APIs. "
          "The report API only says \"no tests found for this build\". The documented messages (\"No tests found\", "
@@ -57,9 +62,6 @@ NOTES = {
          "and status Failed, while other input errors use HTTP 400. Small."),
     ],
     "known": [
-        ("Custom runner tag filter is not applied on TestMu AI (F06)",
-         "A cucumber-android 4.x runner that adds \"~@Ignore\" itself gives 3 tests locally but 4 on TestMu AI "
-         "(\"Ignored item\" also runs). Same on rerun. Use \"not @Ignore\" in cucumberOptions instead (F07 = 3)."),
         ("cucumber-android 4.x does not allow duplicate scenario names (F08-4x, F09-4x, L16)",
          "4.x stops before any test runs. 7.x runs both scenarios (\"Same name 1\", \"Same name 2\")."),
         ("cucumber-android 4.x on local adb runs: no spaces in tags (L12)",
@@ -81,14 +83,17 @@ NOTES = {
         ("How to select an emulator",
          "The Espresso Cucumber page lists \"Virtual devices (Android emulators) | Yes\" but shows no request for it. "
          "Only the Getting Started page shows \"isVirtualDevice\": true, and that returned \"no device found\" (A18)."),
+        ("One build per device",
+         "Not mentioned. A REST request with 2 devices returns 2 build IDs, one per device (A17)."),
     ],
     "project": [
         "Batch A1 was run twice. In the first try, 12 builds started in the same second and our run.sh wrote their "
         "request files to the same name, so some builds got another check's options. Those results were thrown away "
         "(kept in evidence/regression/invalid-batch-A1/). run.sh now uses unique file names, and every result was "
         "checked against the build name on TestMu AI.",
-        "D02 is marked Fail, but it is a test-input problem, not a product bug: \"0000000\" is 0, and the API correctly "
-        "answers HTTP 400 \"build_id must be a positive number\". An unknown positive ID gives the expected 404.",
+        "D02 first used the input \"0000000\" and got HTTP 400 \"build_id must be a positive number\" (correct, because 0 is "
+        "not a valid ID). The input was corrected to an unknown positive build ID (99999999): HTTP 404, as expected.",
+        "Jira drafts with logs for 5 bugs and 1 docs task are kept locally in evidence/jira/ (not in Git).",
         "With 2 devices the REST API makes one build per device (A17). run.sh --wait now waits for all of them.",
     ],
 }
@@ -112,14 +117,15 @@ def verdict(rows):
     if fails or any(r["Status"] in ("Known issue", "Blocked") for r in rows):
         why = []
         if fails:
-            why.append("Small failures: " + ", ".join(r["ID"] for r in fails))
+            why.append("Product bugs with a workaround: " + ", ".join(r["ID"] for r in fails))
         ki = [r["ID"] for r in rows if r["Status"] == "Known issue"]
         bl = [r["ID"] for r in rows if r["Status"] == "Blocked"]
         if ki:
             why.append("Known issues: " + ", ".join(ki))
         if bl:
             why.append("Blocked: " + ", ".join(bl))
-        return "Go with known issues", "No A, B, E or report-count check failed. " + "; ".join(why) + "."
+        return "Go with known issues", ("No A, B, E or report-count check failed. " + "; ".join(why) + ". "
+                                        "Emulators are not verified.")
     return "Go", "Every check passed."
 
 
