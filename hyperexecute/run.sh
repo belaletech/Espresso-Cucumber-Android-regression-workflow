@@ -73,7 +73,7 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/hyperexecute-run.XXXXXX")"
 case "$work" in "$ROOT"/*) die "Temp folder is inside the repo: $work";; esac
 printf '%s\n' "$rendered" > "$work/hyperexecute.yaml"
 cp "$app" "$work/app.apk"; cp "$test_apk" "$work/tests.apk"
-out_dir="$REPORTS/hyperexecute/$(ts)"; mkdir -p "$out_dir"
+out_dir="$REPORTS/hyperexecute/$(ts)_$$"; mkdir -p "$out_dir"
 cp "$work/hyperexecute.yaml" "$out_dir/hyperexecute.yaml"
 echo "Temp folder: $work (only hyperexecute.yaml, app.apk, tests.apk)"
 echo "Running the HyperExecute CLI. This can take some minutes..."
@@ -94,24 +94,40 @@ rc=${PIPESTATUS[0]}
 set -e
 
 # Keep everything the CLI downloaded or wrote (reports, artifacts, its log), but not the APKs.
-( cd "$work" && find . -type f ! -name app.apk ! -name tests.apk ! -name hyperexecute.yaml -print0 ) \
+( cd "$work" && find . -type f ! -name app.apk ! -name tests.apk ! -name hyperexecute.yaml ! -name azcopy -print0 ) \
   | while IFS= read -r -d '' f; do mkdir -p "$out_dir/$(dirname "$f")"; cp "$work/$f" "$out_dir/$f"; done
 find "$out_dir" -type f \( -name '*.log' -o -name '*.txt' -o -name '*.json' -o -name '*.xml' -o -name '*.html' -o -name '*.yaml' \) \
   | while IFS= read -r f; do scrub "$f"; done
 rm -rf "$work"
 
-python3 -I - "$out_dir/cli-output.txt" "$rc" > "$out_dir/summary.txt" <<'PY'
-import re, sys
+python3 -I - "$out_dir/cli-output.txt" "$rc" "$out_dir" > "$out_dir/summary.txt" <<'PY'
+import glob, re, sys, xml.etree.ElementTree as ET
 t = open(sys.argv[1], encoding="utf-8", errors="replace").read()
 job = re.findall(r"Job ID: (\S+)", t)
 tasks = sorted(set(re.findall(r"Task id: (\S+)", t)))
-st = re.findall(r"Job \S+ has (\w+)", t)
+st = re.findall(r"^\s*Status:\s+(\w+)", t, re.M) or re.findall(r"Job \S+ has\s+(\w+)", t)
 print("job_id:", job[0] if job else "not found")
 print("shard_ids (task ids):", ", ".join(tasks) or "not found")
 print("job_status:", st[-1] if st else "unknown", " cli_exit_code:", sys.argv[2])
-tests = re.findall(r"^\s*([✔✖✘x])\s+\[\d+\]\s+(.*?)(?:\s+\(\S+\))?\s*$", t, re.M)
-print(f"tests in CLI output: {len(tests)}  passed: {sum(1 for s,_ in tests if s=='✔')}  failed: {sum(1 for s,_ in tests if s!='✔')}")
-for s, n in tests: print(f"  {'passed' if s=='✔' else 'FAILED'}  {n}")
+reports = glob.glob(sys.argv[3] + "/reports/*/report.xml")
+if reports:
+    shards = {}
+    for suite in ET.parse(reports[0]).getroot().iter("testsuite"):
+        props = {k: v for p in suite.iter("property") for k, v in p.attrib.items()}
+        sh = props.get("shard_id", "?"); dev = f'{props.get("devicename", "?")} {props.get("version", "")}'.strip()
+        for tc in suite.iter("testcase"):
+            shards.setdefault(sh, []).append((tc.get("result", "?"), f'{suite.get("name")} > {tc.get("name")}', dev))
+    total = sum(len(v) for v in shards.values())
+    passed = sum(1 for v in shards.values() for r, _, _ in v if r == "passed")
+    print(f"tests in HyperExecute report: {total}  passed: {passed}  not passed: {total - passed}")
+    for sh, tcs in shards.items():
+        print(f"  shard {sh}: {len(tcs)} tests")
+        for r, n, d in tcs: print(f"    {r}\t{n}\t{d}")
+else:
+    print("tests in HyperExecute report: no report.xml downloaded")
+    tests = re.findall(r"^\s*([✔✖✘x])\s+\[\d+\]\s+(.*?)(?:\s+\(\S+\))?\s*$", t, re.M)
+    print(f"tests in CLI output: {len(tests)}")
+    for s, n in tests: print(f"  {'passed' if s=='✔' else 'FAILED'}  {n}")
 for line in t.splitlines():
     if re.search(r"(?i)\berror\b|invalid yaml|no tests matched", line): print("  log:", line.strip()[:300])
 PY

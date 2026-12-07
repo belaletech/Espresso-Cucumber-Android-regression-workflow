@@ -67,11 +67,13 @@ flowchart LR
 ├── local-device/run.sh       Way 2: run on a phone connected by USB
 ├── testmu-api/               Way 3: TestMu AI real devices by REST API
 │   ├── upload.sh             upload the app and the test APK
-│   ├── run.sh                start a build (and wait for it with --wait)
+│   ├── run.sh                start a build (add --wait to wait for the result)
+│   ├── wait.sh               wait for builds that are already running and list their tests
 │   └── report.sh             download Cucumber reports (XML or ZIP)
 ├── hyperexecute/             Way 4: HyperExecute
 │   ├── run.sh
-│   └── templates/            autosplit.yaml, tag-shards.yaml, class-shards.yaml
+│   ├── templates/            autosplit.yaml, tag-shards.yaml, class-shards.yaml
+│   └── regression/           the extra YAML files used by the regression
 ├── demo/                     demo app and test suites (a Gradle project)
 │   ├── app/                  the app under test
 │   ├── shared/               8 Cucumber scenarios (assets/features) and step code
@@ -80,6 +82,7 @@ flowchart LR
 ├── scripts/
 │   ├── build.sh              builds the demo APKs into dist/
 │   ├── check-setup.sh        shows what is installed or missing
+│   ├── make-report.py        builds reports/regression/REPORT.md and REPORT.html from results.csv
 │   └── _lib.sh, _local.sh, apkinfo.py   shared helpers
 ├── config.example.env        copy to config.env (your settings, not in Git)
 ├── reports/                  output of every run (not in Git), except reports/regression/
@@ -259,9 +262,12 @@ tests: 3  passed: 3  failed: 0  other: 0
   passed  Login valid   Pixel 8 14   RMAA-AND-...
 ```
 
+If you started a build without `--wait`: `testmu-api/wait.sh <buildId>`.
+With 2 devices the API makes **one build per device**; `--wait` waits for all of them.
+
 Useful options: `--device "Pixel 8-14"` (repeat for more devices), `--feature features/login.feature`, `--name "^Login"`,
 `--single true` (all scenarios in one runner call), `--class com.x.MyTest` (plain Espresso), `--no-cucumber`,
-`--virtual --device "Pixel 8-14.0"` (a TestMu AI emulator), `--raw-body file.json` (send your own JSON). See `testmu-api/run.sh --help`.
+`--virtual --device "Pixel 8-14.0"` (a TestMu AI emulator; in our run no emulator was found, see the report), `--raw-body file.json` (send your own JSON). See `testmu-api/run.sh --help`.
 
 4. Download the Cucumber reports (only after the build has ended):
 
@@ -380,9 +386,11 @@ Status values: **Pass** (matches, with proof), **Fail** (does not match, also af
 1. `scripts/build.sh --extra` (also builds the extra APKs for F1-F3).
 2. Run the local checks: rows `L..` in `results.csv` show the exact commands.
 3. Upload: `testmu-api/upload.sh dist/<apk> <label>` for each APK you need.
-4. For each row in `results.csv`, run the command in the `Input` column, compare with `Expected`,
-   and write `Actual`, `Status`, the build or job ID and the proof file.
-   The HyperExecute YAML files used are in `hyperexecute/regression/`.
+4. For each row in `results.csv`, run the command in the `Input` column (and `Notes`, which has the exact
+   command for HyperExecute rows), compare with `Expected`, and write `Actual`, `Status`, the build or job ID
+   and the proof file. The HyperExecute YAML files used are in `hyperexecute/regression/`.
+   Compare the number of tests, their names and results, not only the build status.
+5. Make the report: `python3 scripts/make-report.py`.
 
 Latest report: [reports/regression/REPORT.md](reports/regression/REPORT.md) (also as `REPORT.html`, opens in any browser).
 
@@ -399,6 +407,11 @@ Latest report: [reports/regression/REPORT.md](reports/regression/REPORT.md) (als
 | Upload answer has no `app_url` | the id is in `app_id` | `upload.sh` reads both |
 | Waiting for a build shows `unknown` | a typo in the build ID | copy the build ID from the `run.sh` output |
 | Shard report gives 404 | shard name like `smoke-hh-fi` used | use the `Task id: HYPL-...` value as the shard ID |
+| Many builds started at once got mixed options | request files had the same name (same second) | fixed: `run.sh` uses unique file names |
+| Only one device's tests are shown | 2 devices = 2 builds | fixed: `--wait` waits for every build ID |
+| A build ends with `error` and 0 tests, no reason | the API does not return the reason | look at the build in the TestMu AI dashboard |
+| A cucumber-android 4.x suite on HyperExecute: `Cause: java.lang.Exception:` with no text | the 4.x message starts with a line break | run it locally to see the real cause (for us: duplicate scenario names) |
+| Custom runner adds `~@Ignore`, but @Ignore tests still run on TestMu AI | the runner's own filter is not applied there | put `not @Ignore` in `tags` instead |
 | The CLI uploads a `git.diff` | when run inside a Git folder | `hyperexecute/run.sh` runs it in a temp folder outside the repo |
 | Exit code 1 on the demo | 1 test failed | normal: "Intentional failure" fails on purpose |
 
@@ -417,11 +430,13 @@ Latest report: [reports/regression/REPORT.md](reports/regression/REPORT.md) (als
 
 ## Current status
 
-See [reports/regression/REPORT.md](reports/regression/REPORT.md) and `results.csv`.
+Full regression on 2026-12-07: **Go with known issues**. See [reports/regression/REPORT.md](reports/regression/REPORT.md)
+(or `REPORT.html`) and `results.csv`.
 
 | Part | Status |
 |---|---|
-| Way 1, local emulator (demo, 3 suites) | Tested: cucumber 4.x 8 tests (7 pass, 1 fail), 7.x the same, plain Espresso 4 pass |
+| Way 1, local emulator | Tested: demo cucumber 4.x and 7.x 8 tests (7 pass, 1 fail on purpose), plain Espresso 4 pass; README tested from a fresh clone |
 | Way 2, physical phone | Not tested (no phone connected) |
-| Way 3, TestMu AI REST API | Smoke passed; full regression: see report |
-| Way 4, HyperExecute | Smoke passed; full regression: see report |
+| Way 3, TestMu AI REST API | Tested: all filter checks pass on 4.x and 7.x; emulator selection blocked (no device found) |
+| Way 4, HyperExecute | Tested: autosplit, tag shards, class shards and reports pass |
+| Counts (119 checks) | 101 Pass, 1 Fail (test input), 5 Known issue, 3 Info, 6 Blocked, 3 Not tested |

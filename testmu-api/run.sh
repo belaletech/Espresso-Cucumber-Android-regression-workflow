@@ -16,9 +16,9 @@
 #   --no-cucumber              send no cucumberOptions (automatic when SUITE_TYPE=espresso)
 #   --virtual                  run on a TestMu AI emulator ("isVirtualDevice": true; device name like "Pixel 8-14.0")
 #   --raw-body FILE            send this JSON file exactly as it is (for wrong-input tests). Other options are ignored.
-#   --wait                     wait until the build ends, then print every test with its result
+#   --wait                     wait until the build ends, then print every test with its result (uses wait.sh)
 #   --dry-run                  only print the JSON body; nothing is sent
-# Files: reports/testmu-api/run_<time>_request.json, _response.json, build_<id>_summary.txt
+# Files: reports/testmu-api/run_<time>_request.json, _response.json (and build_<id>_summary.txt with --wait)
 source "$(dirname "$0")/../scripts/_lib.sh"
 need jq
 load_config
@@ -74,7 +74,7 @@ if $dry; then echo "$payload"; exit 0; fi
 require_creds
 need curl
 mkdir -p "$OUT"
-stamp=$(ts)
+stamp="$(ts)_$$"
 req="$OUT/run_${stamp}_request.json"; out="$OUT/run_${stamp}_response.json"
 printf '%s\n' "$payload" > "$req"
 code=$(lt_curl -X POST "https://mobile-api.lambdatest.com/framework/v1/espresso/build" \
@@ -82,30 +82,10 @@ code=$(lt_curl -X POST "https://mobile-api.lambdatest.com/framework/v1/espresso/
 scrub "$out"
 echo "HTTP $code  -> request: ${req#$ROOT/}  response: ${out#$ROOT/}"
 cat "$out"; echo
-build_id=$(jq -r '(.buildId // .build_id // .data.buildId // .data.build_id // empty) | if type == "array" then .[0] else . end | tostring' "$out" 2>/dev/null || true)
-[ "$code" = "200" ] && [ -n "$build_id" ] || exit 1
-echo "Build ID: $build_id"
-$wait || { echo "Next: testmu-api/run.sh can wait with --wait; reports: testmu-api/report.sh --build $build_id (after the build ends)"; exit 0; }
+# One build per device: with 2 devices the API returns 2 build IDs.
+build_ids=($(jq -r '(.buildId // .build_id // .data.buildId // .data.build_id // empty) | if type == "array" then .[] else . end | tostring | select(. != "")' "$out" 2>/dev/null || true))
+[ "$code" = "200" ] && [ ${#build_ids[@]} -gt 0 ] || exit 1
+echo "Build ID: ${build_ids[*]}"
+$wait || { echo "Next: wait with --wait; reports: testmu-api/report.sh --build <id> (after the build ends)"; exit 0; }
 
-# --wait: check every 30 s (at most 60 min) until the build has ended.
-end=$((SECONDS + 3600)); status=""
-while :; do
-  bjson="$(lt_curl "https://mobile-api.lambdatest.com/mobile-automation/api/v1/builds/$build_id" || true)"
-  status="$(jq -r '.data.status_ind // empty' <<<"$bjson" 2>/dev/null || true)"
-  echo "$(date +%H:%M:%S) build $build_id: ${status:-unknown}"
-  case "$status" in queued|running|initiated|"") ;; *) break;; esac
-  [ $SECONDS -lt $end ] || { echo "Stopped waiting after 60 minutes."; break; }
-  sleep 30
-done
-summary="$OUT/build_${build_id}_summary.txt"
-sessions="$OUT/build_${build_id}_sessions.json"
-lt_curl "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions?build_id=$build_id&limit=100" \
-  | jq '{data: [(.data // [])[] | del(.username, .user_id, .org_id)]}' > "$sessions"
-scrub "$sessions"
-{
-  echo "build_id: $build_id"
-  echo "status: ${status:-unknown}"
-  jq -r '"tests: \(.data|length)  passed: \([.data[]|select(.status_ind=="passed")]|length)  failed: \([.data[]|select(.status_ind=="failed")]|length)  other: \([.data[]|select(.status_ind!="passed" and .status_ind!="failed")]|length)"' "$sessions"
-  jq -r '.data[] | "  \(.status_ind)\t\(.name)\t\(.device) \(.version)\t\(.test_id)\(if (.remark // "") != "" then "\tremark: " + .remark else "" end)"' "$sessions"
-} | tee "$summary"
-echo "Summary: ${summary#$ROOT/}"
+exec "$(dirname "$0")/wait.sh" "${build_ids[@]}"
