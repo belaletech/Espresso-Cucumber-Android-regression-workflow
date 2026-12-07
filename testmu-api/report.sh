@@ -6,8 +6,9 @@
 #   scripts/report.sh --build <buildId> --list-tests      (lists test IDs in the build)
 #   add --dry-run to only print the URL.
 # Without --assets you get JUnit XML; with --assets a ZIP of JSON/XML/HTML reports.
-# Files are saved in evidence/.
-source "$(dirname "$0")/_lib.sh"
+# Files are saved in reports/testmu-api/.
+source "$(dirname "$0")/../scripts/_lib.sh"
+OUT="$REPORTS/testmu-api"; mkdir -p "$OUT"
 need jq
 BASE="https://mobile-api.lambdatest.com/mobile-automation/api/v1"
 build=""; job=""; test_id=""; shard=""; assets=false; list=false; dry=false
@@ -17,7 +18,7 @@ while [ $# -gt 0 ]; do
     --test-id) test_id="$2"; shift 2;; --shard) shard="$2"; shift 2;;
     --assets) assets=true; shift;;   --list-tests) list=true; shift;;
     --dry-run) dry=true; shift;;
-    -h|--help) sed -n '2,9p' "$0"; exit 0;;
+    -h|--help) sed -n '2,10p' "$0"; exit 0;;
     *) die "Unknown option: $1 (see --help)";;
   esac
 done
@@ -49,7 +50,7 @@ fi
 
 if $dry; then echo "GET $url"; exit 0; fi
 require_creds; need curl
-out="$EVIDENCE/${name}_$(ts).$ext"
+out="$OUT/${name}_$(ts).$ext"
 code=$(lt_curl "$url" -o "$out" -w '%{http_code}')
 [ "$ext" = zip ] || scrub "$out"
 echo "HTTP $code  GET $url"

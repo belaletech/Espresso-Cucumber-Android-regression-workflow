@@ -1,0 +1,27 @@
+# HyperExecute: tag shards, for Cucumber suites only (a Cucumber suite supports only strategy "tags").
+# Each shard runs the scenarios that match the job tags AND at least one of its own values.
+# Copy this file, change the shards, and run: hyperexecute/run.sh --yaml <your-file>
+version: "0.2"
+concurrency: __CONCURRENCY__
+runson: android
+autosplit: false
+report: true
+framework:
+  name: "android/espresso"
+  args:
+    buildName: "__BUILD_NAME__"
+    appPath: app.apk
+    testSuitePath: tests.apk
+    artifacts: true
+    singleRunnerInvocation: false
+    deviceSelectionStrategy: any
+    devices: __DEVICES__
+    __CUCUMBER_OPTIONS__
+    shards:
+      mappings:
+        - name: shard-hh-se
+          strategy: tags
+          values: ["@HH", "@SE"]
+        - name: shard-outline
+          strategy: tags
+          values: ["@outline"]

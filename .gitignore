@@ -1,5 +1,7 @@
-# Machine-specific and secret files
+# Your settings and secrets (never in Git)
+config.env
 local.properties
+**/local.properties
 .env
 .env.*
 
@@ -7,27 +9,35 @@ local.properties
 build/
 **/build/
 .gradle/
+**/.gradle/
 dist/
 *.apk
 
-# Test evidence (raw outputs and API responses stay local)
-evidence/
+# Run output: everything in reports/ stays local, except the regression report
+reports/*
+!reports/regression/
+reports/regression/*
+!reports/regression/REPORT.md
+!reports/regression/REPORT.html
 
-# IDE / OS
-.idea/
-*.iml
-.DS_Store
+# Raw proof (API responses, logs, downloads) stays local
+evidence/
 
 # Claude files (local only)
 CLAUDE.md
 .claude/
 
-# HyperExecute CLI binary, logs and generated files (the YAML is kept)
+# HyperExecute CLI binary, logs and generated files (the YAML templates and run.sh are kept)
 hyperexecute/hyperexecute
 hyperexecute/*.apk
 hyperexecute/*.log
 hyperexecute/logs/
 hyperexecute/reports/
 hyperexecute/.hyperexecute*
-hyperexecute/*.zip
 hyperexecute/.updatedhyperexecute.yaml
+hyperexecute/*.zip
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store

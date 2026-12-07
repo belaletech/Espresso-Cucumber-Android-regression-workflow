@@ -11,3 +11,9 @@ include ':app'                 // the demo app under test
 include ':suites:cucumber4'    // Cucumber test APK, cucumber-android 4.x
 include ':suites:cucumber7'    // Cucumber test APK, cucumber-android 7.x
 include ':suites:espresso'     // plain Espresso test APK (no Cucumber)
+
+// Extra test APKs, only for the regression checks F1-F3 (built with scripts/build.sh --extra)
+include ':extra:f1-cucumber4-runner'
+include ':extra:f2-dup-cucumber4'
+include ':extra:f2-dup-cucumber7'
+include ':extra:f3-comma-cucumber7'
