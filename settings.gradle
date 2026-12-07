@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = "ProdRegression"
+
+include ':app'                 // the demo app under test
+include ':suites:cucumber4'    // Cucumber test APK, cucumber-android 4.x
+include ':suites:cucumber7'    // Cucumber test APK, cucumber-android 7.x
+include ':suites:espresso'     // plain Espresso test APK (no Cucumber)

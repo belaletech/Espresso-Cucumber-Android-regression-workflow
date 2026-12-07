@@ -1,0 +1,32 @@
+# Machine-specific and secret files
+local.properties
+.env
+.env.*
+
+# Build output
+build/
+**/build/
+.gradle/
+dist/
+*.apk
+
+# Test evidence (raw outputs and API responses stay local)
+evidence/
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+
+# Claude files (local only)
+CLAUDE.md
+.claude/
+
+# HyperExecute CLI binary, logs and generated files (the YAML is kept)
+hyperexecute/hyperexecute
+hyperexecute/*.apk
+hyperexecute/*.log
+hyperexecute/logs/
+hyperexecute/reports/
+hyperexecute/.hyperexecute*
+hyperexecute/*.zip

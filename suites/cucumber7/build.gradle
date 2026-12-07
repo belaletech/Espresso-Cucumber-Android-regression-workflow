@@ -1,0 +1,35 @@
+// Test-only module: builds a TEST APK that drives the :app APK.
+// cucumber-android 7.18.1  (runner: io.cucumber.android.runner.CucumberAndroidJUnitRunner)
+plugins { id 'com.android.test' }
+
+android {
+    namespace 'com.example.regdemo.cucumber7'
+    compileSdk 35
+    buildToolsVersion '36.0.0'
+    targetProjectPath ':app'
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 35
+        testInstrumentationRunner 'io.cucumber.android.runner.CucumberAndroidJUnitRunner'
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs += '../../shared/steps/java'   // shared step definitions
+            assets.srcDirs += '../../shared/assets'      // -> assets/features/*.feature inside the APK
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'io.cucumber:cucumber-android:7.18.1'
+    implementation 'androidx.test:core:1.7.0'
+    implementation 'androidx.test:runner:1.7.0'
+    implementation 'androidx.test.espresso:espresso-core:3.7.0'
+}
