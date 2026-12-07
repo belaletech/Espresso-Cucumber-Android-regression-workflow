@@ -30,3 +30,4 @@ hyperexecute/logs/
 hyperexecute/reports/
 hyperexecute/.hyperexecute*
 hyperexecute/*.zip
+hyperexecute/.updatedhyperexecute.yaml

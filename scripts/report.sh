@@ -22,7 +22,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 enc() { jq -rn --arg v "$1" '$v|@uri'; }
-safe() { echo "$1" | tr -c 'A-Za-z0-9._-' '_'; }
+safe() { printf '%s' "$1" | tr -c 'A-Za-z0-9._-' '_'; }
 
 if [ -n "$build" ] && [ -z "$job" ]; then
   [ -z "$shard" ] || die "--shard is only for --job (use --test-id with --build)"

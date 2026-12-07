@@ -16,10 +16,10 @@ code=$(lt_curl -X POST "https://manual-api.lambdatest.com/app/uploadFramework" \
   -o "$out" -w '%{http_code}')
 scrub "$out"
 echo "HTTP $code  -> ${out#$ROOT/}"
-app_url=$(jq -r '.app_url // empty' "$out" 2>/dev/null || true)
+app_url=$(jq -r '.app_url // .app_id // empty' "$out" 2>/dev/null || true)
 if [ "$code" = "200" ] && [ -n "$app_url" ]; then
   mkdir -p "$EVIDENCE/ids"; echo "$app_url" > "$EVIDENCE/ids/$label.txt"
-  echo "app_url: $app_url   (also saved to evidence/ids/$label.txt)"
+  echo "id: $app_url   (also saved to evidence/ids/$label.txt)"
 else
-  echo "Upload did not return an app_url. Response:"; cat "$out"; echo; exit 1
+  echo "Upload did not return an app_url or app_id. Response:"; cat "$out"; echo; exit 1
 fi

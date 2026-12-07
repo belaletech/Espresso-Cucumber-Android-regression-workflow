@@ -65,8 +65,12 @@ ProdRegression/
 │   ├── upload.sh        uploads an APK to TestMu AI
 │   ├── run.sh           starts a build on TestMu AI
 │   └── report.sh        downloads Cucumber reports
+├── hyperexecute/
+│   └── hyperexecute.yaml  HyperExecute smoke job (the CLI and APKs are copied here, not in git)
 ├── evidence/            proof: raw outputs and API responses (local only, not in git)
-│   └── local/           raw output of local emulator runs and build proof
+│   ├── local/           raw output of local emulator runs and build proof
+│   ├── smoke/           TestMu AI smoke runs: uploads, requests, reports, CLI output
+│   └── ids/             lt://APP... ids saved by upload.sh
 ├── dist/                built APKs (created by build.sh, not in git)
 ├── results.csv          every check: input, expected, actual, status, proof
 ├── build.gradle, settings.gradle, gradle.properties, gradlew, gradlew.bat, gradle/wrapper/
@@ -136,6 +140,7 @@ scripts/upload.sh dist/cucumber7-tests.apk cucumber7
 ```
 
 Each prints an id like `lt://APP...` and also saves it in `evidence/ids/<label>.txt`.
+(The server sends this id in the field `app_id`.)
 
 **Step 6. Start a run**
 
@@ -165,6 +170,25 @@ scripts/report.sh --job <jobId> [--shard <shardId>] [--assets]   # HyperExecute
 
 Add `--dry-run` to see the URL without sending anything. Files are saved in `evidence/`.
 
+To check if a build has ended: `scripts/report.sh --build <buildId> --list-tests` shows each test and its status.
+
+**Step 8. HyperExecute smoke job (optional)**
+
+The HyperExecute CLI uploads the folder it runs from, so run it from the clean `hyperexecute/` folder only.
+
+```bash
+curl -L -o hyperexecute/hyperexecute https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
+chmod +x hyperexecute/hyperexecute
+cp dist/app-debug.apk dist/cucumber7-tests.apk hyperexecute/
+cd hyperexecute
+./hyperexecute --config hyperexecute.yaml --verbose    # reads LT_USERNAME and LT_ACCESS_KEY from the environment
+```
+
+The output shows the job ID (`Job ID: ...`) and a task ID (`Task id: HYPL-...`).
+**The task ID is the shard ID** for reports: `scripts/report.sh --job <jobId> --shard <taskId>`.
+The shard *name* from the YAML (`smoke-hh-fi`) gives 404.
+Note: the CLI also sends a small `git.diff` of uncommitted changes in this repo. Commit first if you don't want that.
+
 ## 6. Test scenarios (8 tests)
 
 | # | Feature file | Scenario | Tags | Expected |
@@ -191,7 +215,7 @@ If it ever passes, or fails for another reason, something is wrong.
 All checks are listed in `results.csv` with their IDs.
 
 - **A. Filters (REST API)**: `tags`, `features`, `features` with a line number, `name`, filters combined, `singleRunnerInvocation`. Every check runs on both 4.x and 7.x (IDs `A01-4x` … `A12-7x`).
-- **B. HyperExecute**: the same suites as a HyperExecute job, including `tags` shards. Needs a HyperExecute YAML file and the CLI, which are not in this project yet.
+- **B. HyperExecute**: the same suites as a HyperExecute job, including `tags` shards. A smoke YAML is in `hyperexecute/`; the CLI is downloaded locally (step 8).
 - **C. Reports**: build and job reports, `/assets` ZIP, `?test_id=`, `?shard=`, 404 when there are no `plugins`, 403 while the build is still running.
 - **D. Wrong input**: wrong access key (401), unknown build id or test id (404), plain Espresso APK used with Cucumber options, bad `plugins` value, quotes or commas where they're not allowed.
 - **E. Old features still work**: plain Espresso without `cucumberOptions`, and uploads.
@@ -223,11 +247,18 @@ Note: in local runs, `INSTRUMENTATION_CODE: -1` at the end is normal. It means t
 | Local run cucumber 7.x: 8 tests, 7 pass, 1 fail | Done | `evidence/local/cucumber7_20261207T134446Z.txt` |
 | Local run plain Espresso: 4 tests, all pass | Done | `evidence/local/espresso_20261207T134518Z.txt` |
 | "Intentional failure" fails on its own assertion | Done | both Cucumber files above |
-| Upload to TestMu AI | Not started | waiting for go-ahead |
-| Smoke tests on TestMu AI | Not started | |
-| Groups A–F | Not started | `results.csv` |
+| Upload of 4 APKs to TestMu AI (E03) | Done | `evidence/smoke/upload_*.json` |
+| S1 cucumber 4.x, `@smoke and not @Ignore`: 3 tests, 3 pass | Done | build 32823187 |
+| S2 cucumber 7.x, same options: 3 tests, 3 pass | Done | build 32823241 |
+| S3 plain Espresso, no Cucumber: 4 tests, 4 pass | Done | build 32824131 |
+| S4 reports for S1 and S2 (XML, ZIP, one test): HTTP 200 | Done | `evidence/smoke/report_build_*` |
+| S5 HyperExecute shard job: 1 test, Login valid, pass | Done | job 8acf0ff6-a0c8-48da-b1c8-2dd201af11de |
+| S6 job and shard reports (XML, ZIP): HTTP 200 | Done | `evidence/smoke/report_job_*` |
+| Groups A–F, full regression | Partly done (A03, C02–C05, E01, E03 pass); rest not started | `results.csv` |
 
 Local runs were on emulator-5554, Android 17 (API 37), arm64.
+S1–S3 ran on Pixel 8, Android 14. S5 ran on Galaxy S23, Android 13 (HyperExecute could pick either device).
+No smoke test needed a rerun.
 
 ## 10. Common problems and fixes
 
@@ -237,6 +268,8 @@ Local runs were on emulator-5554, Android 17 (API 37), arm64.
 | SDK Platform 35 missing | `Failed to find target with hash string 'android-35'` | Android Studio > Settings > Languages & Frameworks > Android SDK > SDK Platforms > tick **Android 15.0, API 35** > Apply. |
 | Gradle can't find the SDK | `SDK location not found` | Create `local.properties` with `sdk.dir=...` (see step 1). |
 | No device for local runs | `Device emulator-5554 is not connected` | Start an emulator in Android Studio (Device Manager), then check `adb devices`. |
+| Shard report not found | HTTP 404 with `--shard smoke-hh-fi` | Use the task ID (`HYPL-...`) from the CLI output as the shard ID. |
+| zsh splits words differently | `file not found: 'dist/app-debug app.apk'` in a loop | Run each `upload.sh` as its own command. |
 
 Gradle is set to never download SDK parts by itself (`android.builder.sdkDownload=false` in `gradle.properties`),
 so missing parts show up as clear errors instead of silent downloads.

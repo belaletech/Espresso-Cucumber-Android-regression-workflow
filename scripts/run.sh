@@ -59,6 +59,6 @@ code=$(lt_curl -X POST "https://mobile-api.lambdatest.com/framework/v1/espresso/
 scrub "$out"
 echo "HTTP $code  -> request: evidence/run_${stamp}_request.json  response: ${out#$ROOT/}"
 cat "$out"; echo
-build_id=$(jq -r '(.buildId // .build_id // .data.buildId // .data.build_id // empty) | tostring' "$out" 2>/dev/null || true)
+build_id=$(jq -r '(.buildId // .build_id // .data.buildId // .data.build_id // empty) | if type == "array" then .[0] else . end | tostring' "$out" 2>/dev/null || true)
 [ -n "$build_id" ] && echo "Build ID: $build_id   (next: scripts/report.sh --build $build_id, after the build ends)"
 [ "$code" = "200" ] || exit 1
