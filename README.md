@@ -270,7 +270,7 @@ With 2 devices the API makes **one build per device**; `--wait` waits for all of
 
 Useful options: `--device "Pixel 8-14"` (repeat for more devices), `--feature features/login.feature`, `--name "^Login"`,
 `--single true` (all scenarios in one runner call), `--class com.x.MyTest` (plain Espresso), `--no-cucumber`,
-`--virtual --device "<Name-Version.0>"` (a TestMu AI emulator; use a device from the emulator list, otherwise the API answers "no device found with these capabilities"), `--raw-body file.json` (send your own JSON). See `testmu-api/run.sh --help`.
+`--virtual --device "Pixel 10-16.0"` (a TestMu AI emulator in the format "Name-Version.0"; use a device from the emulator list, otherwise the API answers "no device found with these capabilities"), `--raw-body file.json` (send your own JSON). See `testmu-api/run.sh --help`.
 
 4. Download the Cucumber reports (only after the build has ended):
 
@@ -440,7 +440,7 @@ Full regression on 2026-12-07: **Go with known issues**. See [reports/regression
 |---|---|
 | Way 1, local emulator | Tested: demo cucumber 4.x and 7.x 8 tests (7 pass, 1 fail on purpose), plain Espresso 4 pass; README tested from a fresh clone |
 | Way 2, physical phone | Not tested (no phone connected) |
-| Way 3, TestMu AI REST API | Tested on real devices: all filter checks pass on 4.x and 7.x. Emulators not tested yet: the devices we asked for were not in the emulator list |
+| Way 3, TestMu AI REST API | Tested: all filter checks pass on 4.x and 7.x on real devices; emulator Pixel 10, Android 16 ("Pixel 10-16.0") passes on 4.x and 7.x |
 | Way 4, HyperExecute | Tested: autosplit, tag shards, class shards and reports pass |
-| Counts (119 checks) | 102 Pass, 1 Fail, 4 Known issue, 3 Info, 4 Blocked, 5 Not tested |
+| Counts (119 checks) | 104 Pass, 1 Fail, 4 Known issue, 3 Info, 4 Blocked, 3 Not tested |
 | The 1 Fail | F06: a tag filter added inside a custom runner is ignored on TestMu AI. Workaround: put `not @Ignore` in the tags |

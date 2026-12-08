@@ -1,0 +1,7 @@
+build_id: 32893319
+build_name: reg-A18-7x-pixel10
+status: passed
+tests: 3  passed: 3  failed: 0  other: 0
+  passed	Checkout item	Pixel 10 16	NAAV-AND-2425799-1796724812069364000DNR
+  passed	Login invalid	Pixel 10 16	NAAV-AND-2425799-1796724812069424000CKE
+  passed	Login valid	Pixel 10 16	NAAV-AND-2425799-1796724812069444000YHK

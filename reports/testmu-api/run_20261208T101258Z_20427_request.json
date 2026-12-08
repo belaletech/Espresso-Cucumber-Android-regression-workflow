@@ -1,0 +1,18 @@
+{
+  "app": "lt://APP10160452521796652327437666",
+  "testSuite": "lt://APP10160452521796652339948306",
+  "device": [
+    "Pixel 10-16.0"
+  ],
+  "build": "reg-A18-7x-pixel10",
+  "singleRunnerInvocation": false,
+  "isVirtualDevice": true,
+  "cucumberOptions": {
+    "plugins": [
+      "json",
+      "junit",
+      "html"
+    ],
+    "tags": "@smoke and not @Ignore"
+  }
+}

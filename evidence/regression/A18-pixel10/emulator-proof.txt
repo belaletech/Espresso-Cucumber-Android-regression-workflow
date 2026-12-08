@@ -1,0 +1,11 @@
+Proof that A18 ran on a TestMu AI emulator (virtual device), not a real device.
+Source: sessions API (/mobile-automation/api/v1/sessions?build_id=...), saved 2026-12-08. Signatures and full links are not saved.
+
+build 32893309 | Checkout item | device=Pixel 10 version=16 | session=NAAV-AND-2425799-1796724808699030000MRO | artefact host=r2-prod-virtual-device-artefacts-us-v1-672.lambdatest.com | product=vd_espresso | status=passed
+build 32893309 | Login invalid | device=Pixel 10 version=16 | session=NAAV-AND-2425799-1796724808699125000LWN | artefact host=r2-prod-virtual-device-artefacts-us-v1-672.lambdatest.com | product=vd_espresso | status=passed
+build 32893309 | Login valid | device=Pixel 10 version=16 | session=NAAV-AND-2425799-1796724808699140000RYL | artefact host=r2-prod-virtual-device-artefacts-us-v1-672.lambdatest.com | product=vd_espresso | status=passed
+build 32893319 | Checkout item | device=Pixel 10 version=16 | session=NAAV-AND-2425799-1796724812069364000DNR | artefact host=r2-prod-virtual-device-artefacts-us-v1-662.lambdatest.com | product=vd_espresso | status=passed
+build 32893319 | Login invalid | device=Pixel 10 version=16 | session=NAAV-AND-2425799-1796724812069424000CKE | artefact host=r2-prod-virtual-device-artefacts-us-v1-662.lambdatest.com | product=vd_espresso | status=passed
+build 32893319 | Login valid | device=Pixel 10 version=16 | session=NAAV-AND-2425799-1796724812069444000YHK | artefact host=r2-prod-virtual-device-artefacts-us-v1-662.lambdatest.com | product=vd_espresso | status=passed
+
+For comparison, real-device sessions (for example build 32827679) used artefact host r2-prod-real-device-artefacts-... and product=rd_espresso, with session IDs starting with RMAA-.

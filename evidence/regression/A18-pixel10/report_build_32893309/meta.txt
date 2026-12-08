@@ -1,0 +1,6 @@
+request: GET https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/builds/32893309/report/cucumber
+auth: HTTP Basic, $LT_USERNAME:$LT_ACCESS_KEY (not saved)
+sent_utc: 2026-12-08T10:15:07Z
+sent_ist: 2026-12-08 15:45:07 IST
+http_code=200
+time_total_s=0.395419

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite failures="0" name="cucumber.runtime.formatter.JUnitFormatter" skipped="0" tests="3" time="12.261017">
+  <testcase classname="Checkout" name="Checkout item" time="3.412834">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I add 1 item to the cart...............................................passed
+And I check out.............................................................passed
+Then I see the checkout message "Order placed: 1 item(s)"...................passed
+]]></system-out>
+  </testcase>
+  <testcase classname="Login" name="Login invalid" time="5.373999">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I log in with username "demo" and password "wrong-password"............passed
+Then I see the login message "Invalid credentials"..........................passed
+]]></system-out>
+  </testcase>
+  <testcase classname="Login" name="Login valid" time="3.474184">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I log in with username "demo" and password "secret123".................passed
+Then I see the login message "Welcome, demo"................................passed
+]]></system-out>
+  </testcase>
+</testsuite>

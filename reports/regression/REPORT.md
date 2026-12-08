@@ -4,7 +4,7 @@ Made from `results.csv` by `scripts/make-report.py`. Raw proof is in `evidence/r
 
 ## Verdict
 
-**Go with known issues.** No A, B, E or report-count check failed. Product bugs with a workaround: F06; Known issues: L12, L16, F08-4x, F09-4x; Blocked: D12, D14, F02, F10. Emulators are not verified.
+**Go with known issues.** No A, B, E or report-count check failed. Product bugs with a workaround: F06; Known issues: L12, L16, F08-4x, F09-4x; Blocked: D12, D14, F02, F10.
 
 ## Summary counts
 
@@ -12,26 +12,26 @@ Made from `results.csv` by `scripts/make-report.py`. Raw proof is in `evidence/r
 |---|---|---|---|---|---|---|---|
 | L. Local runs (emulator, phone, extra suites, README test) | 17 | 0 | 2 | 0 | 0 | 1 | 20 |
 | S. Smoke on TestMu AI | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
-| A. Filters, REST API | 34 | 0 | 0 | 0 | 0 | 2 | 36 |
+| A. Filters, REST API | 36 | 0 | 0 | 0 | 0 | 0 | 36 |
 | B. HyperExecute | 10 | 0 | 0 | 1 | 0 | 0 | 11 |
 | C. Reports | 11 | 0 | 0 | 0 | 0 | 0 | 11 |
 | D. Wrong input | 13 | 0 | 0 | 0 | 2 | 0 | 15 |
 | E. Old features | 5 | 0 | 0 | 2 | 0 | 0 | 7 |
 | F. Known risks | 6 | 1 | 2 | 0 | 2 | 2 | 13 |
-| **All** | **102** | **1** | **4** | **3** | **4** | **5** | **119** |
+| **All** | **104** | **1** | **4** | **3** | **4** | **3** | **119** |
 
 ## Scope
 
 | Item | Value |
 |---|---|
-| Date | 2026-12-07 |
+| Date | 2026-12-07 (emulator check A18: 2026-12-08) |
 | cucumber-android | 4.10.0 and 7.18.1 (CucumberAndroidJUnitRunner) |
 | Espresso | espresso-core 3.7.0, androidx.test runner 1.7.0 |
 | TestMu AI real devices | Pixel 8, Android 14 (default); Galaxy S23, Android 13 (A17, S5) |
 | Local | Android emulator, Android 17 (API 37), arm64; no physical phone |
 | HyperExecute CLI | 0.2.373 (macOS) |
 | Ways tested | 1 local emulator, 3 REST API, 4 HyperExecute. Way 2 (phone) not tested |
-| TestMu AI emulators | Not run: the requested devices were not in the emulator list (A18) |
+| TestMu AI emulators | Pixel 10, Android 16 (device "Pixel 10-16.0", isVirtualDevice true): A18 passed on 4.x and 7.x |
 
 ## Bugs
 
@@ -54,7 +54,7 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 - **The "--" separator.** Not mentioned. On 4.x "@smoke--@HH--@FI" works as AND (B07-4x = 1 test). On 7.x the job errors (B07-7x).
 - **Duplicate scenario names.** Not mentioned. 4.x refuses them, 7.x runs them as "Same name 1" and "Same name 2".
 - **Runner-level @Ignore.** Not mentioned. The page says custom runners are supported, but a tag filter added by the runner is not applied (F06).
-- **How to select an emulator.** The Espresso Cucumber page lists "Virtual devices (Android emulators) | Yes" but shows no request. Add a working emulator request, explain where to find the available emulator names and the format ("Name-Version.0"), and replace the Getting Started example "Pixel 6-12.0", which returned "no device found". Say that "no device found with these capabilities" means the requested device is not available (A18).
+- **How to select an emulator.** The Espresso Cucumber page lists "Virtual devices (Android emulators) | Yes" but shows no request. "isVirtualDevice": true with "Pixel 10-16.0" works (A18 passed on 4.x and 7.x). The Getting Started example "Pixel 6-12.0" returned "no device found" because that device is not in the emulator list. Add a working example, where to find the available emulator names, and what "no device found with these capabilities" means.
 - **One build per device.** Not mentioned. A REST request with 2 devices returns 2 build IDs, one per device (A17).
 - **HTTP 200 for some rejected requests.** Some rejected build requests return HTTP 200 with status "Failed" and an empty buildId: a wrong test suite type (D04) and a device that is not available (A18). Other input errors return HTTP 400 (D05). Tell users to check status and buildId, not only the HTTP code.
 
@@ -63,8 +63,6 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 | ID | Status | Why |
 |---|---|---|
 | L09 | Not tested | Script checked without a phone: it says no phone is connected and refuses emulator serials |
-| A18-4x | Not tested | Requested devices were not in the emulator list. No run on an available emulator yet. Earlier request with "Pixel 8-14.0": HTTP 200, status Failed, "no device found with these capabilities. Please Try again" (correct response for a device that is not available). |
-| A18-7x | Not tested | Requested devices were not in the emulator list. No run on an available emulator yet. Earlier requests with "Pixel 8-14.0" and "Pixel 6-12.0" (2026-12-07 20:39 and 20:40 IST, and 21:38 IST): HTTP 200, status Failed, "no device found with these capabilities. Please Try again" (correct response for a device that is not available). |
 | D12 | Blocked | The remark text is not returned by the builds, sessions or report APIs; report API says: no tests found for this build. Message needs a dashboard check |
 | D14 | Blocked | The remark text is not returned by the builds, sessions or report APIs; report API says: no tests found for this build. Message needs a dashboard check |
 | F01 | Not tested | Needs a test APK with espresso-core older than 3.7.0 on Android 17 |
@@ -150,13 +148,13 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 | A15-4x | REST build, cucumber4 suite, name="^Login" + tags="@SE" | 1 test: Login invalid; pass | 1 tests: Login invalid passed ({'Pixel 8 14': 1}); build status passed | Pass | 32827595 |
 | A16-4x | REST build, cucumber4 suite, tags="@smoke and not @Ignore", singleRunnerInvocation=true | 3 tests: Login valid, Login invalid, Checkout item; all pass | 3 tests: Checkout item passed; Login invalid passed; Login valid passed ({'Pixel 8 14': 3}); build status passed | Pass | 32827609 |
 | A17-4x | REST build, cucumber4 suite, tags="@smoke and not @Ignore", devices Pixel 8-14 + Galaxy S23-13 | 3 tests per device (6 in total); all pass | 6 tests: 3 per device (Login valid, Login invalid, Checkout item), all passed; the API made one build per device, both named reg-A17-4x | Pass | 32827605 (Pixel 8-14); 32827613 (Galaxy S23-13) |
-| A18-4x | REST build, cucumber4 suite, tags="@smoke and not @Ignore", TestMu AI emulator (isVirtualDevice=true, documented method) | 3 tests: Login valid, Login invalid, Checkout item; all pass | HTTP 200, status Failed, no build: "no device found with these capabilities. Please Try again" (device "Pixel 8-14.0", isVirtualDevice true) | Not tested | none |
+| A18-4x | REST build, cucumber4 suite, tags="@smoke and not @Ignore", TestMu AI emulator (isVirtualDevice=true, documented method) | 3 tests: Login valid, Login invalid, Checkout item; all pass | 3 tests: Checkout item, Login invalid, Login valid; all passed on TestMu AI emulator Pixel 10, Android 16 (device "Pixel 10-16.0", isVirtualDevice true). Sessions are virtual-device sessions (product vd_espresso, virtual-device artefact storage). Cucumber build report: HTTP 200, 3 testcases, 0 failures | Pass | 32893309 |
 | A13-7x | REST build, cucumber7 suite, tags="@smoke and @HH and @FI" | 2 tests: Login valid, Ignored item; all pass | 2 tests: Ignored item passed; Login valid passed ({'Pixel 8 14': 2}); build status passed | Pass | 32827607 |
 | A14-7x | REST build, cucumber7 suite, tags="@HH or @FI" | 4 tests: Login valid, Login invalid, Checkout item, Ignored item; all pass | 4 tests: Checkout item passed; Ignored item passed; Login invalid passed; Login valid passed ({'Pixel 8 14': 4}); build status passed | Pass | 32827611 |
 | A15-7x | REST build, cucumber7 suite, name="^Login" + tags="@SE" | 1 test: Login invalid; pass | 1 tests: Login invalid passed ({'Pixel 8 14': 1}); build status passed | Pass | 32827603 |
 | A16-7x | REST build, cucumber7 suite, tags="@smoke and not @Ignore", singleRunnerInvocation=true | 3 tests: Login valid, Login invalid, Checkout item; all pass | 3 tests: Checkout item passed; Login invalid passed; Login valid passed ({'Pixel 8 14': 3}); build status passed | Pass | 32827615 |
 | A17-7x | REST build, cucumber7 suite, tags="@smoke and not @Ignore", devices Pixel 8-14 + Galaxy S23-13 | 3 tests per device (6 in total); all pass | 6 tests: 3 per device (Login valid, Login invalid, Checkout item), all passed; the API made one build per device, both named reg-A17-7x | Pass | 32827601 (Pixel 8-14); 32827617 (Galaxy S23-13) |
-| A18-7x | REST build, cucumber7 suite, tags="@smoke and not @Ignore", TestMu AI emulator (isVirtualDevice=true, documented method) | 3 tests: Login valid, Login invalid, Checkout item; all pass | HTTP 200, status Failed, no build: "no device found with these capabilities. Please Try again" with "Pixel 8-14.0"; rerun with the docs example "Pixel 6-12.0": same | Not tested | none |
+| A18-7x | REST build, cucumber7 suite, tags="@smoke and not @Ignore", TestMu AI emulator (isVirtualDevice=true, documented method) | 3 tests: Login valid, Login invalid, Checkout item; all pass | 3 tests: Checkout item, Login invalid, Login valid; all passed on TestMu AI emulator Pixel 10, Android 16 (device "Pixel 10-16.0", isVirtualDevice true). Sessions are virtual-device sessions (product vd_espresso, virtual-device artefact storage). Cucumber build report: HTTP 200, 3 testcases, 0 failures | Pass | 32893319 |
 
 ### B. HyperExecute
 

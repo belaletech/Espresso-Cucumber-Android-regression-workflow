@@ -26,14 +26,14 @@ GROUPS = OrderedDict([
 ])
 
 SCOPE = [
-    ("Date", "2026-12-07"),
+    ("Date", "2026-12-07 (emulator check A18: 2026-12-08)"),
     ("cucumber-android", "4.10.0 and 7.18.1 (CucumberAndroidJUnitRunner)"),
     ("Espresso", "espresso-core 3.7.0, androidx.test runner 1.7.0"),
     ("TestMu AI real devices", "Pixel 8, Android 14 (default); Galaxy S23, Android 13 (A17, S5)"),
     ("Local", "Android emulator, Android 17 (API 37), arm64; no physical phone"),
     ("HyperExecute CLI", "0.2.373 (macOS)"),
     ("Ways tested", "1 local emulator, 3 REST API, 4 HyperExecute. Way 2 (phone) not tested"),
-    ("TestMu AI emulators", "Not run: the requested devices were not in the emulator list (A18)"),
+    ("TestMu AI emulators", "Pixel 10, Android 16 (device \"Pixel 10-16.0\", isVirtualDevice true): A18 passed on 4.x and 7.x"),
 ]
 
 NOTES = {
@@ -76,10 +76,10 @@ NOTES = {
         ("Runner-level @Ignore",
          "Not mentioned. The page says custom runners are supported, but a tag filter added by the runner is not applied (F06)."),
         ("How to select an emulator",
-         "The Espresso Cucumber page lists \"Virtual devices (Android emulators) | Yes\" but shows no request. Add a working "
-         "emulator request, explain where to find the available emulator names and the format (\"Name-Version.0\"), and replace "
-         "the Getting Started example \"Pixel 6-12.0\", which returned \"no device found\". Say that \"no device found with these "
-         "capabilities\" means the requested device is not available (A18)."),
+         "The Espresso Cucumber page lists \"Virtual devices (Android emulators) | Yes\" but shows no request. "
+         "\"isVirtualDevice\": true with \"Pixel 10-16.0\" works (A18 passed on 4.x and 7.x). The Getting Started example "
+         "\"Pixel 6-12.0\" returned \"no device found\" because that device is not in the emulator list. Add a working "
+         "example, where to find the available emulator names, and what \"no device found with these capabilities\" means."),
         ("One build per device",
          "Not mentioned. A REST request with 2 devices returns 2 build IDs, one per device (A17)."),
         ("HTTP 200 for some rejected requests",
@@ -125,8 +125,7 @@ def verdict(rows):
             why.append("Known issues: " + ", ".join(ki))
         if bl:
             why.append("Blocked: " + ", ".join(bl))
-        return "Go with known issues", ("No A, B, E or report-count check failed. " + "; ".join(why) + ". "
-                                        "Emulators are not verified.")
+        return "Go with known issues", "No A, B, E or report-count check failed. " + "; ".join(why) + "."
     return "Go", "Every check passed."
 
 
