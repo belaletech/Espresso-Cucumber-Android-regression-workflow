@@ -412,7 +412,7 @@ Latest report: [reports/regression/REPORT.md](reports/regression/REPORT.md) (als
 | Shard report gives 404 | shard name like `smoke-hh-fi` used | use the `Task id: HYPL-...` value as the shard ID |
 | Many builds started at once got mixed options | request files had the same name (same second) | fixed: `run.sh` uses unique file names |
 | Only one device's tests are shown | 2 devices = 2 builds | fixed: `--wait` waits for every build ID |
-| A build ends with `error` and 0 tests, no reason | the API does not return the reason | look at the build in the TestMu AI dashboard |
+| A build ends with `error` and 0 tests, no reason | neither the API nor the dashboard shows the reason (known bug) | check that the tags match a scenario, the tag expression is valid, and no scenario name has a comma or # (or use `--single`) |
 | A cucumber-android 4.x suite on HyperExecute: `Cause: java.lang.Exception:` with no text | the 4.x message starts with a line break | run it locally to see the real cause (for us: duplicate scenario names) |
 | Custom runner adds `~@Ignore`, but @Ignore tests still run on TestMu AI | the runner's own filter is not applied there | put `not @Ignore` in `tags` instead |
 | The CLI uploads a `git.diff` | when run inside a Git folder | `hyperexecute/run.sh` runs it in a temp folder outside the repo |
@@ -442,5 +442,5 @@ Full regression on 2026-12-07: **Go with known issues**. See [reports/regression
 | Way 2, physical phone | Not tested (no phone connected) |
 | Way 3, TestMu AI REST API | Tested: all filter checks pass on 4.x and 7.x on real devices; emulator Pixel 10, Android 16 ("Pixel 10-16.0") passes on 4.x and 7.x |
 | Way 4, HyperExecute | Tested: autosplit, tag shards, class shards and reports pass |
-| Counts (119 checks) | 104 Pass, 1 Fail, 4 Known issue, 3 Info, 4 Blocked, 3 Not tested |
-| The 1 Fail | F06: a tag filter added inside a custom runner is ignored on TestMu AI. Workaround: put `not @Ignore` in the tags |
+| Counts (119 checks) | 105 Pass, 4 Fail, 4 Known issue, 3 Info, 0 Blocked, 3 Not tested |
+| The 4 Fails | F06: a tag filter added inside a custom runner is ignored on TestMu AI (workaround: put `not @Ignore` in the tags). D12, D14, F10: a build that ends in `error` shows no reason in the API or the dashboard |

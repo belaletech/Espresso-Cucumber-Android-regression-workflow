@@ -39,22 +39,26 @@ SCOPE = [
 NOTES = {
     "bugs": [
         ("A tag filter set inside a custom runner is ignored on TestMu AI (F06)",
-         "A cucumber-android 4.x runner that adds \"~@Ignore\" itself gives 3 tests locally but 4 on TestMu AI "
-         "(\"Ignored item\" also runs), on the REST API (builds 32827679, 32827945) and on HyperExecute (job f12a985c). "
-         "The device log shows that TestMu AI starts each scenario by name (cucumberAndroidTestClass=Checkout#Ignored item), "
-         "so the runner's tags=@smoke--~@Ignore has no effect. Workaround: put \"not @Ignore\" in the request tags (F07 = 3)."),
-        ("Build errors give no reason through the API",
-         "REST builds that end with status error (D12, D14, F10) show no remark in the builds, sessions or report APIs. "
-         "The report API only says \"no tests found for this build\". The documented messages (\"No tests found\", "
-         "\"Cucumber could not start\", the comma/hash message) cannot be read without the dashboard."),
-        ("HyperExecute hides the real cause for cucumber-android 4.x",
-         "F09-4x: the CLI says \"Cucumber could not start ... Please check the tags expression, the feature paths and the name "
-         "regular expression. Cause: java.lang.Exception:\" with an empty cause. The real cause is \"Duplicate scenario name "
-         "'Same name' in feature 'Duplicate names'\" (seen locally). The 4.x message starts with a line break, so it is cut off, "
-         "and the hint points to the wrong thing."),
-        ("HyperExecute job error with an empty remark",
-         "B07-7x: a 4.x-style shard value (\"@smoke--@HH--@FI\") on a 7.x suite ends with \"Job error!\", Status ERROR and an "
-         "empty Remark, so the user gets no reason."),
+         "A cucumber-android 4.x runner that adds \"~@Ignore\" to the tags itself runs 3 tests locally but 4 tests on TestMu AI: "
+         "the @Ignore scenario \"Ignored item\" also runs. Seen on the REST API (builds 32827679 and 32827945) and on "
+         "HyperExecute (job f12a985c-53a8-49ff-81de-0b834cb9a135). The device log shows that TestMu AI starts each scenario by name "
+         "(cucumberAndroidTestClass=Checkout#Ignored item), so the runner's filter (tags=@smoke--~@Ignore) has no effect. "
+         "Workaround: put \"not @Ignore\" in the request tags. That gives the expected 3 tests (F07, build 32827689)."),
+        ("Build errors give no reason, in the API or the dashboard (D12, D14, F10)",
+         "REST builds that end with status error show no message or remark anywhere. The builds, sessions and report APIs give "
+         "none, and the report API only says \"no tests found for this build\". The TestMu AI dashboard also shows only "
+         "\"error\" (checked on 2026-12-08). So the documented messages (\"No tests found\", \"Cucumber could not start\", "
+         "the comma/hash message) are never shown, and users cannot tell what to fix. Builds 32827675, 32827691, 32827695."),
+        ("HyperExecute hides the real cause for cucumber-android 4.x (F09-4x)",
+         "The CLI says \"Cucumber could not start ... Please check the tags expression, the feature paths and the name regular "
+         "expression. Cause: java.lang.Exception:\" with an empty cause. The real cause is \"Duplicate scenario name 'Same name' "
+         "in feature 'Duplicate names'\" (seen locally). The 4.x message starts with a line break, which is the likely reason "
+         "the cause is cut off, and the hint points to the wrong thing. Jobs d3d04368-007e-404d-aa18-b127505462ed and "
+         "604eec3f-b1ea-4076-86de-63549ef46391."),
+        ("HyperExecute job error with an empty remark (B07-7x)",
+         "A 4.x-style shard value (\"@smoke--@HH--@FI\") on a 7.x suite ends with \"Job error!\", Status ERROR and an empty "
+         "Remark, so the user gets no reason. cucumber-android 7.x does not handle \"--\" as AND. Jobs "
+         "98a96990-7025-4040-be45-cd5130d9a14b and e9f3a1fb-1a2b-48b8-9e7f-e39a3f0f7a88."),
     ],
     "known": [
         ("cucumber-android 4.x does not allow duplicate scenario names (F08-4x, F09-4x, L16)",
@@ -118,7 +122,7 @@ def verdict(rows):
     if fails or any(r["Status"] in ("Known issue", "Blocked") for r in rows):
         why = []
         if fails:
-            why.append("Product bugs with a workaround: " + ", ".join(r["ID"] for r in fails))
+            why.append("Failures outside A, B, E and report counts (see Bugs): " + ", ".join(r["ID"] for r in fails))
         ki = [r["ID"] for r in rows if r["Status"] == "Known issue"]
         bl = [r["ID"] for r in rows if r["Status"] == "Blocked"]
         if ki:

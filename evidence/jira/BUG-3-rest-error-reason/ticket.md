@@ -18,7 +18,7 @@ All 3 builds end with `status_ind: error` after 10-24 seconds.
 
 The docs list clear messages for these cases ("No tests found", "Cucumber could not start", the comma or hash message). A user of the API cannot see any of them.
 
-Dashboard shows the reason: **<Yes / No>** (to fill in after the dashboard check)
+Dashboard shows the reason: **No.** The TestMu AI dashboard shows only the status "error" for these builds, with no message or remark (checked on 2026-12-08).
 
 ## 3. Where is it happening?
 - Environment: Prod
@@ -54,7 +54,7 @@ curl -u "$LT_USERNAME:$LT_ACCESS_KEY" "https://mobile-api.lambdatest.com/mobile-
 | 32827691 | invalid tag expression | "Cucumber could not start" | status error, no remark, report: "no tests found for this build" |
 | 32827695 | comma in scenario name | message about comma or hash | status error, no remark, report: "no tests found for this build" |
 
-Expected: the builds API (or another documented API) returns the reason text.
+Expected: the builds API (or another documented API) and the dashboard show the reason text.
 
 ## 7. Proof & Artefacts
 

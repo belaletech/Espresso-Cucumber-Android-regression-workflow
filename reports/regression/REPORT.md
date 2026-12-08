@@ -4,7 +4,7 @@ Made from `results.csv` by `scripts/make-report.py`. Raw proof is in `evidence/r
 
 ## Verdict
 
-**Go with known issues.** No A, B, E or report-count check failed. Product bugs with a workaround: F06; Known issues: L12, L16, F08-4x, F09-4x; Blocked: D12, D14, F02, F10.
+**Go with known issues.** No A, B, E or report-count check failed. Failures outside A, B, E and report counts (see Bugs): D12, D14, F06, F10; Known issues: L12, L16, F08-4x, F09-4x.
 
 ## Summary counts
 
@@ -15,10 +15,10 @@ Made from `results.csv` by `scripts/make-report.py`. Raw proof is in `evidence/r
 | A. Filters, REST API | 36 | 0 | 0 | 0 | 0 | 0 | 36 |
 | B. HyperExecute | 10 | 0 | 0 | 1 | 0 | 0 | 11 |
 | C. Reports | 11 | 0 | 0 | 0 | 0 | 0 | 11 |
-| D. Wrong input | 13 | 0 | 0 | 0 | 2 | 0 | 15 |
+| D. Wrong input | 13 | 2 | 0 | 0 | 0 | 0 | 15 |
 | E. Old features | 5 | 0 | 0 | 2 | 0 | 0 | 7 |
-| F. Known risks | 6 | 1 | 2 | 0 | 2 | 2 | 13 |
-| **All** | **104** | **1** | **4** | **3** | **4** | **3** | **119** |
+| F. Known risks | 7 | 2 | 2 | 0 | 0 | 2 | 13 |
+| **All** | **105** | **4** | **4** | **3** | **0** | **3** | **119** |
 
 ## Scope
 
@@ -35,10 +35,10 @@ Made from `results.csv` by `scripts/make-report.py`. Raw proof is in `evidence/r
 
 ## Bugs
 
-- **A tag filter set inside a custom runner is ignored on TestMu AI (F06).** A cucumber-android 4.x runner that adds "~@Ignore" itself gives 3 tests locally but 4 on TestMu AI ("Ignored item" also runs), on the REST API (builds 32827679, 32827945) and on HyperExecute (job f12a985c). The device log shows that TestMu AI starts each scenario by name (cucumberAndroidTestClass=Checkout#Ignored item), so the runner's tags=@smoke--~@Ignore has no effect. Workaround: put "not @Ignore" in the request tags (F07 = 3).
-- **Build errors give no reason through the API.** REST builds that end with status error (D12, D14, F10) show no remark in the builds, sessions or report APIs. The report API only says "no tests found for this build". The documented messages ("No tests found", "Cucumber could not start", the comma/hash message) cannot be read without the dashboard.
-- **HyperExecute hides the real cause for cucumber-android 4.x.** F09-4x: the CLI says "Cucumber could not start ... Please check the tags expression, the feature paths and the name regular expression. Cause: java.lang.Exception:" with an empty cause. The real cause is "Duplicate scenario name 'Same name' in feature 'Duplicate names'" (seen locally). The 4.x message starts with a line break, so it is cut off, and the hint points to the wrong thing.
-- **HyperExecute job error with an empty remark.** B07-7x: a 4.x-style shard value ("@smoke--@HH--@FI") on a 7.x suite ends with "Job error!", Status ERROR and an empty Remark, so the user gets no reason.
+- **A tag filter set inside a custom runner is ignored on TestMu AI (F06).** A cucumber-android 4.x runner that adds "~@Ignore" to the tags itself runs 3 tests locally but 4 tests on TestMu AI: the @Ignore scenario "Ignored item" also runs. Seen on the REST API (builds 32827679 and 32827945) and on HyperExecute (job f12a985c-53a8-49ff-81de-0b834cb9a135). The device log shows that TestMu AI starts each scenario by name (cucumberAndroidTestClass=Checkout#Ignored item), so the runner's filter (tags=@smoke--~@Ignore) has no effect. Workaround: put "not @Ignore" in the request tags. That gives the expected 3 tests (F07, build 32827689).
+- **Build errors give no reason, in the API or the dashboard (D12, D14, F10).** REST builds that end with status error show no message or remark anywhere. The builds, sessions and report APIs give none, and the report API only says "no tests found for this build". The TestMu AI dashboard also shows only "error" (checked on 2026-12-08). So the documented messages ("No tests found", "Cucumber could not start", the comma/hash message) are never shown, and users cannot tell what to fix. Builds 32827675, 32827691, 32827695.
+- **HyperExecute hides the real cause for cucumber-android 4.x (F09-4x).** The CLI says "Cucumber could not start ... Please check the tags expression, the feature paths and the name regular expression. Cause: java.lang.Exception:" with an empty cause. The real cause is "Duplicate scenario name 'Same name' in feature 'Duplicate names'" (seen locally). The 4.x message starts with a line break, which is the likely reason the cause is cut off, and the hint points to the wrong thing. Jobs d3d04368-007e-404d-aa18-b127505462ed and 604eec3f-b1ea-4076-86de-63549ef46391.
+- **HyperExecute job error with an empty remark (B07-7x).** A 4.x-style shard value ("@smoke--@HH--@FI") on a 7.x suite ends with "Job error!", Status ERROR and an empty Remark, so the user gets no reason. cucumber-android 7.x does not handle "--" as AND. Jobs 98a96990-7025-4040-be45-cd5130d9a14b and e9f3a1fb-1a2b-48b8-9e7f-e39a3f0f7a88.
 
 ## Known issues
 
@@ -63,12 +63,8 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 | ID | Status | Why |
 |---|---|---|
 | L09 | Not tested | Script checked without a phone: it says no phone is connected and refuses emulator serials |
-| D12 | Blocked | The remark text is not returned by the builds, sessions or report APIs; report API says: no tests found for this build. Message needs a dashboard check |
-| D14 | Blocked | The remark text is not returned by the builds, sessions or report APIs; report API says: no tests found for this build. Message needs a dashboard check |
 | F01 | Not tested | Needs a test APK with espresso-core older than 3.7.0 on Android 17 |
-| F02 | Blocked | Same run as F10 (F3 APK, comma in name). Build error confirmed; the remark text is not returned by any API, so the message needs a dashboard check |
 | F05 | Not tested | Needs a manual look at the dashboard |
-| F10 | Blocked | The remark text is not returned by the builds, sessions or report APIs; report API says: no tests found for this build. Message needs a dashboard check. F11 (singleRunnerInvocation true) passes, which fits the documented reason |
 
 ## Notes about this run
 
@@ -203,9 +199,9 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 | D09 | run.sh with cucumberOptions + class filter (raw body) | HTTP 400, no build created | HTTP 400: cannot use cucumberOptions with class, package, annotation or size filters. Please provide a valid input. No build | Pass | none |
 | D10 | run.sh with cucumberOptions as a string (raw body) | HTTP 400, "must be an object" | HTTP 400: cucumberOptions must be an object. Please provide a valid input | Pass | none |
 | D11 | run.sh with singleRunnerInvocation=true + clearPackageData=true + cucumberOptions (raw body) | HTTP 400 | HTTP 400: cannot use cucumberOptions with clearPackageData when singleRunnerInvocation is true. Please provide a valid input | Pass | none |
-| D12 | REST build, cucumber7, tags="@doesnotexist" | Build error, "No tests found" | Build status error after 10 s, 0 tests; report API HTTP 404 "no tests found for this build". Expected message "No tests found" could not be read | Blocked | 32827675 |
+| D12 | REST build, cucumber7, tags="@doesnotexist" | Build error, "No tests found" | Build status error after 10 s, 0 tests. No message or remark anywhere: builds, sessions and report APIs (report API HTTP 404 "no tests found for this build") and the dashboard show only "error" | Fail | 32827675 |
 | D13 | HyperExecute job, cucumber7, tags "@doesnotexist" | "No tests matched your filters" | CLI error: No tests matched your filters. Please verify that your filters are correctly configured and that the test suite contains the expected tests. (jobId: a9614a4e-7082-411a-81b2-defadb4824cd) | Pass | a9614a4e-7082-411a-81b2-defadb4824cd |
-| D14 | REST build, cucumber7, tags="@smoke and and" | Build error, "Cucumber could not start" | Build status error after 24 s, 0 tests; report API HTTP 404 "no tests found for this build". Expected message "Cucumber could not start" could not be read | Blocked | 32827691 |
+| D14 | REST build, cucumber7, tags="@smoke and and" | Build error, "Cucumber could not start" | Build status error after 24 s, 0 tests. No message or remark anywhere: builds, sessions and report APIs (report API HTTP 404 "no tests found for this build") and the dashboard show only "error" | Fail | 32827691 |
 | D15 | HyperExecute job, cucumber7, shard strategy class | CLI error: only tags allowed for Cucumber shards | CLI error before upload: ERR::YML::VAL Invalid yaml content: shards of a Cucumber suite support only the tags strategy (exit 1) | Pass | none |
 
 ### E. Old features
@@ -225,7 +221,7 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 | ID | Check | Expected | Actual | Status | Build / Job ID |
 |---|---|---|---|---|---|
 | F01 | Android 17 + espresso-core < 3.7.0 | Crash: NoSuchMethodException InputManager.getInstance | Not run: we only use espresso-core 3.7.0 | Not tested |  |
-| F02 | singleRunnerInvocation=false + scenario name with comma or # | Scenario cannot run | Same run as F10: build error, 0 tests; message not readable by API | Blocked | 32827695 |
+| F02 | singleRunnerInvocation=false + scenario name with comma or # | Scenario cannot run | Build status error, 0 tests: the scenario with a comma in its name cannot run (same run as F10) | Pass | 32827695 |
 | F03 | Retries of Intentional failure | Report shows last attempt = fail | retries 1: 2 attempts of Intentional failure, both failed (sessions ...982065UIM at 15:10:54, ...018932GQE at 15:11:04); report XML has 1 testcase, failed | Pass | 32827673 |
 | F04 | Feature path format differs: 4.x 'features/x.feature', 7.x '/features/x.feature' | features filter works for both versions | features=["features/login.feature"] gives 2 tests and ["features/checkout.feature:4"] gives 1 test on both 4.x and 7.x | Pass | 32827403; 32827407; 32827411; 32827421 |
 | F05 | Reports in dashboard | Not shown yet; API only | Dashboard not checked in this run (API only). Docs say: Cucumber reports are available through the API; the dashboard does not show them yet | Not tested |  |
@@ -235,6 +231,6 @@ Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cuc
 | F08-7x | F2 APK 7.x, REST, tags="@dup" | 2 tests, both pass (else save the exact error; Known issue) | 2 tests: Same name passed x2 ({'Pixel 8 14': 2}); build status passed | Pass | 32827687 |
 | F09-4x | F2 APK 4.x, HyperExecute, tags "@dup" | 2 tests, both pass (else save the exact error; Known issue) | CLI error before tests: "Cucumber could not start with the given cucumberOptions. Please check the tags expression, the feature paths and the name regular expression. Cause: java.lang.Exception: (jobId: d3d04368-007e-404d-aa18-b127505462ed) - Error doing test discovery." Same on rerun (jobId 604eec3f-b1ea-4076-86de-63549ef46391) | Known issue | d3d04368-007e-404d-aa18-b127505462ed; rerun 604eec3f-b1ea-4076-86de-63549ef46391 |
 | F09-7x | F2 APK 7.x, HyperExecute, tags "@dup" | 2 tests, both pass (else save the exact error; Known issue) | Job PASSED, 2 tests: Same name 1, Same name 2; both passed | Pass | b05b1b66-7ebb-409c-a06d-7bcf15787777 |
-| F10 | F3 APK (comma in scenario name), REST, tags="@comma", singleRunnerInvocation=false | Build error about comma or hash | Build status error after 24 s, 0 tests; report API HTTP 404 "no tests found for this build". The comma/hash message could not be read | Blocked | 32827695 |
+| F10 | F3 APK (comma in scenario name), REST, tags="@comma", singleRunnerInvocation=false | Build error about comma or hash | Build status error after 24 s, 0 tests. No message or remark anywhere: builds, sessions and report APIs (report API HTTP 404 "no tests found for this build") and the dashboard show only "error" | Fail | 32827695 |
 | F11 | F3 APK, REST, tags="@comma", singleRunnerInvocation=true | 1 test, pass | 1 tests: Login valid, with comma passed ({'Pixel 8 14': 1}); build status passed | Pass | 32827683 |
 
