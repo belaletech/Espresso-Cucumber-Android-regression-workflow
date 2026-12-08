@@ -33,6 +33,7 @@ SCOPE = [
     ("Local", "Android emulator, Android 17 (API 37), arm64; no physical phone"),
     ("HyperExecute CLI", "0.2.373 (macOS)"),
     ("Ways tested", "1 local emulator, 3 REST API, 4 HyperExecute. Way 2 (phone) not tested"),
+    ("TestMu AI emulators", "Not run: the requested devices were not in the emulator list (A18)"),
 ]
 
 NOTES = {
@@ -54,12 +55,6 @@ NOTES = {
         ("HyperExecute job error with an empty remark",
          "B07-7x: a 4.x-style shard value (\"@smoke--@HH--@FI\") on a 7.x suite ends with \"Job error!\", Status ERROR and an "
          "empty Remark, so the user gets no reason."),
-        ("Emulator not found with the documented method",
-         "A18: \"isVirtualDevice\": true with \"Pixel 8-14.0\" or the docs example \"Pixel 6-12.0\" returns "
-         "\"no device found with these capabilities\". The checks are Blocked."),
-        ("Wrong suite type is rejected with HTTP 200",
-         "D04: a plain Espresso APK with cucumberOptions is rejected ([INVALID_TEST_SUITE_APP_ID], no build), but with HTTP 200 "
-         "and status Failed, while other input errors use HTTP 400. Small."),
     ],
     "known": [
         ("cucumber-android 4.x does not allow duplicate scenario names (F08-4x, F09-4x, L16)",
@@ -81,10 +76,16 @@ NOTES = {
         ("Runner-level @Ignore",
          "Not mentioned. The page says custom runners are supported, but a tag filter added by the runner is not applied (F06)."),
         ("How to select an emulator",
-         "The Espresso Cucumber page lists \"Virtual devices (Android emulators) | Yes\" but shows no request for it. "
-         "Only the Getting Started page shows \"isVirtualDevice\": true, and that returned \"no device found\" (A18)."),
+         "The Espresso Cucumber page lists \"Virtual devices (Android emulators) | Yes\" but shows no request. Add a working "
+         "emulator request, explain where to find the available emulator names and the format (\"Name-Version.0\"), and replace "
+         "the Getting Started example \"Pixel 6-12.0\", which returned \"no device found\". Say that \"no device found with these "
+         "capabilities\" means the requested device is not available (A18)."),
         ("One build per device",
          "Not mentioned. A REST request with 2 devices returns 2 build IDs, one per device (A17)."),
+        ("HTTP 200 for some rejected requests",
+         "Some rejected build requests return HTTP 200 with status \"Failed\" and an empty buildId: a wrong test suite type (D04) "
+         "and a device that is not available (A18). Other input errors return HTTP 400 (D05). Tell users to check status and "
+         "buildId, not only the HTTP code."),
     ],
     "project": [
         "Batch A1 was run twice. In the first try, 12 builds started in the same second and our run.sh wrote their "
@@ -93,7 +94,7 @@ NOTES = {
         "checked against the build name on TestMu AI.",
         "D02 first used the input \"0000000\" and got HTTP 400 \"build_id must be a positive number\" (correct, because 0 is "
         "not a valid ID). The input was corrected to an unknown positive build ID (99999999): HTTP 404, as expected.",
-        "Jira drafts with logs for 5 bugs and 1 docs task are kept locally in evidence/jira/ (not in Git).",
+        "Jira drafts with logs for 3 bugs and 1 docs task are kept locally in evidence/jira/ (not in Git).",
         "With 2 devices the REST API makes one build per device (A17). run.sh --wait now waits for all of them.",
     ],
 }
