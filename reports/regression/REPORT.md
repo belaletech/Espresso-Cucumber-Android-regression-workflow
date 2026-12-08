@@ -50,21 +50,10 @@ Made from `results.csv` by `scripts/make-report.py`. Raw proof is in `evidence/r
 Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cucumber/
 
 - **Which value is the shard ID.** The page says `--verbose` prints "the job ID and the shard IDs". It does not say that the shard ID is the `Task id: HYPL-...` value. The shard name from the YAML gives 404.
-- **`app_id` or `app_url`.** The page says each upload returns an `app_url`. The real response has `app_id` (and no `app_url`).
 - **The `--` separator.** Not mentioned. On 4.x `@smoke--@HH--@FI` works as AND (B07-4x = 1 test). On 7.x the job errors (B07-7x).
 - **Duplicate scenario names.** Not mentioned. 4.x refuses them, 7.x runs them as "Same name 1" and "Same name 2".
 - **Runner-level `@Ignore`.** Not mentioned. The page says custom runners are supported, but a tag filter added by the runner is not applied (F06).
-- **How to select an emulator.** The Espresso Cucumber page lists "Virtual devices (Android emulators) \| Yes" but shows no request. `"isVirtualDevice": true` with `Pixel 10-16.0` works (A18 passed on 4.x and 7.x). The Getting Started example `Pixel 6-12.0` returned `no device found` because that device is not in the emulator list. Add a working example, where to find the available emulator names, and what `no device found with these capabilities` means.
 - **One build per device.** Not mentioned. A REST request with 2 devices returns 2 build IDs, one per device (A17).
-- **HTTP 200 for some rejected requests.** Some rejected build requests return HTTP 200 with status `Failed` and an empty `buildId`: a wrong test suite type (D04) and a device that is not available (A18). Other input errors return HTTP 400 (D05). Tell users to check `status` and `buildId`, not only the HTTP code.
-
-## Not tested and blocked
-
-| ID | Status | Why |
-|---|---|---|
-| L09 | Not tested | Script checked without a phone: it says no phone is connected and refuses emulator serials |
-| F01 | Not tested | Needs a test APK with espresso-core older than 3.7.0 on Android 17 |
-| F05 | Not tested | Needs a manual look at the dashboard |
 
 ## Notes about this run
 

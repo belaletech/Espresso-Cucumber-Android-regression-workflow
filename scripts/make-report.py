@@ -73,25 +73,14 @@ NOTES = {
         ("Which value is the shard ID",
          "The page says `--verbose` prints \"the job ID and the shard IDs\". It does not say that the shard ID is the "
          "`Task id: HYPL-...` value. The shard name from the YAML gives 404."),
-        ("`app_id` or `app_url`",
-         "The page says each upload returns an `app_url`. The real response has `app_id` (and no `app_url`)."),
         ("The `--` separator",
          "Not mentioned. On 4.x `@smoke--@HH--@FI` works as AND (B07-4x = 1 test). On 7.x the job errors (B07-7x)."),
         ("Duplicate scenario names",
          "Not mentioned. 4.x refuses them, 7.x runs them as \"Same name 1\" and \"Same name 2\"."),
         ("Runner-level `@Ignore`",
          "Not mentioned. The page says custom runners are supported, but a tag filter added by the runner is not applied (F06)."),
-        ("How to select an emulator",
-         "The Espresso Cucumber page lists \"Virtual devices (Android emulators) | Yes\" but shows no request. "
-         "`\"isVirtualDevice\": true` with `Pixel 10-16.0` works (A18 passed on 4.x and 7.x). The Getting Started example "
-         "`Pixel 6-12.0` returned `no device found` because that device is not in the emulator list. Add a working "
-         "example, where to find the available emulator names, and what `no device found with these capabilities` means."),
         ("One build per device",
          "Not mentioned. A REST request with 2 devices returns 2 build IDs, one per device (A17)."),
-        ("HTTP 200 for some rejected requests",
-         "Some rejected build requests return HTTP 200 with status `Failed` and an empty `buildId`: a wrong test suite type (D04) "
-         "and a device that is not available (A18). Other input errors return HTTP 400 (D05). Tell users to check `status` and "
-         "`buildId`, not only the HTTP code."),
     ],
     "project": [
         "Batch A1 was run twice. In the first try, 12 builds started in the same second and our `run.sh` wrote their "
@@ -185,10 +174,6 @@ def make_md(rows):
     L += ["", "## Docs gaps", "",
           "Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cucumber/", ""]
     L += [f"- **{md_text(t)}.** {md_text(d)}" for t, d in NOTES["gaps"]]
-    L += ["", "## Not tested and blocked", "", "| ID | Status | Why |", "|---|---|---|"]
-    for r in rows:
-        if r["Status"] in ("Not tested", "Blocked"):
-            L.append(f"| {r['ID']} | {r['Status']} | {md_cell(r['Notes'] or r['Actual'])} |")
     L += ["", "## Notes about this run", ""] + [f"- {md_text(n)}" for n in NOTES["project"]]
     L += ["", "## Local runs", "",
           "| ID | Check | Expected | Actual | Status |", "|---|---|---|---|---|"]
@@ -264,11 +249,7 @@ def make_html(rows):
         if key == "gaps":
             H.append('<p class="muted">Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cucumber/</p>')
         H.append("<ul>" + "".join(f"<li><b>{html_text(t)}.</b> {html_text(d)}</li>" for t, d in NOTES[key]) + "</ul>")
-    H.append("<h2>Not tested and blocked</h2><div class=\"wrap\"><table><tr><th>ID</th><th>Status</th><th>Why</th></tr>")
-    for r in rows:
-        if r["Status"] in ("Not tested", "Blocked"):
-            H.append(f'<tr><td class="id">{e(r["ID"])}</td><td>{badge(r["Status"])}</td><td>{e(r["Notes"] or r["Actual"])}</td></tr>')
-    H.append("</table></div><h2>Notes about this run</h2><ul>" + "".join(f"<li>{html_text(n)}</li>" for n in NOTES["project"]) + "</ul>")
+    H.append("<h2>Notes about this run</h2><ul>" + "".join(f"<li>{html_text(n)}</li>" for n in NOTES["project"]) + "</ul>")
 
     def table(g):
         out = ['<div class="wrap"><table><tr><th>ID</th><th>Check</th><th>Expected</th><th>Actual</th><th>Status</th><th>Build / Job ID</th></tr>']
