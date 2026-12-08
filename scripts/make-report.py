@@ -37,69 +37,71 @@ SCOPE = [
 ]
 
 NOTES = {
+    # Write technical values (tags, keys, paths, IDs with special characters) in `backticks`.
+    # The Markdown output escapes all other text, and the HTML output shows backtick text as <code>.
     "bugs": [
         ("A tag filter set inside a custom runner is ignored on TestMu AI (F06)",
-         "A cucumber-android 4.x runner that adds \"~@Ignore\" to the tags itself runs 3 tests locally but 4 tests on TestMu AI: "
-         "the @Ignore scenario \"Ignored item\" also runs. Seen on the REST API (builds 32827679 and 32827945) and on "
-         "HyperExecute (job f12a985c-53a8-49ff-81de-0b834cb9a135). The device log shows that TestMu AI starts each scenario by name "
-         "(cucumberAndroidTestClass=Checkout#Ignored item), so the runner's filter (tags=@smoke--~@Ignore) has no effect. "
-         "Workaround: put \"not @Ignore\" in the request tags. That gives the expected 3 tests (F07, build 32827689)."),
+         "A cucumber-android 4.x runner that adds `~@Ignore` to the tags itself runs 3 tests locally but 4 tests on TestMu AI: "
+         "the `@Ignore` scenario \"Ignored item\" also runs. Seen on the REST API (builds 32827679 and 32827945) and on "
+         "HyperExecute (job `f12a985c-53a8-49ff-81de-0b834cb9a135`). The device log shows that TestMu AI starts each scenario by name "
+         "(`cucumberAndroidTestClass=Checkout#Ignored item`), so the runner's filter (`tags=@smoke--~@Ignore`) has no effect. "
+         "Workaround: put `not @Ignore` in the request tags. That gives the expected 3 tests (F07, build 32827689)."),
         ("Build errors give no reason, in the API or the dashboard (D12, D14, F10)",
-         "REST builds that end with status error show no message or remark anywhere. The builds, sessions and report APIs give "
-         "none, and the report API only says \"no tests found for this build\". The TestMu AI dashboard also shows only "
-         "\"error\" (checked on 2026-12-08). So the documented messages (\"No tests found\", \"Cucumber could not start\", "
+         "REST builds that end with status `error` show no message or remark anywhere. The builds, sessions and report APIs give "
+         "none, and the report API only says `no tests found for this build`. The TestMu AI dashboard also shows only "
+         "`error` (checked on 2026-12-08). So the documented messages (\"No tests found\", \"Cucumber could not start\", "
          "the comma/hash message) are never shown, and users cannot tell what to fix. Builds 32827675, 32827691, 32827695."),
         ("HyperExecute hides the real cause for cucumber-android 4.x (F09-4x)",
-         "The CLI says \"Cucumber could not start ... Please check the tags expression, the feature paths and the name regular "
-         "expression. Cause: java.lang.Exception:\" with an empty cause. The real cause is \"Duplicate scenario name 'Same name' "
-         "in feature 'Duplicate names'\" (seen locally). The 4.x message starts with a line break, which is the likely reason "
-         "the cause is cut off, and the hint points to the wrong thing. Jobs d3d04368-007e-404d-aa18-b127505462ed and "
-         "604eec3f-b1ea-4076-86de-63549ef46391."),
+         "The CLI says `Cucumber could not start ... Please check the tags expression, the feature paths and the name regular "
+         "expression. Cause: java.lang.Exception:` with an empty cause. The real cause is `Duplicate scenario name 'Same name' "
+         "in feature 'Duplicate names'` (seen locally). The 4.x message starts with a line break, which is the likely reason "
+         "the cause is cut off, and the hint points to the wrong thing. Jobs `d3d04368-007e-404d-aa18-b127505462ed` and "
+         "`604eec3f-b1ea-4076-86de-63549ef46391`."),
         ("HyperExecute job error with an empty remark (B07-7x)",
-         "A 4.x-style shard value (\"@smoke--@HH--@FI\") on a 7.x suite ends with \"Job error!\", Status ERROR and an empty "
-         "Remark, so the user gets no reason. cucumber-android 7.x does not handle \"--\" as AND. Jobs "
-         "98a96990-7025-4040-be45-cd5130d9a14b and e9f3a1fb-1a2b-48b8-9e7f-e39a3f0f7a88."),
+         "A 4.x-style shard value (`@smoke--@HH--@FI`) on a 7.x suite ends with `Job error!`, `Status: ERROR` and an empty "
+         "`Remark:`, so the user gets no reason. cucumber-android 7.x does not handle `--` as AND. Jobs "
+         "`98a96990-7025-4040-be45-cd5130d9a14b` and `e9f3a1fb-1a2b-48b8-9e7f-e39a3f0f7a88`."),
     ],
     "known": [
         ("cucumber-android 4.x does not allow duplicate scenario names (F08-4x, F09-4x, L16)",
          "4.x stops before any test runs. 7.x runs both scenarios (\"Same name 1\", \"Same name 2\")."),
         ("cucumber-android 4.x on local adb runs: no spaces in tags (L12)",
-         "\"@smoke and not @Ignore\" fails locally with \"Not a file or directory: /Ignore\". Use \"@smoke--~@Ignore\". "
+         "`@smoke and not @Ignore` fails locally with `Not a file or directory: /Ignore`. Use `@smoke--~@Ignore`. "
          "Not a TestMu AI problem: the same tags work there (S1, A03-4x)."),
     ],
     "gaps": [
         ("Which value is the shard ID",
-         "The page says --verbose prints \"the job ID and the shard IDs\". It does not say that the shard ID is the "
-         "\"Task id: HYPL-...\" value. The shard name from the YAML gives 404."),
-        ("app_id or app_url",
-         "The page says each upload returns an app_url. The real response has app_id (and no app_url)."),
-        ("The \"--\" separator",
-         "Not mentioned. On 4.x \"@smoke--@HH--@FI\" works as AND (B07-4x = 1 test). On 7.x the job errors (B07-7x)."),
+         "The page says `--verbose` prints \"the job ID and the shard IDs\". It does not say that the shard ID is the "
+         "`Task id: HYPL-...` value. The shard name from the YAML gives 404."),
+        ("`app_id` or `app_url`",
+         "The page says each upload returns an `app_url`. The real response has `app_id` (and no `app_url`)."),
+        ("The `--` separator",
+         "Not mentioned. On 4.x `@smoke--@HH--@FI` works as AND (B07-4x = 1 test). On 7.x the job errors (B07-7x)."),
         ("Duplicate scenario names",
          "Not mentioned. 4.x refuses them, 7.x runs them as \"Same name 1\" and \"Same name 2\"."),
-        ("Runner-level @Ignore",
+        ("Runner-level `@Ignore`",
          "Not mentioned. The page says custom runners are supported, but a tag filter added by the runner is not applied (F06)."),
         ("How to select an emulator",
          "The Espresso Cucumber page lists \"Virtual devices (Android emulators) | Yes\" but shows no request. "
-         "\"isVirtualDevice\": true with \"Pixel 10-16.0\" works (A18 passed on 4.x and 7.x). The Getting Started example "
-         "\"Pixel 6-12.0\" returned \"no device found\" because that device is not in the emulator list. Add a working "
-         "example, where to find the available emulator names, and what \"no device found with these capabilities\" means."),
+         "`\"isVirtualDevice\": true` with `Pixel 10-16.0` works (A18 passed on 4.x and 7.x). The Getting Started example "
+         "`Pixel 6-12.0` returned `no device found` because that device is not in the emulator list. Add a working "
+         "example, where to find the available emulator names, and what `no device found with these capabilities` means."),
         ("One build per device",
          "Not mentioned. A REST request with 2 devices returns 2 build IDs, one per device (A17)."),
         ("HTTP 200 for some rejected requests",
-         "Some rejected build requests return HTTP 200 with status \"Failed\" and an empty buildId: a wrong test suite type (D04) "
-         "and a device that is not available (A18). Other input errors return HTTP 400 (D05). Tell users to check status and "
-         "buildId, not only the HTTP code."),
+         "Some rejected build requests return HTTP 200 with status `Failed` and an empty `buildId`: a wrong test suite type (D04) "
+         "and a device that is not available (A18). Other input errors return HTTP 400 (D05). Tell users to check `status` and "
+         "`buildId`, not only the HTTP code."),
     ],
     "project": [
-        "Batch A1 was run twice. In the first try, 12 builds started in the same second and our run.sh wrote their "
+        "Batch A1 was run twice. In the first try, 12 builds started in the same second and our `run.sh` wrote their "
         "request files to the same name, so some builds got another check's options. Those results were thrown away "
-        "(kept in evidence/regression/invalid-batch-A1/). run.sh now uses unique file names, and every result was "
+        "(kept in `evidence/regression/invalid-batch-A1/`). `run.sh` now uses unique file names, and every result was "
         "checked against the build name on TestMu AI.",
-        "D02 first used the input \"0000000\" and got HTTP 400 \"build_id must be a positive number\" (correct, because 0 is "
-        "not a valid ID). The input was corrected to an unknown positive build ID (99999999): HTTP 404, as expected.",
-        "Jira drafts with logs for 3 bugs and 1 docs task are kept locally in evidence/jira/ (not in Git).",
-        "With 2 devices the REST API makes one build per device (A17). run.sh --wait now waits for all of them.",
+        "D02 first used the input `0000000` and got HTTP 400 `build_id must be a positive number` (correct, because 0 is "
+        "not a valid ID). The input was corrected to an unknown positive build ID (`99999999`): HTTP 404, as expected.",
+        "Jira drafts with logs for 3 bugs and 1 docs task are in `evidence/jira/`.",
+        "With 2 devices the REST API makes one build per device (A17). `run.sh --wait` now waits for all of them.",
     ],
 }
 
@@ -140,8 +142,29 @@ def counts(rows):
     return table
 
 
+MD_SPECIAL = re.compile(r"([\\`*_~<>|\[\]])")
+
+
+def md_escape(s):
+    """Escape characters that GitHub Markdown would read as formatting or HTML (strikethrough, tags, tables)."""
+    return MD_SPECIAL.sub(r"\\\1", (s or "").replace("\n", " "))
+
+
 def md_cell(s):
-    return (s or "").replace("|", "\\|").replace("\n", " ")
+    """Text from results.csv in a Markdown table cell: everything escaped, shown as plain text."""
+    return md_escape(s)
+
+
+def md_text(s):
+    """Text from NOTES: `backtick` parts become code spans, everything else is escaped."""
+    parts = (s or "").split("`")
+    return "".join(f"`{p}`" if k % 2 else md_escape(p) for k, p in enumerate(parts))
+
+
+def html_text(s):
+    """Text from NOTES for HTML: `backtick` parts become <code>, everything is HTML-escaped."""
+    parts = (s or "").split("`")
+    return "".join(f"<code>{html.escape(p)}</code>" if k % 2 else html.escape(p) for k, p in enumerate(parts))
 
 
 def make_md(rows):
@@ -157,16 +180,16 @@ def make_md(rows):
         L.append(f"| {GROUPS.get(g, g)} | " + " | ".join(str(cnt[s]) for s in STATUSES) + f" | {sum(cnt.values())} |")
     L.append("| **All** | " + " | ".join(f"**{total[s]}**" for s in STATUSES) + f" | **{len(rows)}** |")
     L += ["", "## Scope", "", "| Item | Value |", "|---|---|"] + [f"| {k} | {md_cell(x)} |" for k, x in SCOPE]
-    L += ["", "## Bugs", ""] + [f"- **{t}.** {d}" for t, d in NOTES["bugs"]]
-    L += ["", "## Known issues", ""] + [f"- **{t}.** {d}" for t, d in NOTES["known"]]
+    L += ["", "## Bugs", ""] + [f"- **{md_text(t)}.** {md_text(d)}" for t, d in NOTES["bugs"]]
+    L += ["", "## Known issues", ""] + [f"- **{md_text(t)}.** {md_text(d)}" for t, d in NOTES["known"]]
     L += ["", "## Docs gaps", "",
           "Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cucumber/", ""]
-    L += [f"- **{t}.** {d}" for t, d in NOTES["gaps"]]
+    L += [f"- **{md_text(t)}.** {md_text(d)}" for t, d in NOTES["gaps"]]
     L += ["", "## Not tested and blocked", "", "| ID | Status | Why |", "|---|---|---|"]
     for r in rows:
         if r["Status"] in ("Not tested", "Blocked"):
             L.append(f"| {r['ID']} | {r['Status']} | {md_cell(r['Notes'] or r['Actual'])} |")
-    L += ["", "## Notes about this run", ""] + [f"- {n}" for n in NOTES["project"]]
+    L += ["", "## Notes about this run", ""] + [f"- {md_text(n)}" for n in NOTES["project"]]
     L += ["", "## Local runs", "",
           "| ID | Check | Expected | Actual | Status |", "|---|---|---|---|---|"]
     for r in rows:
@@ -240,12 +263,12 @@ def make_html(rows):
         H.append(f"<h2>{title}</h2>")
         if key == "gaps":
             H.append('<p class="muted">Checked on 2026-12-07 against https://www.testmuai.com/support/docs/espresso-cucumber/</p>')
-        H.append("<ul>" + "".join(f"<li><b>{e(t)}.</b> {e(d)}</li>" for t, d in NOTES[key]) + "</ul>")
+        H.append("<ul>" + "".join(f"<li><b>{html_text(t)}.</b> {html_text(d)}</li>" for t, d in NOTES[key]) + "</ul>")
     H.append("<h2>Not tested and blocked</h2><div class=\"wrap\"><table><tr><th>ID</th><th>Status</th><th>Why</th></tr>")
     for r in rows:
         if r["Status"] in ("Not tested", "Blocked"):
             H.append(f'<tr><td class="id">{e(r["ID"])}</td><td>{badge(r["Status"])}</td><td>{e(r["Notes"] or r["Actual"])}</td></tr>')
-    H.append("</table></div><h2>Notes about this run</h2><ul>" + "".join(f"<li>{e(n)}</li>" for n in NOTES["project"]) + "</ul>")
+    H.append("</table></div><h2>Notes about this run</h2><ul>" + "".join(f"<li>{html_text(n)}</li>" for n in NOTES["project"]) + "</ul>")
 
     def table(g):
         out = ['<div class="wrap"><table><tr><th>ID</th><th>Check</th><th>Expected</th><th>Actual</th><th>Status</th><th>Build / Job ID</th></tr>']
