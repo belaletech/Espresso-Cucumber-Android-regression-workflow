@@ -1,0 +1,121 @@
+{"level":"debug","time":"2026-12-07T20:45:53.131+0530","caller":"cmd/bin.go:138","msg":"cli os: darwin, cli arch: arm64"}
+{"level":"debug","time":"2026-12-07T20:45:53.131+0530","caller":"cmd/bin.go:139","msg":"Current binary version: 0.2.373, Environment: prod"}
+{"level":"debug","time":"2026-12-07T20:45:54.129+0530","caller":"cmd/bin.go:148","msg":"Upstream version details: {Name:cli Min:0.2.365 Max:0.2.373} "}
+{"level":"info","time":"2026-12-07T20:45:54.129+0530","caller":"cmd/bin.go:196","msg":"Generating TraceID for tracking request: 01M98H6P6G093SQA795YE01NPT \n"}
+{"level":"debug","time":"2026-12-07T20:45:55.899+0530","caller":"core/lifecycle.go:130","msg":"Setting environment"}
+{"level":"debug","time":"2026-12-07T20:45:55.900+0530","caller":"core/lifecycle.go:133","msg":"Parsing config"}
+{"level":"debug","time":"2026-12-07T20:45:55.900+0530","caller":"yamlconfigmanager/setup.go:750","msg":"Custom location for .hyperexecute.yaml specified. Using: hyperexecute.yaml"}
+{"level":"debug","time":"2026-12-07T20:45:55.900+0530","caller":"yamlconfigmanager/setup.go:119","msg":"using hyperexecute config from : hyperexecute.yaml"}
+{"level":"debug","time":"2026-12-07T20:45:55.908+0530","caller":"yamlconfigmanager/setup.go:2425","msg":"Autodetecting test type in files of path : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.3frYOT"}
+{"level":"debug","time":"2026-12-07T20:45:55.908+0530","caller":"yamlconfigmanager/setup.go:1843","msg":"dynamic discovery redirect: flag off, keeping mode=dynamic"}
+{"level":"debug","time":"2026-12-07T20:45:55.908+0530","caller":"yamlconfigmanager/setup.go:574","msg":"Tunnel: false"}
+{"level":"warn","time":"2026-12-07T20:45:55.908+0530","caller":"models/HypertestYamlConfig.go:1097","msg":"WARN: Screenshot download is currently not supported in Espresso/XCUI."}
+{"level":"info","time":"2026-12-07T20:45:55.909+0530","caller":"models/HypertestYamlConfig.go:1022","msg":"\nExecution Plan"}
+{"level":"info","time":"2026-12-07T20:45:55.909+0530","caller":"models/HypertestYamlConfig.go:823","msg":"Mode:    autosplit"}
+{"level":"info","time":"2026-12-07T20:45:55.909+0530","caller":"models/HypertestYamlConfig.go:883","msg":"Runson:    android"}
+{"level":"info","time":"2026-12-07T20:45:55.909+0530","caller":"models/HypertestYamlConfig.go:891","msg":"Concurrency:    2"}
+{"level":"info","time":"2026-12-07T20:45:55.909+0530","caller":"models/HypertestYamlConfig.go:908","msg":"Framework:"}
+{"level":"info","time":"2026-12-07T20:45:55.909+0530","caller":"models/HypertestYamlConfig.go:909","msg":"    Name:    android/espresso"}
+{"level":"info","time":"2026-12-07T20:45:55.909+0530","caller":"models/HypertestYamlConfig.go:926","msg":"    Discovery Mode:    local"}
+{"level":"info","time":"2026-12-07T20:45:55.909+0530","caller":"models/HypertestYamlConfig.go:944","msg":"    discoveryType:    "}
+{"level":"info","time":"2026-12-07T20:45:55.909+0530","caller":"models/HypertestYamlConfig.go:955","msg":"Report:    enabled"}
+{"level":"info","time":"2026-12-07T20:45:55.909+0530","caller":"models/HypertestYamlConfig.go:1035","msg":""}
+{"level":"debug","time":"2026-12-07T20:45:55.909+0530","caller":"filevalidator/setup.go:50","msg":"Warning: Checking data.json file in current directory, no dataJsonPath found in .hyperexecute.yaml"}
+{"level":"debug","time":"2026-12-07T20:45:55.909+0530","caller":"filevalidator/setup.go:54","msg":"Warning: data.json file doesn't exist"}
+{"level":"debug","time":"2026-12-07T20:45:58.475+0530","caller":"frameworks/framework.go:61","msg":"version: 0.2"}
+{"level":"info","time":"2026-12-07T20:45:59.384+0530","caller":"espresso/espresso.go:330","msg":"Unique Id for App - lt://APP10160452521796652327437666"}
+{"level":"info","time":"2026-12-07T20:46:01.424+0530","caller":"espresso/espresso.go:347","msg":"Unique Id for TestSuite App - lt://APP10160171271796652337522542"}
+{"level":"debug","time":"2026-12-07T20:46:18.747+0530","caller":"events/manager.go:97","msg":"Starting event manager"}
+{"level":"debug","time":"2026-12-07T20:46:18.748+0530","caller":"events/manager.go:99","msg":"SSE enabled, getting SSE connection"}
+{"level":"debug","time":"2026-12-07T20:46:18.747+0530","caller":"core/lifecycle.go:368","msg":"Job ID: 2444da81-d22f-4576-b1ed-7f4899ddf168"}
+{"level":"debug","time":"2026-12-07T20:46:18.748+0530","caller":"core/lifecycle.go:371","msg":"User - <redacted>, triggered job with ID 2444da81-d22f-4576-b1ed-7f4899ddf168 from CLI"}
+{"level":"debug","time":"2026-12-07T20:46:18.748+0530","caller":"core/lifecycle.go:374","msg":"User has provided android/espresso as test type for the job with ID 2444da81-d22f-4576-b1ed-7f4899ddf168"}
+{"level":"debug","time":"2026-12-07T20:46:18.753+0530","caller":"receptionmanager/setup.go:471","msg":"number of entries in runtimes: 0, switching to new yaml format"}
+{"level":"debug","time":"2026-12-07T20:46:18.753+0530","caller":"receptionmanager/setup.go:500","msg":"number of entries in partialreports: 0, switching to new yaml format"}
+{"level":"debug","time":"2026-12-07T20:46:18.753+0530","caller":"receptionmanager/setup.go:245","msg":"policy enforce: feature flag off, skipping enforcement"}
+{"level":"debug","time":"2026-12-07T20:46:18.753+0530","caller":"receptionmanager/setup.go:379","msg":"Uploading yaml : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.3frYOT/.updatedhyperexecute.yaml"}
+{"level":"debug","time":"2026-12-07T20:46:18.755+0530","caller":"storage/azure.go:59","msg":"Payload size: 3.77 kB, source path /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.3frYOT/.updatedhyperexecute.yaml"}
+{"level":"debug","time":"2026-12-07T20:46:18.757+0530","caller":"utils/azcopy.go:133","msg":"Downloading dependency binary ..................."}
+{"level":"debug","time":"2026-12-07T20:46:18.866+0530","caller":"utils/azcopy.go:90","msg":"Downloading dependency to upload files"}
+{"level":"debug","time":"2026-12-07T20:46:19.978+0530","caller":"events/manager.go:288","msg":"connection to hyperexecute server established successfully."}
+{"level":"info","time":"2026-12-07T20:46:40.663+0530","caller":"utils/azcopy.go:108","msg":"✔ Dependency binary downloaded successfully"}
+{"level":"debug","time":"2026-12-07T20:46:40.663+0530","caller":"utils/azcopy.go:184","msg":"returning from fallback"}
+{"level":"debug","time":"2026-12-07T20:46:42.717+0530","caller":"storage/azure.go:83","msg":"Azcopy output: \n\r100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0151\nTotal time taken to upload(min) :0.0333\n, stderr: "}
+{"level":"info","time":"2026-12-07T20:46:42.717+0530","caller":"storage/azure.go:122","msg":"File: /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.3frYOT/.updatedhyperexecute.yaml upload completed in 23.963801167s"}
+{"level":"debug","time":"2026-12-07T20:46:42.718+0530","caller":"storage/azure.go:59","msg":"Payload size: 623 B, source path mask-2444da81-d22f-4576-b1ed-7f4899ddf168.yaml"}
+{"level":"debug","time":"2026-12-07T20:46:44.781+0530","caller":"storage/azure.go:83","msg":"Azcopy output: \n\r100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0025\nTotal time taken to upload(min) :0.0334\n, stderr: "}
+{"level":"info","time":"2026-12-07T20:46:44.781+0530","caller":"storage/azure.go:122","msg":"File: mask-2444da81-d22f-4576-b1ed-7f4899ddf168.yaml upload completed in 2.062693083s"}
+{"level":"debug","time":"2026-12-07T20:46:44.781+0530","caller":"httpclient/client.go:45","msg":"[DEBUG] POST https://api-hyperexecute.lambdatest.com/dispatcher/api/dispatcher"}
+{"level":"info","time":"2026-12-07T20:46:47.520+0530","caller":"dispatchermanager/setup.go:94","msg":"Dispatch attempt to https://api-hyperexecute.lambdatest.com/dispatcher returned status 200"}
+{"level":"debug","time":"2026-12-07T20:46:47.521+0530","caller":"jobmanager/sse_setup.go:192","msg":"Task id: HYPL-2425799-1796656605918488502BIV"}
+{"level":"debug","time":"2026-12-07T20:46:47.521+0530","caller":"jobmanager/sse_setup.go:193","msg":"Sending new task alert to stage manager for taskId: HYPL-2425799-1796656605918488502BIV"}
+{"level":"debug","time":"2026-12-07T20:46:47.521+0530","caller":"jobmanager/sse_setup.go:192","msg":"Task id: HYPL-2425799-1796656605924341994GMM"}
+{"level":"debug","time":"2026-12-07T20:46:47.521+0530","caller":"jobmanager/sse_setup.go:193","msg":"Sending new task alert to stage manager for taskId: HYPL-2425799-1796656605924341994GMM"}
+{"level":"info","time":"2026-12-07T20:47:03.084+0530","caller":"jobmanager/sse_setup.go:84","msg":"\nJob 2444da81-d22f-4576-b1ed-7f4899ddf168 has started RUNNING"}
+{"level":"info","time":"2026-12-07T20:47:03.086+0530","caller":"jobmanager/manager.go:132","msg":"Build Link: https://appautomation.lambdatest.com/build?jobid=2444da81-d22f-4576-b1ed-7f4899ddf168\n"}
+{"level":"info","time":"2026-12-07T20:47:10.274+0530","caller":"terminal/terminal.go:187","msg":"✔ [1]  Calculator/Add numbers 2 (9s)\n"}
+{"level":"info","time":"2026-12-07T20:47:14.156+0530","caller":"terminal/terminal.go:187","msg":"✔ [2]  Calculator/Add numbers 1 (8s)\n"}
+{"level":"info","time":"2026-12-07T20:47:17.982+0530","caller":"terminal/terminal.go:187","msg":"✔ [1]  Checkout/Checkout item (8s)\n"}
+{"level":"info","time":"2026-12-07T20:47:22.552+0530","caller":"terminal/terminal.go:187","msg":"✔ [2]  Calculator/Add numbers 3 (7s)\n"}
+{"level":"info","time":"2026-12-07T20:47:30.436+0530","caller":"terminal/terminal.go:187","msg":"✔ [2]  Checkout/Ignored item (7s)\n"}
+{"level":"info","time":"2026-12-07T20:47:34.783+0530","caller":"terminal/terminal.go:187","msg":"x [1]  Intentional failure/Intentional failure (16s)\n"}
+{"level":"info","time":"2026-12-07T20:47:40.503+0530","caller":"terminal/terminal.go:187","msg":"✔ [2]  Login/Login invalid (9s)\n"}
+{"level":"info","time":"2026-12-07T20:47:44.676+0530","caller":"terminal/terminal.go:187","msg":"✔ [1]  Login/Login valid (9s)\n"}
+{"level":"info","time":"2026-12-07T20:47:46.608+0530","caller":"jobmanager/sse_setup.go:86","msg":"\nJob 2444da81-d22f-4576-b1ed-7f4899ddf168 has  FAILED "}
+{"level":"info","time":"2026-12-07T20:47:46.608+0530","caller":"jobmanager/manager.go:132","msg":"Build Link: https://appautomation.lambdatest.com/build?jobid=2444da81-d22f-4576-b1ed-7f4899ddf168\n"}
+{"level":"error","time":"2026-12-07T20:47:46.608+0530","caller":"jobmanager/sse_setup.go:121","msg":"2026-12-07T20:45:52+05:30    error    ERR::JOB::STS     Job failed!"}
+{"level":"debug","time":"2026-12-07T20:47:46.608+0530","caller":"jobmanager/sse_setup.go:134","msg":"\n\nJob status"}
+{"level":"info","time":"2026-12-07T20:47:46.608+0530","caller":"jobmanager/sse_setup.go:149","msg":" ID: 2444da81-d22f-4576-b1ed-7f4899ddf168\n Status:  FAILED \n Remark: failed\n OrgID: 2425799\n Created: 2026-12-07 15:16:18 +0000 UTC\n Updated: 2026-12-07 15:17:43 +0000 UTC\n global timeout: 90\n testsuite timeout: 90\n retry on failure: false\n start time: 2026-12-07 15:17:00 +0000 UTC\n end time: 2026-12-07 15:17:43 +0000 UTC\n duration: 43s"}
+{"level":"info","time":"2026-12-07T20:47:46.609+0530","caller":"jobmanager/sse_setup.go:155","msg":"\n\nTask status\n"}
+{"level":"info","time":"2026-12-07T20:47:46.609+0530","caller":"jobmanager/sse_setup.go:161","msg":" ID: HYPL-2425799-1796656605918488502BIV\n Status: failed\n Remark: failed\n Created: 2026-12-07 15:16:46 +0000 UTC\n Updated: 2026-12-07 15:17:43 +0000 UTC\n context: {\"_jobId\": \"2444da81-d22f-4576-b1ed-7f4899ddf168\", \"_taskId\": \"HYPL-2425799-1796656605918488502BIV\", \"_sanctumIntent\": \"hyperexecute-linux\", \"_parentTestIntent\": \"hyperexecute-linux\", \"_adbEspressoSupport\": \"false\", \"_whiteLabelProductTag\": \"\"}\n tunnel name: \n os: android\n start time: 2026-12-07 15:17:00 +0000 UTC\n end time: 2026-12-07 15:17:43 +0000 UTC\n duration: 43s"}
+{"level":"info","time":"2026-12-07T20:47:46.609+0530","caller":"jobmanager/sse_setup.go:166","msg":"\n"}
+{"level":"info","time":"2026-12-07T20:47:46.609+0530","caller":"jobmanager/sse_setup.go:161","msg":" ID: HYPL-2425799-1796656605924341994GMM\n Status: passed\n Remark: passed\n Created: 2026-12-07 15:16:46 +0000 UTC\n Updated: 2026-12-07 15:17:39 +0000 UTC\n context: {\"_jobId\": \"2444da81-d22f-4576-b1ed-7f4899ddf168\", \"_taskId\": \"HYPL-2425799-1796656605924341994GMM\", \"_sanctumIntent\": \"hyperexecute-linux\", \"_parentTestIntent\": \"hyperexecute-linux\", \"_adbEspressoSupport\": \"false\", \"_whiteLabelProductTag\": \"\"}\n tunnel name: \n os: android\n start time: 2026-12-07 15:17:05 +0000 UTC\n end time: 2026-12-07 15:17:39 +0000 UTC\n duration: 34s"}
+{"level":"info","time":"2026-12-07T20:47:46.609+0530","caller":"jobmanager/sse_setup.go:166","msg":"\n"}
+{"level":"info","time":"2026-12-07T20:47:46.609+0530","caller":"core/lifecycle.go:671","msg":"taskId:HYPL-2425799-1796656605918488502BIV has failed with remark: failed\n"}
+{"level":"info","time":"2026-12-07T20:47:46.619+0530","caller":"core/lifecycle.go:780","msg":"Downloading artifacts..."}
+{"level":"info","time":"2026-12-07T20:47:47.469+0530","caller":"jobmanager/JobSummaryManager.go:54","msg":"\n FAILED \n"}
+{"level":"info","time":"2026-12-07T20:47:47.469+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Test Execution Time:                  43s"}
+{"level":"info","time":"2026-12-07T20:47:47.469+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Job Duration Time:                    43s"}
+{"level":"info","time":"2026-12-07T20:47:47.469+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Total Tasks:                          2"}
+{"level":"info","time":"2026-12-07T20:47:47.469+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Cumulative Time Consumed:             1m17s"}
+{"level":"info","time":"2026-12-07T20:47:47.469+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Total Stages:                         8"}
+{"level":"info","time":"2026-12-07T20:47:47.469+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Pass discovery stage percentage:      0.00%"}
+{"level":"info","time":"2026-12-07T20:47:47.469+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Failed discovery stage percentage:    0.00%"}
+{"level":"info","time":"2026-12-07T20:47:47.469+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Pass pre stage percentage:            0.00%"}
+{"level":"info","time":"2026-12-07T20:47:47.469+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Failed pre stage percentage:          0.00%"}
+{"level":"info","time":"2026-12-07T20:47:47.470+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Pass test stage percentage:           87.50%"}
+{"level":"info","time":"2026-12-07T20:47:47.470+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Failed test stage percentage:         12.50%"}
+{"level":"info","time":"2026-12-07T20:47:47.470+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Pass post stage percentage:           0.00%"}
+{"level":"info","time":"2026-12-07T20:47:47.470+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Failed post stage percentage:         0.00%"}
+{"level":"info","time":"2026-12-07T20:47:47.470+0530","caller":"jobmanager/JobSummaryManager.go:113","msg":"    Failed Tasks:                         1"}
+{"level":"info","time":"2026-12-07T20:47:47.470+0530","caller":"jobmanager/JobSummaryManager.go:58","msg":""}
+{"level":"debug","time":"2026-12-07T20:47:48.127+0530","caller":"artifactsmanager/downloadv0.1.go:150","msg":"Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656616047187154THL"}
+{"level":"debug","time":"2026-12-07T20:47:48.522+0530","caller":"artifactsmanager/downloadv0.1.go:163","msg":"Downloaded device log for testID: RMAA-AND-2425799-1796656616047187154THL"}
+{"level":"debug","time":"2026-12-07T20:47:49.006+0530","caller":"artifactsmanager/downloadv0.1.go:150","msg":"Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656616047225333LGB"}
+{"level":"debug","time":"2026-12-07T20:47:49.217+0530","caller":"artifactsmanager/downloadv0.1.go:163","msg":"Downloaded device log for testID: RMAA-AND-2425799-1796656616047225333LGB"}
+{"level":"debug","time":"2026-12-07T20:47:49.814+0530","caller":"artifactsmanager/downloadv0.1.go:150","msg":"Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656616047248075CVK"}
+{"level":"debug","time":"2026-12-07T20:47:49.836+0530","caller":"artifactsmanager/downloadv0.1.go:163","msg":"Downloaded device log for testID: RMAA-AND-2425799-1796656616047248075CVK"}
+{"level":"debug","time":"2026-12-07T20:47:50.336+0530","caller":"artifactsmanager/downloadv0.1.go:150","msg":"Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656616047293059IVM"}
+{"level":"debug","time":"2026-12-07T20:47:50.419+0530","caller":"artifactsmanager/downloadv0.1.go:163","msg":"Downloaded device log for testID: RMAA-AND-2425799-1796656616047293059IVM"}
+{"level":"debug","time":"2026-12-07T20:47:50.891+0530","caller":"artifactsmanager/downloadv0.1.go:150","msg":"Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656619127256260GEK"}
+{"level":"debug","time":"2026-12-07T20:47:51.070+0530","caller":"artifactsmanager/downloadv0.1.go:163","msg":"Downloaded device log for testID: RMAA-AND-2425799-1796656619127256260GEK"}
+{"level":"debug","time":"2026-12-07T20:47:51.653+0530","caller":"artifactsmanager/downloadv0.1.go:150","msg":"Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656619127276445QWG"}
+{"level":"debug","time":"2026-12-07T20:47:51.851+0530","caller":"artifactsmanager/downloadv0.1.go:163","msg":"Downloaded device log for testID: RMAA-AND-2425799-1796656619127276445QWG"}
+{"level":"debug","time":"2026-12-07T20:47:52.648+0530","caller":"artifactsmanager/downloadv0.1.go:150","msg":"Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656619127285443DSZ"}
+{"level":"debug","time":"2026-12-07T20:47:52.710+0530","caller":"artifactsmanager/downloadv0.1.go:163","msg":"Downloaded device log for testID: RMAA-AND-2425799-1796656619127285443DSZ"}
+{"level":"debug","time":"2026-12-07T20:47:53.250+0530","caller":"artifactsmanager/downloadv0.1.go:150","msg":"Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656619127299593QDJ"}
+{"level":"debug","time":"2026-12-07T20:47:53.312+0530","caller":"artifactsmanager/downloadv0.1.go:163","msg":"Downloaded device log for testID: RMAA-AND-2425799-1796656619127299593QDJ"}
+{"level":"debug","time":"2026-12-07T20:47:53.312+0530","caller":"reportmanager/download.go:148","msg":"Downloading report"}
+{"level":"debug","time":"2026-12-07T20:47:54.325+0530","caller":"reportmanager/download.go:163","msg":"Downloaded espresso report to /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.3frYOT/reports/2444da81-d22f-4576-b1ed-7f4899ddf168/report.xml"}
+{"level":"info","time":"2026-12-07T20:47:54.326+0530","caller":"core/lifecycle.go:798","msg":"Job report downloaded successfully"}
+{"level":"debug","time":"2026-12-07T20:47:54.326+0530","caller":"core/lifecycle.go:735","msg":"Context canceled"}
+{"level":"info","time":"2026-12-07T20:47:54.326+0530","caller":"core/lifecycle.go:738","msg":"Stopping pipeline gracefully"}
+{"level":"error","time":"2026-12-07T20:47:54.326+0530","caller":"core/lifecycle.go:741","msg":"2026-12-07T20:45:52+05:30    error    Exiting with error: Failed tasks found."}
+{"level":"info","time":"2026-12-07T20:47:54.326+0530","caller":"jobmanager/manager.go:132","msg":"Build Link: https://appautomation.lambdatest.com/build?jobid=2444da81-d22f-4576-b1ed-7f4899ddf168\n"}
+{"level":"info","time":"2026-12-07T20:47:54.326+0530","caller":"events/manager.go:338","msg":"context done and stopping SSE"}
+{"level":"debug","time":"2026-12-07T20:47:54.326+0530","caller":"events/manager.go:256","msg":"Stopping event manager"}
+{"level":"debug","time":"2026-12-07T20:47:54.326+0530","caller":"core/lifecycle.go:82","msg":"Quit requested from main goroutine...."}
+{"level":"debug","time":"2026-12-07T20:47:54.326+0530","caller":"core/lifecycle.go:83","msg":"Waiting for the goroutines to exit"}
+{"level":"debug","time":"2026-12-07T20:47:54.326+0530","caller":"core/lifecycle.go:86","msg":"All lifecycle goroutines exited"}
+{"level":"debug","time":"2026-12-07T20:47:54.326+0530","caller":"cmd/bin.go:348","msg":"main: all goroutines have finished."}
+{"level":"debug","time":"2026-12-07T20:47:54.326+0530","caller":"cmd/bin.go:387","msg":"Exiting application due to error Failed tasks found."}

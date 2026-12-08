@@ -1,0 +1,33 @@
+{"level":"debug","time":"2026-12-07T20:45:45.095+0530","caller":"cmd/bin.go:138","msg":"cli os: darwin, cli arch: arm64"}
+{"level":"debug","time":"2026-12-07T20:45:45.096+0530","caller":"cmd/bin.go:139","msg":"Current binary version: 0.2.373, Environment: prod"}
+{"level":"debug","time":"2026-12-07T20:45:45.739+0530","caller":"cmd/bin.go:148","msg":"Upstream version details: {Name:cli Min:0.2.365 Max:0.2.373} "}
+{"level":"info","time":"2026-12-07T20:45:45.739+0530","caller":"cmd/bin.go:196","msg":"Generating TraceID for tracking request: 01M98H6EEW9V3BEGCST5HRBTYX \n"}
+{"level":"debug","time":"2026-12-07T20:45:47.719+0530","caller":"core/lifecycle.go:130","msg":"Setting environment"}
+{"level":"debug","time":"2026-12-07T20:45:47.719+0530","caller":"core/lifecycle.go:133","msg":"Parsing config"}
+{"level":"debug","time":"2026-12-07T20:45:47.720+0530","caller":"yamlconfigmanager/setup.go:750","msg":"Custom location for .hyperexecute.yaml specified. Using: hyperexecute.yaml"}
+{"level":"debug","time":"2026-12-07T20:45:47.720+0530","caller":"yamlconfigmanager/setup.go:119","msg":"using hyperexecute config from : hyperexecute.yaml"}
+{"level":"debug","time":"2026-12-07T20:45:47.722+0530","caller":"yamlconfigmanager/setup.go:2425","msg":"Autodetecting test type in files of path : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.sWK4at"}
+{"level":"debug","time":"2026-12-07T20:45:47.722+0530","caller":"yamlconfigmanager/setup.go:1843","msg":"dynamic discovery redirect: flag off, keeping mode=dynamic"}
+{"level":"debug","time":"2026-12-07T20:45:47.722+0530","caller":"yamlconfigmanager/setup.go:574","msg":"Tunnel: false"}
+{"level":"warn","time":"2026-12-07T20:45:47.722+0530","caller":"models/HypertestYamlConfig.go:1097","msg":"WARN: Screenshot download is currently not supported in Espresso/XCUI."}
+{"level":"info","time":"2026-12-07T20:45:47.723+0530","caller":"models/HypertestYamlConfig.go:1022","msg":"\nExecution Plan"}
+{"level":"info","time":"2026-12-07T20:45:47.723+0530","caller":"models/HypertestYamlConfig.go:823","msg":"Mode:    autosplit"}
+{"level":"info","time":"2026-12-07T20:45:47.723+0530","caller":"models/HypertestYamlConfig.go:883","msg":"Runson:    android"}
+{"level":"info","time":"2026-12-07T20:45:47.723+0530","caller":"models/HypertestYamlConfig.go:891","msg":"Concurrency:    1"}
+{"level":"info","time":"2026-12-07T20:45:47.723+0530","caller":"models/HypertestYamlConfig.go:908","msg":"Framework:"}
+{"level":"info","time":"2026-12-07T20:45:47.723+0530","caller":"models/HypertestYamlConfig.go:909","msg":"    Name:    android/espresso"}
+{"level":"info","time":"2026-12-07T20:45:47.723+0530","caller":"models/HypertestYamlConfig.go:926","msg":"    Discovery Mode:    local"}
+{"level":"info","time":"2026-12-07T20:45:47.723+0530","caller":"models/HypertestYamlConfig.go:944","msg":"    discoveryType:    "}
+{"level":"info","time":"2026-12-07T20:45:47.723+0530","caller":"models/HypertestYamlConfig.go:955","msg":"Report:    enabled"}
+{"level":"info","time":"2026-12-07T20:45:47.723+0530","caller":"models/HypertestYamlConfig.go:1035","msg":""}
+{"level":"debug","time":"2026-12-07T20:45:47.723+0530","caller":"filevalidator/setup.go:50","msg":"Warning: Checking data.json file in current directory, no dataJsonPath found in .hyperexecute.yaml"}
+{"level":"debug","time":"2026-12-07T20:45:47.723+0530","caller":"filevalidator/setup.go:54","msg":"Warning: data.json file doesn't exist"}
+{"level":"debug","time":"2026-12-07T20:45:50.335+0530","caller":"frameworks/framework.go:61","msg":"version: 0.2"}
+{"level":"info","time":"2026-12-07T20:45:51.224+0530","caller":"espresso/espresso.go:330","msg":"Unique Id for App - lt://APP10160452521796652327437666"}
+{"level":"info","time":"2026-12-07T20:45:51.734+0530","caller":"espresso/espresso.go:347","msg":"Unique Id for TestSuite App - lt://APP1016044391796655787063958"}
+{"level":"error","time":"2026-12-07T20:46:00.567+0530","caller":"core/lifecycle.go:954","msg":"2026-12-07T20:45:44+05:30    error    Cucumber could not start with the given cucumberOptions. Please check the tags expression, the feature paths and the name regular expression. Cause: java.lang.Exception: (jobId: d3d04368-007e-404d-aa18-b127505462ed) - Error doing test discovery."}
+{"level":"debug","time":"2026-12-07T20:46:00.568+0530","caller":"core/lifecycle.go:82","msg":"Quit requested from main goroutine...."}
+{"level":"debug","time":"2026-12-07T20:46:00.568+0530","caller":"core/lifecycle.go:83","msg":"Waiting for the goroutines to exit"}
+{"level":"debug","time":"2026-12-07T20:46:00.568+0530","caller":"core/lifecycle.go:86","msg":"All lifecycle goroutines exited"}
+{"level":"debug","time":"2026-12-07T20:46:00.568+0530","caller":"cmd/bin.go:348","msg":"main: all goroutines have finished."}
+{"level":"debug","time":"2026-12-07T20:46:00.568+0530","caller":"cmd/bin.go:387","msg":"Exiting application due to error Cucumber could not start with the given cucumberOptions. Please check the tags expression, the feature paths and the name regular expression. Cause: java.lang.Exception: (jobId: d3d04368-007e-404d-aa18-b127505462ed)"}

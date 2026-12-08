@@ -1,0 +1,12 @@
+job_id: a274d073-a72a-4381-afb6-2e100e1964a8
+shard_ids (task ids): HYPL-2425799-1796656217320861615KGY, HYPL-2425799-1796656217327130940CSG
+job_status: PASSED  cli_exit_code: 
+tests in HyperExecute report: 6  passed: 6  not passed: 0
+  shard HYPL-2425799-1796656217320861615KGY: 3 tests
+    passed	Login > Login valid	pixel 8 14
+    passed	Calculator > Add numbers 2	pixel 8 14
+    passed	Checkout > Checkout item	pixel 8 14
+  shard HYPL-2425799-1796656217327130940CSG: 3 tests
+    passed	Calculator > Add numbers 1	pixel 8 14
+    passed	Calculator > Add numbers 3	pixel 8 14
+    passed	Login > Login invalid	pixel 8 14

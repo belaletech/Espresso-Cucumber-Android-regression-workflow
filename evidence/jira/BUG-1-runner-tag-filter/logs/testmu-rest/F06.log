@@ -1,0 +1,20 @@
+HTTP 200  -> request: reports/testmu-api/run_20261207T151043Z_96433_request.json  response: reports/testmu-api/run_20261207T151043Z_96433_response.json
+{"status":["Success"],"buildId":["32827679"],"message":[""]}
+
+Build ID: 32827679
+20:40:45 build 32827679: queued
+20:41:16 build 32827679: running
+20:41:52 build 32827679: passed
+testmu-api/run.sh: line 100: syntax error near unexpected token `)'
+exit=2
+20:43:28 build 32827679: passed
+build_id: 32827679
+build_name: reg-F06
+status: passed
+tests: 4  passed: 4  failed: 0  other: 0
+  passed	Checkout item	Pixel 8 14	RMAA-AND-2425799-1796656258581368894NKG
+  passed	Ignored item	Pixel 8 14	RMAA-AND-2425799-1796656258581396269DXI
+  passed	Login invalid	Pixel 8 14	RMAA-AND-2425799-1796656258581442894KNY
+  passed	Login valid	Pixel 8 14	RMAA-AND-2425799-1796656258581463089GTH
+Summary: reports/testmu-api/build_32827679_summary.txt
+exit=0

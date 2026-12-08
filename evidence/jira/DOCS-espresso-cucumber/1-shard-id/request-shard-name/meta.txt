@@ -1,0 +1,6 @@
+request: GET https://mobile-api.lambdatest.com/mobile-automation/api/v1/framework/jobs/8acf0ff6-a0c8-48da-b1c8-2dd201af11de/report/cucumber?shard=smoke-hh-fi
+auth: HTTP Basic, $LT_USERNAME:$LT_ACCESS_KEY (not saved)
+sent_utc: 2026-12-08T09:04:18Z
+sent_ist: 2026-12-08 14:34:18 IST
+http_code=404
+time_total_s=0.437888

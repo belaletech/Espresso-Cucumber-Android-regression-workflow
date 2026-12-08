@@ -1,0 +1,12 @@
+<testsuites>
+    <testsuite name="Duplicate names" tests="2" failures="0" timedout="0" errors="0" skipped="0" time="15" timestamp="2026-12-07T15:17:05Z">
+        <properties>
+            <property shard_id="HYPL-2425799-1796656606607367496QHF"/>
+            <property devicename="pixel 8"/>
+            <property os="Android"/>
+            <property version="14"/>
+        </properties>
+        <testcase name="Same name 1" classname="Duplicate names" result="passed" test_id="RMAA-AND-2425799-1796656620147994301ZKC" time="6.6257" video_url="<redacted>"/>
+        <testcase name="Same name 2" classname="Duplicate names" result="passed" test_id="RMAA-AND-2425799-1796656620148017099ONQ" time="8.6362" video_url="<redacted>"/>
+    </testsuite>
+</testsuites>

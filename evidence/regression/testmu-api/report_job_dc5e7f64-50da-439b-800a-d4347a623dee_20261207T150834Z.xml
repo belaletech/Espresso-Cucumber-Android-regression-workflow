@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite failures="0" name="cucumber.runtime.formatter.JUnitFormatter" skipped="0" tests="5" time="14.149271">
+  <testcase classname="Login" name="Login invalid" time="3.38145">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I log in with username "demo" and password "wrong-password"............passed
+Then I see the login message "Invalid credentials"..........................passed
+]]></system-out>
+  </testcase>
+  <testcase classname="Login" name="Login valid" time="3.099372">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I log in with username "demo" and password "secret123".................passed
+Then I see the login message "Welcome, demo"................................passed
+]]></system-out>
+  </testcase>
+  <testcase classname="Calculator" name="Add numbers 1" time="2.651395">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I add the numbers 1 and 2..............................................passed
+Then the sum is "3".........................................................passed
+]]></system-out>
+  </testcase>
+  <testcase classname="Calculator" name="Add numbers 2" time="2.486619">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I add the numbers 5 and 7..............................................passed
+Then the sum is "12"........................................................passed
+]]></system-out>
+  </testcase>
+  <testcase classname="Calculator" name="Add numbers 3" time="2.530435">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I add the numbers 10 and -4............................................passed
+Then the sum is "6".........................................................passed
+]]></system-out>
+  </testcase>
+</testsuite>

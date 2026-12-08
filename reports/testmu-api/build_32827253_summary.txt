@@ -1,0 +1,7 @@
+build_id: 32827253
+build_name: reg-A06-7x
+status: passed
+tests: 3  passed: 3  failed: 0  other: 0
+  passed	Add numbers 1	Pixel 8 14	RMAA-AND-2425799-1796655969619266847FPB
+  passed	Add numbers 2	Pixel 8 14	RMAA-AND-2425799-1796655969619286341HEK
+  passed	Add numbers 3	Pixel 8 14	RMAA-AND-2425799-1796655969619300072YPA

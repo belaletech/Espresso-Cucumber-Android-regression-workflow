@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite failures="0" name="cucumber.runtime.formatter.JUnitFormatter" skipped="0" tests="1" time="2.465433">
+  <testcase classname="Login" name="Login valid" time="2.465433">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I log in with username "demo" and password "secret123".................passed
+Then I see the login message "Welcome, demo"................................passed
+]]></system-out>
+  </testcase>
+</testsuite>

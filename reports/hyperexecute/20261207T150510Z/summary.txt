@@ -1,0 +1,7 @@
+job_id: not found
+shard_ids (task ids): not found
+job_status: unknown  cli_exit_code: 1
+tests in CLI output: 0  passed: 0  failed: 0
+  log: 2026-12-07T20:35:11+05:30    error    ERR::YML::VAL     Invalid yaml content: shards of a Cucumber suite support only the tags strategy    Error while loading hyperexecute configuration file
+  log: Exiting application due to error ERR::YML::VAL     Invalid yaml content: shards of a Cucumber suite support only the tags strategy
+  log: Error: ERR::YML::VAL     Invalid yaml content: shards of a Cucumber suite support only the tags strategy

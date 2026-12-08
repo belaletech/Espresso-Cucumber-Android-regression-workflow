@@ -1,0 +1,19 @@
+# HyperExecute: autosplit. HyperExecute splits the tests over CONCURRENCY parallel runs by itself.
+# Works for Cucumber and plain Espresso suites. hyperexecute/run.sh fills in the placeholders (concurrency, build name, devices, cucumberOptions).
+version: "0.2"
+concurrency: 1
+runson: android
+autosplit: true
+report: true
+framework:
+  name: "android/espresso"
+  args:
+    buildName: "reg-F09-4x"
+    appPath: app.apk
+    testSuitePath: tests.apk
+    artifacts: true
+    deviceSelectionStrategy: any
+    devices: ["Pixel 8-14"]
+    cucumberOptions:
+      tags: "@dup"
+      plugins: ["json", "junit", "html"]

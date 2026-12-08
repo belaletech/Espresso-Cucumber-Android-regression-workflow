@@ -1,0 +1,1 @@
+{"type":"error","title":"Bad Request Error","message":"cannot use cucumberOptions with class, package, annotation or size filters. Please provide a valid input"}

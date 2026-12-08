@@ -1,0 +1,7 @@
+# way=local-emulator device=emulator-5554 model=sdk_gphone64_arm64 android=17 api=37
+# app=app-debug.apk test=extra-f1-cucumber4-runner.apk type=cucumber tags=@smoke class=<none>
+# command: adb shell am instrument -w -r -e tags '@smoke' com.example.regdemo.f1/com.example.regdemo.f1.IgnoreFilterRunner
+total: 3  passed: 3  failed: 0  ignored: 0
+passed: Checkout > Checkout item
+passed: Login > Login valid
+passed: Login > Login invalid

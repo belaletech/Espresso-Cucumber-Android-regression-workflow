@@ -1,0 +1,7 @@
+request: POST https://mobile-api.lambdatest.com/framework/v1/espresso/build
+body: request.json
+auth: HTTP Basic, $LT_USERNAME:$LT_ACCESS_KEY (not saved)
+sent_utc: 2026-12-07T16:08:07Z
+sent_ist: 2026-12-07 21:38:07 IST
+http_code=200
+time_total_s=1.757659

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite failures="0" name="cucumber.runtime.formatter.JUnitFormatter" skipped="0" tests="3" time="7.88251">
+  <testcase classname="Calculator" name="Add numbers 1" time="2.716594">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I add the numbers 1 and 2..............................................passed
+Then the sum is "3".........................................................passed
+]]></system-out>
+  </testcase>
+  <testcase classname="Calculator" name="Add numbers 2" time="2.591882">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I add the numbers 5 and 7..............................................passed
+Then the sum is "12"........................................................passed
+]]></system-out>
+  </testcase>
+  <testcase classname="Calculator" name="Add numbers 3" time="2.574034">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I add the numbers 10 and -4............................................passed
+Then the sum is "6".........................................................passed
+]]></system-out>
+  </testcase>
+</testsuite>

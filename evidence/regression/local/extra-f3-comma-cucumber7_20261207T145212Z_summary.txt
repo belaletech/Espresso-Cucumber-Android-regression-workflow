@@ -1,0 +1,5 @@
+# way=local-emulator device=emulator-5554 model=sdk_gphone64_arm64 android=17 api=37
+# app=app-debug.apk test=extra-f3-comma-cucumber7.apk type=cucumber tags=@comma class=<none>
+# command: adb shell am instrument -w -r -e tags '@comma' com.example.regdemo.f3c7/io.cucumber.android.runner.CucumberAndroidJUnitRunner
+total: 1  passed: 1  failed: 0  ignored: 0
+passed: Comma names > Login valid, with comma

@@ -1,0 +1,46 @@
+# Build proof
+Mon Dec  7 13:46:11 UTC 2026
+## Tools
+openjdk version "21.0.12.1" 2026-08-18
+Gradle 8.11.1
+AGP 8.7.3 (build.gradle)
+    compileSdk 35
+    buildToolsVersion '36.0.0'
+## APKs (bytes, sha256)
+dist/app-debug.apk  11371 bytes  sha256=fe58d4bcc9c4a36b559534550158fab97aa9d2fdbd7955bf2fe67778d6cf760f
+dist/cucumber4-tests.apk  3240491 bytes  sha256=6384a00fcfa94e366e0cd44f2975b99e6c4796f4f9096b61f63cdf32c756867e
+dist/cucumber7-tests.apk  3825615 bytes  sha256=b1b643cc1efadf24c5f512c7fb20e3645603587389c61f91f79dadc2e85fcffd
+dist/espresso-plain-tests.apk  1879902 bytes  sha256=fbbff461e3d26f1181c4ac40fa1eaf0129abad48d08318f6aec33d2cb63e0f9f
+## Feature files inside Cucumber APKs
+cucumber4:
+  assets/features/checkout.feature
+  assets/features/fail.feature
+  assets/features/login.feature
+  assets/features/outline.feature
+cucumber7:
+  assets/features/checkout.feature
+  assets/features/fail.feature
+  assets/features/login.feature
+  assets/features/outline.feature
+## Instrumentation runner per APK
+dist/cucumber4-tests.apk: io.cucumber.android.runner.CucumberAndroidJUnitRunner
+dist/cucumber7-tests.apk: io.cucumber.android.runner.CucumberAndroidJUnitRunner
+dist/espresso-plain-tests.apk: androidx.test.runner.AndroidJUnitRunner
+## Resolved test libraries
+cucumber4:
+  +--- io.cucumber:cucumber-android:4.10.0
+  +--- androidx.test:core:1.7.0
+  +--- androidx.test:runner:1.7.0 (*)
+  \--- androidx.test.espresso:espresso-core:3.7.0
+cucumber7:
+  +--- io.cucumber:cucumber-android:7.18.1
+  +--- androidx.test:core:1.7.0
+  +--- androidx.test:runner:1.7.0 (*)
+  \--- androidx.test.espresso:espresso-core:3.7.0
+espresso:
+  +--- androidx.test:core:1.7.0
+  +--- androidx.test:runner:1.7.0
+  +--- androidx.test.ext:junit:1.3.0
+  \--- androidx.test.espresso:espresso-core:3.7.0
+## Emulator
+serial=emulator-5554 model=sdk_gphone64_arm64 android=17 api=37 abi=arm64-v8a

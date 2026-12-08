@@ -1,0 +1,3 @@
+com.example.regdemo.espresso
+style WhiteBackgroundDialogTheme
+style WhiteBackgroundTheme

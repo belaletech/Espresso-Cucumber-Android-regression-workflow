@@ -1,0 +1,8 @@
+build_id: 32827945
+build_name: reg-F06-rerun
+status: passed
+tests: 4  passed: 4  failed: 0  other: 0
+  passed	Checkout item	Pixel 8 14	RMAA-AND-2425799-1796656470193198615KKE
+  passed	Ignored item	Pixel 8 14	RMAA-AND-2425799-1796656470193213794QQQ
+  passed	Login invalid	Pixel 8 14	RMAA-AND-2425799-1796656470193251815RWS
+  passed	Login valid	Pixel 8 14	RMAA-AND-2425799-1796656470193268397RHR

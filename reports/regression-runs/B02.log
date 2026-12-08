@@ -1,0 +1,165 @@
+Temp folder: /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T//hyperexecute-run.3b0hQ2 (only hyperexecute.yaml, app.apk, tests.apk)
+Running the HyperExecute CLI. This can take some minutes...
+cli os: darwin, cli arch: arm64
+Current binary version: 0.2.373, Environment: prod
+Upstream version details: {Name:cli Min:0.2.365 Max:0.2.373} 
+Generating TraceID for tracking request: 01M98H6MEY34V8KH4CFS42A7G3 
+Setting environment
+Parsing config
+Custom location for .hyperexecute.yaml specified. Using: hyperexecute.yaml
+using hyperexecute config from : hyperexecute.yaml
+Autodetecting test type in files of path : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.3b0hQ2
+dynamic discovery redirect: flag off, keeping mode=dynamic
+Tunnel: false
+WARN: Screenshot download is currently not supported in Espresso/XCUI.
+Execution Plan
+Mode:    autosplit
+Runson:    android
+Concurrency:    2
+Framework:
+    Name:    android/espresso
+    Discovery Mode:    local
+    discoveryType:    
+Report:    enabled
+Warning: Checking data.json file in current directory, no dataJsonPath found in .hyperexecute.yaml
+Warning: data.json file doesn't exist
+version: 0.2
+Unique Id for App - lt://APP10160452521796652327437666
+Unique Id for TestSuite App - lt://APP10160452521796652339948306
+Job ID: 7900af49-0f2a-473d-9bb0-e1d33d5a9926
+Starting event manager
+User - <redacted>, triggered job with ID 7900af49-0f2a-473d-9bb0-e1d33d5a9926 from CLI
+SSE enabled, getting SSE connection
+User has provided android/espresso as test type for the job with ID 7900af49-0f2a-473d-9bb0-e1d33d5a9926
+number of entries in runtimes: 0, switching to new yaml format
+number of entries in partialreports: 0, switching to new yaml format
+policy enforce: feature flag off, skipping enforcement
+Uploading yaml : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.3b0hQ2/.updatedhyperexecute.yaml
+Payload size: 4.08 kB, source path /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.3b0hQ2/.updatedhyperexecute.yaml
+Downloading dependency binary ...................
+Downloading dependency to upload files
+connection to hyperexecute server established successfully.
+✔ Dependency binary downloaded successfully
+returning from fallback
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0163
+Total time taken to upload(min) :0.0333
+Azcopy output: 
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0163
+Total time taken to upload(min) :0.0333
+, stderr: 
+File: /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.3b0hQ2/.updatedhyperexecute.yaml upload completed in 14.536441417s
+Payload size: 813 B, source path mask-7900af49-0f2a-473d-9bb0-e1d33d5a9926.yaml
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0033
+Total time taken to upload(min) :0.0333
+Azcopy output: 
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0033
+Total time taken to upload(min) :0.0333
+, stderr: 
+File: mask-7900af49-0f2a-473d-9bb0-e1d33d5a9926.yaml upload completed in 2.077455s
+[DEBUG] POST https://api-hyperexecute.lambdatest.com/dispatcher/api/dispatcher
+Dispatch attempt to https://api-hyperexecute.lambdatest.com/dispatcher returned status 200
+Task id: HYPL-2425799-1796656577147235647BPO
+Sending new task alert to stage manager for taskId: HYPL-2425799-1796656577147235647BPO
+Task id: HYPL-2425799-1796656577152983452LYO
+Sending new task alert to stage manager for taskId: HYPL-2425799-1796656577152983452LYO
+Job 7900af49-0f2a-473d-9bb0-e1d33d5a9926 has started RUNNING
+Build Link: https://appautomation.lambdatest.com/build?jobid=7900af49-0f2a-473d-9bb0-e1d33d5a9926
+Job 7900af49-0f2a-473d-9bb0-e1d33d5a9926 has  FAILED 
+Build Link: https://appautomation.lambdatest.com/build?jobid=7900af49-0f2a-473d-9bb0-e1d33d5a9926
+2026-12-07T20:45:50+05:30    error    ERR::JOB::STS     Job failed!
+Job status
+ ID: 7900af49-0f2a-473d-9bb0-e1d33d5a9926
+ Status:  FAILED 
+ Remark: failed
+ OrgID: 2425799
+ Created: 2026-12-07 15:15:59 +0000 UTC
+ Updated: 2026-12-07 15:17:06 +0000 UTC
+ global timeout: 90
+ testsuite timeout: 90
+ retry on failure: false
+ start time: 2026-12-07 15:16:31 +0000 UTC
+ end time: 2026-12-07 15:17:06 +0000 UTC
+ duration: 35s
+Task status
+ ID: HYPL-2425799-1796656577147235647BPO
+ Status: passed
+ Remark: passed
+ Created: 2026-12-07 15:16:17 +0000 UTC
+ Updated: 2026-12-07 15:17:06 +0000 UTC
+ context: {"_jobId": "7900af49-0f2a-473d-9bb0-e1d33d5a9926", "_taskId": "HYPL-2425799-1796656577147235647BPO", "_sanctumIntent": "hyperexecute-linux", "_parentTestIntent": "hyperexecute-linux", "_adbEspressoSupport": "false", "_whiteLabelProductTag": ""}
+ tunnel name: 
+ os: android
+ start time: 2026-12-07 15:16:32 +0000 UTC
+ end time: 2026-12-07 15:17:06 +0000 UTC
+ duration: 34s
+ ID: HYPL-2425799-1796656577152983452LYO
+ Status: failed
+ Remark: failed
+ Created: 2026-12-07 15:16:17 +0000 UTC
+ Updated: 2026-12-07 15:16:46 +0000 UTC
+ context: {"_jobId": "7900af49-0f2a-473d-9bb0-e1d33d5a9926", "_taskId": "HYPL-2425799-1796656577152983452LYO", "_sanctumIntent": "hyperexecute-linux", "_parentTestIntent": "hyperexecute-linux", "_adbEspressoSupport": "false", "_whiteLabelProductTag": ""}
+ tunnel name: 
+ os: android
+ start time: 2026-12-07 15:16:31 +0000 UTC
+ end time: 2026-12-07 15:16:46 +0000 UTC
+ duration: 15s
+taskId:HYPL-2425799-1796656577152983452LYO has failed with remark: failed
+https://api-hyperexecute.lambdatest.com/sentinel/v1.0/tests/7900af49-0f2a-473d-9bb0-e1d33d5a9926
+ FAILED 
+    Test Execution Time:                  34s
+    Job Duration Time:                    35s
+    Total Tasks:                          2
+    Cumulative Time Consumed:             49s
+    Total Stages:                         5
+    Pass discovery stage percentage:      0.00%
+    Failed discovery stage percentage:    0.00%
+    Pass pre stage percentage:            0.00%
+    Failed pre stage percentage:          0.00%
+    Pass test stage percentage:           80.00%
+    Failed test stage percentage:         20.00%
+    Pass post stage percentage:           0.00%
+    Failed post stage percentage:         0.00%
+    Failed Tasks:                         1
+Downloaded device log for testID: RMAA-AND-2425799-1796656587331734151IIR
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656587331734151IIR
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656587331767542XWS
+Downloaded device log for testID: RMAA-AND-2425799-1796656587331767542XWS
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656587331800423FLG
+Downloaded device log for testID: RMAA-AND-2425799-1796656587331800423FLG
+Downloaded device log for testID: RMAA-AND-2425799-1796656587331838917FQB
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656587331838917FQB
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656586795451053EVQ
+Downloaded device log for testID: RMAA-AND-2425799-1796656586795451053EVQ
+Downloading report
+Downloaded espresso report to /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.3b0hQ2/reports/7900af49-0f2a-473d-9bb0-e1d33d5a9926/report.xml
+Job report downloaded successfully
+Context canceled
+                             context done and stopping SSE
+                             Stopping pipeline gracefully
+2026-12-07T20:45:50+05:30    error    Exiting with error: Failed tasks found.
+Stopping event manager
+Build Link: https://appautomation.lambdatest.com/build?jobid=7900af49-0f2a-473d-9bb0-e1d33d5a9926
+Quit requested from main goroutine....
+Waiting for the goroutines to exit
+All lifecycle goroutines exited
+main: all goroutines have finished.
+Exiting application due to error Failed tasks found.
+Error: Failed tasks found.
+job_id: 7900af49-0f2a-473d-9bb0-e1d33d5a9926
+shard_ids (task ids): HYPL-2425799-1796656577147235647BPO, HYPL-2425799-1796656577152983452LYO
+job_status: started  cli_exit_code: 1
+tests in HyperExecute report: 5  passed: 4  not passed: 1
+  shard HYPL-2425799-1796656577152983452LYO: 1 tests
+    failed	Intentional failure > Intentional failure	pixel 8 14
+  shard HYPL-2425799-1796656577147235647BPO: 4 tests
+    passed	Checkout > Checkout item	pixel 8 14
+    passed	Checkout > Ignored item	pixel 8 14
+    passed	Login > Login invalid	pixel 8 14
+    passed	Login > Login valid	pixel 8 14
+  log: 2026-12-07T20:45:50+05:30    error    ERR::JOB::STS     Job failed!
+  log: 2026-12-07T20:45:50+05:30    error    Exiting with error: Failed tasks found.
+  log: Exiting application due to error Failed tasks found.
+  log: Error: Failed tasks found.
+Files: reports/hyperexecute/20261207T151550Z_98738/
+Cucumber XML/ZIP by API: testmu-api/report.sh --job <job_id> [--shard <shard_id>] [--assets]
+exit=1

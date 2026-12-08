@@ -1,0 +1,46 @@
+Temp folder: /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T//hyperexecute-run.HGjPCy (only hyperexecute.yaml, app.apk, tests.apk)
+Running the HyperExecute CLI. This can take some minutes...
+cli os: darwin, cli arch: arm64
+Current binary version: 0.2.373, Environment: prod
+Upstream version details: {Name:cli Min:0.2.365 Max:0.2.373} 
+Generating TraceID for tracking request: 01M98H1JQS782T53FE7MFMM12K 
+Setting environment
+Parsing config
+Custom location for .hyperexecute.yaml specified. Using: hyperexecute.yaml
+using hyperexecute config from : hyperexecute.yaml
+Autodetecting test type in files of path : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.HGjPCy
+dynamic discovery redirect: flag off, keeping mode=dynamic
+Tunnel: false
+WARN: Screenshot download is currently not supported in Espresso/XCUI.
+Execution Plan
+Mode:    autosplit
+Runson:    android
+Concurrency:    1
+Framework:
+    Name:    android/espresso
+    Discovery Mode:    local
+    discoveryType:    
+Report:    enabled
+Warning: Checking data.json file in current directory, no dataJsonPath found in .hyperexecute.yaml
+Warning: data.json file doesn't exist
+version: 0.2
+Unique Id for App - lt://APP10160452521796652327437666
+Unique Id for TestSuite App - lt://APP10160452521796652339948306
+2026-12-07T20:43:04+05:30    error    No tests matched your filters. Please verify that your filters are correctly configured and that the test suite contains the expected tests. (jobId: a9614a4e-7082-411a-81b2-defadb4824cd) - Error doing test discovery.
+Quit requested from main goroutine....
+Waiting for the goroutines to exit
+All lifecycle goroutines exited
+main: all goroutines have finished.
+Exiting application due to error No tests matched your filters. Please verify that your filters are correctly configured and that the test suite contains the expected tests. (jobId: a9614a4e-7082-411a-81b2-defadb4824cd)
+Error: No tests matched your filters. Please verify that your filters are correctly configured and that the test suite contains the expected tests. (jobId: a9614a4e-7082-411a-81b2-defadb4824cd)
+job_id: not found
+shard_ids (task ids): not found
+job_status: unknown  cli_exit_code: 1
+tests in HyperExecute report: no report.xml downloaded
+tests in CLI output: 0
+  log: 2026-12-07T20:43:04+05:30    error    No tests matched your filters. Please verify that your filters are correctly configured and that the test suite contains the expected tests. (jobId: a9614a4e-7082-411a-81b2-defadb4824cd) - Error doing test discovery.
+  log: Exiting application due to error No tests matched your filters. Please verify that your filters are correctly configured and that the test suite contains the expected tests. (jobId: a9614a4e-7082-411a-81b2-defadb4824cd)
+  log: Error: No tests matched your filters. Please verify that your filters are correctly configured and that the test suite contains the expected tests. (jobId: a9614a4e-7082-411a-81b2-defadb4824cd)
+Files: reports/hyperexecute/20261207T151304Z_97543/
+Cucumber XML/ZIP by API: testmu-api/report.sh --job <job_id> [--shard <shard_id>] [--assets]
+exit=1

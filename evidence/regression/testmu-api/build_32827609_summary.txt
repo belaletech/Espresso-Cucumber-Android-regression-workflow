@@ -1,0 +1,7 @@
+build_id: 32827609
+build_name: reg-A16-4x
+status: passed
+tests: 3  passed: 3  failed: 0  other: 0
+  passed	Checkout item	Pixel 8 14	RMAA-AND-2425799-1796656187849314975CXH
+  passed	Login invalid	Pixel 8 14	RMAA-AND-2425799-1796656187849433772UOM
+  passed	Login valid	Pixel 8 14	RMAA-AND-2425799-1796656187849456835NWG

@@ -1,0 +1,22 @@
+<testsuites>
+    <testsuite name="com.example.regdemo.espresso.CheckoutEspressoTest" tests="2" failures="0" timedout="0" errors="0" skipped="0" time="13" timestamp="2026-12-07T15:13:53Z">
+        <properties>
+            <property shard_id="HYPL-2425799-1796656421911971557MGI"/>
+            <property devicename="pixel 8"/>
+            <property os="Android"/>
+            <property version="14"/>
+        </properties>
+        <testcase name="checkoutWithEmptyCart" classname="com.example.regdemo.espresso.CheckoutEspressoTest" result="passed" test_id="RMAA-AND-2425799-1796656429680248337CUH" time="6.4932" video_url="<redacted>"/>
+        <testcase name="checkoutWithOneItem" classname="com.example.regdemo.espresso.CheckoutEspressoTest" result="passed" test_id="RMAA-AND-2425799-1796656429680261531FJV" time="6.5343" video_url="<redacted>"/>
+    </testsuite>
+    <testsuite name="com.example.regdemo.espresso.LoginEspressoTest" tests="2" failures="0" timedout="0" errors="0" skipped="0" time="14" timestamp="2026-12-07T15:13:57Z">
+        <properties>
+            <property shard_id="HYPL-2425799-1796656421906836356RJV"/>
+            <property devicename="pixel 8"/>
+            <property os="Android"/>
+            <property version="14"/>
+        </properties>
+        <testcase name="invalidLoginShowsError" classname="com.example.regdemo.espresso.LoginEspressoTest" result="passed" test_id="RMAA-AND-2425799-1796656433659058169HJN" time="6.8019" video_url="<redacted>"/>
+        <testcase name="validLoginShowsWelcome" classname="com.example.regdemo.espresso.LoginEspressoTest" result="passed" test_id="RMAA-AND-2425799-1796656433659094466KIT" time="6.7737" video_url="<redacted>"/>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,12 @@
+# way=local-emulator device=emulator-5554 model=sdk_gphone64_arm64 android=17 api=37
+# app=app-debug.apk test=cucumber4-tests.apk type=cucumber tags=<none> class=<none>
+# command: adb shell am instrument -w -r com.example.regdemo.cucumber4/io.cucumber.android.runner.CucumberAndroidJUnitRunner
+total: 8  passed: 7  failed: 1  ignored: 0
+FAILED (assertion): Intentional failure > Intentional failure
+passed: Checkout > Checkout item
+passed: Checkout > Ignored item
+passed: Login > Login valid
+passed: Login > Login invalid
+passed: Calculator > Add numbers 1
+passed: Calculator > Add numbers 2
+passed: Calculator > Add numbers 3

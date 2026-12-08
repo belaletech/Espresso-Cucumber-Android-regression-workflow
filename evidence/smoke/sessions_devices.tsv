@@ -1,0 +1,12 @@
+build_id	build_name	test_id	name	status	device	android
+32823187	smoke-S1-cucumber4	RMAA-AND-2425799-1796652360183490201UCS	Login valid	passed	Pixel 8	14
+32823187	smoke-S1-cucumber4	RMAA-AND-2425799-1796652360183443970RUY	Checkout item	passed	Pixel 8	14
+32823187	smoke-S1-cucumber4	RMAA-AND-2425799-1796652360183476082HPA	Login invalid	passed	Pixel 8	14
+32823241	smoke-S2-cucumber7	RMAA-AND-2425799-1796652418800296555EQR	Checkout item	passed	Pixel 8	14
+32823241	smoke-S2-cucumber7	RMAA-AND-2425799-1796652418800352038VJC	Login invalid	passed	Pixel 8	14
+32823241	smoke-S2-cucumber7	RMAA-AND-2425799-1796652418800365828YOC	Login valid	passed	Pixel 8	14
+32824131	smoke-S3-espresso	RMAA-AND-2425799-1796653034982598397FFC	checkoutWithEmptyCart	passed	Pixel 8	14
+32824131	smoke-S3-espresso	RMAA-AND-2425799-1796653034982619713KJT	checkoutWithOneItem	passed	Pixel 8	14
+32824131	smoke-S3-espresso	RMAA-AND-2425799-1796653034982652940TSU	invalidLoginShowsError	passed	Pixel 8	14
+32824131	smoke-S3-espresso	RMAA-AND-2425799-1796653034982668627VYF	validLoginShowsWelcome	passed	Pixel 8	14
+32824299	Cucumber smoke shard	RMAA-AND-2425799-1796653189734907311OGQ	Login valid	passed	Galaxy S23	13

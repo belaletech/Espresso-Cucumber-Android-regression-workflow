@@ -1,0 +1,5 @@
+build_id: 32827263
+build_name: reg-A05-7x
+status: passed
+tests: 1  passed: 1  failed: 0  other: 0
+  passed	Login invalid	Pixel 8 14	RMAA-AND-2425799-1796655975775507508NLT

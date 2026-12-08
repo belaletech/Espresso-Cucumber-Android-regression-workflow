@@ -1,0 +1,5 @@
+# way=local-emulator device=emulator-5554 model=sdk_gphone64_arm64 android=17 api=37
+# app=app-debug.apk test=extra-f1-cucumber4-runner.apk type=cucumber tags=@smoke and not @Ignore class=<none>
+# command: adb shell am instrument -w -r -e tags '@smoke and not @Ignore' com.example.regdemo.f1/com.example.regdemo.f1.IgnoreFilterRunner
+total: 1  passed: 0  failed: 1  ignored: 0
+FAILED (assertion): io.cucumber.junit.CucumberJUnitRunnerBuilder > initializationError

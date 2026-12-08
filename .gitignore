@@ -5,23 +5,6 @@ local.properties
 .env
 .env.*
 
-# Build output
-build/
-**/build/
-.gradle/
-**/.gradle/
-dist/
-*.apk
-
-# Run output: everything in reports/ stays local, except the regression report
-reports/*
-!reports/regression/
-reports/regression/*
-!reports/regression/REPORT.md
-!reports/regression/REPORT.html
-
-# Raw proof (API responses, logs, downloads) stays local
-evidence/
 
 # Claude files (local only)
 CLAUDE.md
@@ -45,3 +28,8 @@ hyperexecute/*.zip
 # Python cache
 __pycache__/
 *.pyc
+
+# Gradle cache files that store the local path of the computer (binary, cannot be cleaned)
+demo/.gradle/*/executionHistory/executionHistory.bin
+**/build/intermediates/dex_archive_input_jar_hashes/
+**/build/intermediates/incremental/debug-mergeJavaRes/merge-state

@@ -1,0 +1,16 @@
+== 32827605 reg-A17-4x passed
+  passed	Checkout item	Pixel 8 14
+  passed	Login invalid	Pixel 8 14
+  passed	Login valid	Pixel 8 14
+== 32827613 reg-A17-4x passed
+  passed	Checkout item	Galaxy S23 13
+  passed	Login invalid	Galaxy S23 13
+  passed	Login valid	Galaxy S23 13
+== 32827601 reg-A17-7x passed
+  passed	Checkout item	Pixel 8 14
+  passed	Login invalid	Pixel 8 14
+  passed	Login valid	Pixel 8 14
+== 32827617 reg-A17-7x passed
+  passed	Checkout item	Galaxy S23 13
+  passed	Login invalid	Galaxy S23 13
+  passed	Login valid	Galaxy S23 13

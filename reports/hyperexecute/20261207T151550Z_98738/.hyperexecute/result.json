@@ -1,0 +1,123 @@
+{
+    "id": "7900af49-0f2a-473d-9bb0-e1d33d5a9926",
+    "remark": "failed",
+    "created_at": "2026-12-07T15:15:59Z",
+    "update_at": "2026-12-07T15:17:06Z",
+    "global_timeout": 90,
+    "tunnel_name": "",
+    "start_time": "2026-12-07T15:16:31Z",
+    "end_time": "2026-12-07T15:17:06Z",
+    "summary": {
+        "total_time": 35000000000,
+        "execution_time": 35000000000,
+        "total_tasks": 2,
+        "build_time_consumed": 49000000000,
+        "jobTestExecutionTime": "34s",
+        "failed_tasks": 1,
+        "total_stage_info": {
+            "scenario": {
+                "StageFailedPercent": 20,
+                "StagePassPercent": 80,
+                "TotalStage": 5
+            }
+        },
+        "status": "failed",
+        "job_link": "https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=7900af49-0f2a-473d-9bb0-e1d33d5a9926"
+    },
+    "tasks": [
+        {
+            "id": "HYPL-2425799-1796656577147235647BPO",
+            "os": "android",
+            "status": "passed",
+            "remark": "passed",
+            "debug": false,
+            "created_at": "2026-12-07T15:16:17Z",
+            "update_at": "2026-12-07T15:17:06Z",
+            "start_time": "2026-12-07T15:16:32Z",
+            "end_time": "2026-12-07T15:17:06Z",
+            "group_number": 1,
+            "stages": [
+                {
+                    "id": "103712e4-eb47-4e70-9510-cf01f03ea37c",
+                    "type": "scenario",
+                    "status": "passed",
+                    "name": "Checkout/Checkout item",
+                    "iteration": 0,
+                    "link": "command.1.0.log",
+                    "created_at": "2026-12-07T15:16:29Z",
+                    "started_at": "2026-12-07T15:16:31Z",
+                    "updated_at": "2026-12-07T15:16:38Z",
+                    "order": 1,
+                    "task_number": 1
+                },
+                {
+                    "id": "2caa794f-0775-45ba-bf68-2b0358823b1e",
+                    "type": "scenario",
+                    "status": "passed",
+                    "name": "Checkout/Ignored item",
+                    "iteration": 0,
+                    "link": "command.2.0.log",
+                    "created_at": "2026-12-07T15:16:29Z",
+                    "started_at": "2026-12-07T15:16:39Z",
+                    "updated_at": "2026-12-07T15:16:45Z",
+                    "order": 2,
+                    "task_number": 1
+                },
+                {
+                    "id": "75d5602b-d7f3-4d51-9dbf-136722f26ab1",
+                    "type": "scenario",
+                    "status": "passed",
+                    "name": "Login/Login invalid",
+                    "iteration": 0,
+                    "link": "command.3.0.log",
+                    "created_at": "2026-12-07T15:16:29Z",
+                    "started_at": "2026-12-07T15:16:47Z",
+                    "updated_at": "2026-12-07T15:16:55Z",
+                    "order": 3,
+                    "task_number": 1
+                },
+                {
+                    "id": "cde21e3e-92ec-4d24-aea8-f7db01d57cc8",
+                    "type": "scenario",
+                    "status": "passed",
+                    "name": "Login/Login valid",
+                    "iteration": 0,
+                    "link": "command.4.0.log",
+                    "created_at": "2026-12-07T15:16:29Z",
+                    "started_at": "2026-12-07T15:16:56Z",
+                    "updated_at": "2026-12-07T15:17:05Z",
+                    "order": 4,
+                    "task_number": 1
+                }
+            ]
+        },
+        {
+            "id": "HYPL-2425799-1796656577152983452LYO",
+            "os": "android",
+            "status": "failed",
+            "remark": "failed",
+            "debug": false,
+            "created_at": "2026-12-07T15:16:17Z",
+            "update_at": "2026-12-07T15:16:46Z",
+            "start_time": "2026-12-07T15:16:31Z",
+            "end_time": "2026-12-07T15:16:46Z",
+            "group_number": 2,
+            "stages": [
+                {
+                    "id": "5afb11c1-1fec-43c8-8f71-8e2b98a31fcf",
+                    "type": "scenario",
+                    "status": "failed",
+                    "name": "Intentional failure/Intentional failure",
+                    "iteration": 0,
+                    "link": "command.1.0.log",
+                    "created_at": "2026-12-07T15:16:29Z",
+                    "started_at": "2026-12-07T15:16:31Z",
+                    "updated_at": "2026-12-07T15:16:46Z",
+                    "order": 1,
+                    "task_number": 2
+                }
+            ]
+        }
+    ],
+    "test_ids": null
+}

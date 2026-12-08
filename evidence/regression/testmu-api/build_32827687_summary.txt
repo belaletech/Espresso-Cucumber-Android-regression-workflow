@@ -1,0 +1,6 @@
+build_id: 32827687
+build_name: reg-F08-7x
+status: passed
+tests: 2  passed: 2  failed: 0  other: 0
+  passed	Same name 1	Pixel 8 14	RMAA-AND-2425799-1796656262980736583SHG
+  passed	Same name 2	Pixel 8 14	RMAA-AND-2425799-1796656262980759895NJF

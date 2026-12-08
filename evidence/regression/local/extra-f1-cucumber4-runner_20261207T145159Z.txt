@@ -1,0 +1,92 @@
+# way=local-emulator device=emulator-5554 model=sdk_gphone64_arm64 android=17 api=37
+# app=app-debug.apk test=extra-f1-cucumber4-runner.apk type=cucumber tags=@smoke and not @Ignore class=<none>
+# command: adb shell am instrument -w -r -e tags '@smoke and not @Ignore' com.example.regdemo.f1/com.example.regdemo.f1.IgnoreFilterRunner
+INSTRUMENTATION_STATUS: class=io.cucumber.junit.CucumberJUnitRunnerBuilder
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+io.cucumber.junit.CucumberJUnitRunnerBuilder:
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=io.cucumber.junit.CucumberJUnitRunnerBuilder
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: Not a file or directory: /Ignore
+	at cucumber.runtime.io.FileResourceIterator$FileIterator.<init>(FileResourceIterator.java:63)
+	at cucumber.runtime.io.FileResourceIterator.<init>(FileResourceIterator.java:28)
+	at cucumber.runtime.io.FileResourceIterator.createFileResourceIterator(FileResourceIterator.java:14)
+	at cucumber.runtime.io.FileResourceIterable.iterator(FileResourceIterable.java:19)
+	at io.cucumber.core.model.RerunLoader.load(RerunLoader.java:28)
+	at io.cucumber.core.options.RuntimeOptionsParser.parse(RuntimeOptionsParser.java:129)
+	at io.cucumber.core.options.EnvironmentOptionsParser.parse(EnvironmentOptionsParser.java:34)
+	at io.cucumber.junit.AndroidJunitRuntimeOptionsFactory.createRuntimeOptions(AndroidJunitRuntimeOptionsFactory.java:37)
+	at io.cucumber.junit.CucumberJUnitRunner.<init>(CucumberJUnitRunner.java:84)
+	at io.cucumber.junit.CucumberJUnitRunnerBuilder.runnerForClass(CucumberJUnitRunnerBuilder.java:11)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at androidx.test.internal.runner.AndroidRunnerBuilder.runnerForClass(AndroidRunnerBuilder.java:146)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:45)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:672)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:453)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2637)
+
+INSTRUMENTATION_STATUS: stream=
+Error in initializationError(io.cucumber.junit.CucumberJUnitRunnerBuilder):
+java.lang.IllegalArgumentException: Not a file or directory: /Ignore
+	at cucumber.runtime.io.FileResourceIterator$FileIterator.<init>(FileResourceIterator.java:63)
+	at cucumber.runtime.io.FileResourceIterator.<init>(FileResourceIterator.java:28)
+	at cucumber.runtime.io.FileResourceIterator.createFileResourceIterator(FileResourceIterator.java:14)
+	at cucumber.runtime.io.FileResourceIterable.iterator(FileResourceIterable.java:19)
+	at io.cucumber.core.model.RerunLoader.load(RerunLoader.java:28)
+	at io.cucumber.core.options.RuntimeOptionsParser.parse(RuntimeOptionsParser.java:129)
+	at io.cucumber.core.options.EnvironmentOptionsParser.parse(EnvironmentOptionsParser.java:34)
+	at io.cucumber.junit.AndroidJunitRuntimeOptionsFactory.createRuntimeOptions(AndroidJunitRuntimeOptionsFactory.java:37)
+	at io.cucumber.junit.CucumberJUnitRunner.<init>(CucumberJUnitRunner.java:84)
+	at io.cucumber.junit.CucumberJUnitRunnerBuilder.runnerForClass(CucumberJUnitRunnerBuilder.java:11)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at androidx.test.internal.runner.AndroidRunnerBuilder.runnerForClass(AndroidRunnerBuilder.java:146)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:45)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:672)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:453)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2637)
+
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.012
+There was 1 failure:
+1) initializationError(io.cucumber.junit.CucumberJUnitRunnerBuilder)
+java.lang.IllegalArgumentException: Not a file or directory: /Ignore
+	at cucumber.runtime.io.FileResourceIterator$FileIterator.<init>(FileResourceIterator.java:63)
+	at cucumber.runtime.io.FileResourceIterator.<init>(FileResourceIterator.java:28)
+	at cucumber.runtime.io.FileResourceIterator.createFileResourceIterator(FileResourceIterator.java:14)
+	at cucumber.runtime.io.FileResourceIterable.iterator(FileResourceIterable.java:19)
+	at io.cucumber.core.model.RerunLoader.load(RerunLoader.java:28)
+	at io.cucumber.core.options.RuntimeOptionsParser.parse(RuntimeOptionsParser.java:129)
+	at io.cucumber.core.options.EnvironmentOptionsParser.parse(EnvironmentOptionsParser.java:34)
+	at io.cucumber.junit.AndroidJunitRuntimeOptionsFactory.createRuntimeOptions(AndroidJunitRuntimeOptionsFactory.java:37)
+	at io.cucumber.junit.CucumberJUnitRunner.<init>(CucumberJUnitRunner.java:84)
+	at io.cucumber.junit.CucumberJUnitRunnerBuilder.runnerForClass(CucumberJUnitRunnerBuilder.java:11)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at androidx.test.internal.runner.AndroidRunnerBuilder.runnerForClass(AndroidRunnerBuilder.java:146)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:45)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:672)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:453)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2637)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

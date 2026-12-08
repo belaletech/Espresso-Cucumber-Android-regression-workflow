@@ -1,0 +1,52 @@
+{
+  "data": [
+    {
+      "test_id": "RMAA-AND-2425799-1796656184616129142ZIF",
+      "build_id": 32827607,
+      "build_name": "reg-A13-7x",
+      "status_ind": "passed",
+      "create_timestamp": "2026-12-07T15:09:46Z",
+      "start_timestamp": "2026-12-07T15:09:48Z",
+      "end_timestamp": "2026-12-07T15:09:53Z",
+      "platform": "android",
+      "version": "14",
+      "name": "Ignored item",
+      "session_id": "RMAA-AND-2425799-1796656184616129142ZIF",
+      "device": "Pixel 8",
+      "duration": "5",
+      "appium_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616129142ZIF/log/appium",
+      "device_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616129142ZIF/log/devicelog",
+      "crash_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616129142ZIF/log/devicelog",
+      "console_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616129142ZIF/log/console",
+      "network_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616129142ZIF/log/network",
+      "command_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616129142ZIF/log/command",
+      "video_url": "<redacted>",
+      "screenshot_url": "<redacted>",
+      "is_muted": false
+    },
+    {
+      "test_id": "RMAA-AND-2425799-1796656184616165031BHH",
+      "build_id": 32827607,
+      "build_name": "reg-A13-7x",
+      "status_ind": "passed",
+      "create_timestamp": "2026-12-07T15:09:46Z",
+      "start_timestamp": "2026-12-07T15:09:55Z",
+      "end_timestamp": "2026-12-07T15:10:03Z",
+      "platform": "android",
+      "version": "14",
+      "name": "Login valid",
+      "session_id": "RMAA-AND-2425799-1796656184616165031BHH",
+      "device": "Pixel 8",
+      "duration": "8",
+      "appium_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616165031BHH/log/appium",
+      "device_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616165031BHH/log/devicelog",
+      "crash_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616165031BHH/log/devicelog",
+      "console_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616165031BHH/log/console",
+      "network_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616165031BHH/log/network",
+      "command_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796656184616165031BHH/log/command",
+      "video_url": "<redacted>",
+      "screenshot_url": "<redacted>",
+      "is_muted": false
+    }
+  ]
+}

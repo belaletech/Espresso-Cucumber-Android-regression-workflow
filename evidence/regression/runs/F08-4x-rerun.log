@@ -1,0 +1,12 @@
+HTTP 200  -> request: reports/testmu-api/run_20261207T151420Z_98296_request.json  response: reports/testmu-api/run_20261207T151420Z_98296_response.json
+{"status":["Success"],"buildId":["32827947"],"message":[""]}
+
+Build ID: 32827947
+20:44:22 build 32827947: queued
+20:44:53 build 32827947: error
+build_id: 32827947
+build_name: reg-F08-4x-rerun
+status: error
+tests: 0  passed: 0  failed: 0  other: 0
+Summary: reports/testmu-api/build_32827947_summary.txt
+exit=1

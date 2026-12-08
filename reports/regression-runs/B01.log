@@ -1,0 +1,140 @@
+Temp folder: /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T//hyperexecute-run.iVri1X (only hyperexecute.yaml, app.apk, tests.apk)
+Running the HyperExecute CLI. This can take some minutes...
+cli os: darwin, cli arch: arm64
+Current binary version: 0.2.373, Environment: prod
+Upstream version details: {Name:cli Min:0.2.365 Max:0.2.373} 
+Generating TraceID for tracking request: 01M98H6J5WQ0F9EZ5Z3HMP563E 
+Setting environment
+Parsing config
+Custom location for .hyperexecute.yaml specified. Using: hyperexecute.yaml
+using hyperexecute config from : hyperexecute.yaml
+Autodetecting test type in files of path : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.iVri1X
+dynamic discovery redirect: flag off, keeping mode=dynamic
+Tunnel: false
+WARN: Screenshot download is currently not supported in Espresso/XCUI.
+Execution Plan
+Mode:    autosplit
+Runson:    android
+Concurrency:    2
+Framework:
+    Name:    android/espresso
+    Discovery Mode:    local
+    discoveryType:    
+Report:    enabled
+Warning: Checking data.json file in current directory, no dataJsonPath found in .hyperexecute.yaml
+Warning: data.json file doesn't exist
+version: 0.2
+Unique Id for App - lt://APP10160452521796652327437666
+Unique Id for TestSuite App - lt://APP10160452521796652339948306
+Job ID: 9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab
+Starting event manager
+User - <redacted>, triggered job with ID 9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab from CLI
+User has provided android/espresso as test type for the job with ID 9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab
+SSE enabled, getting SSE connection
+number of entries in runtimes: 0, switching to new yaml format
+number of entries in partialreports: 0, switching to new yaml format
+policy enforce: feature flag off, skipping enforcement
+Uploading yaml : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.iVri1X/.updatedhyperexecute.yaml
+Payload size: 3.80 kB, source path /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.iVri1X/.updatedhyperexecute.yaml
+Downloading dependency binary ...................
+Downloading dependency to upload files
+connection to hyperexecute server established successfully.
+✔ Dependency binary downloaded successfully
+returning from fallback
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0152
+Total time taken to upload(min) :0.0334
+Azcopy output: 
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0152
+Total time taken to upload(min) :0.0334
+, stderr: 
+File: /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.iVri1X/.updatedhyperexecute.yaml upload completed in 17.832044625s
+Payload size: 653 B, source path mask-9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab.yaml
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0026
+Total time taken to upload(min) :0.0334
+Azcopy output: 
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0026
+Total time taken to upload(min) :0.0334
+, stderr: 
+File: mask-9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab.yaml upload completed in 2.063771417s
+[DEBUG] POST https://api-hyperexecute.lambdatest.com/dispatcher/api/dispatcher
+Dispatch attempt to https://api-hyperexecute.lambdatest.com/dispatcher returned status 200
+Task id: HYPL-2425799-1796656594268468477SNK
+Sending new task alert to stage manager for taskId: HYPL-2425799-1796656594268468477SNK
+Task id: HYPL-2425799-1796656594273527119FQZ
+Sending new task alert to stage manager for taskId: HYPL-2425799-1796656594273527119FQZ
+Job 9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab has started RUNNING
+Build Link: https://appautomation.lambdatest.com/build?jobid=9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab
+Job 9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab has PASSED
+Build Link: https://appautomation.lambdatest.com/build?jobid=9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab
+Job status
+ ID: 9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab
+ Status: PASSED
+ Remark: 
+ OrgID: 
+ Created: 0001-01-01 00:00:00 +0000 UTC
+ Updated: 0001-01-01 00:00:00 +0000 UTC
+ global timeout: 0
+ testsuite timeout: 0
+ retry on failure: false
+ start time: 0001-01-01 00:00:00 +0000 UTC
+ end time: 0001-01-01 00:00:00 +0000 UTC
+ duration: 0s
+Task status
+https://api-hyperexecute.lambdatest.com/sentinel/v1.0/tests/9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab
+ PASSED 
+    Test Execution Time:                  
+    Job Duration Time:                    0s
+    Total Tasks:                          0
+    Cumulative Time Consumed:             0s
+    Total Stages:                         7
+    Pass discovery stage percentage:      0.00%
+    Failed discovery stage percentage:    0.00%
+    Pass pre stage percentage:            0.00%
+    Failed pre stage percentage:          0.00%
+    Pass test stage percentage:           100.00%
+    Failed test stage percentage:         0.00%
+    Pass post stage percentage:           0.00%
+    Failed post stage percentage:         0.00%
+    Failed Tasks:                         0
+Downloaded device log for testID: RMAA-AND-2425799-1796656608222675982JJV
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656608222675982JJV
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656608222737199IBM
+Downloaded device log for testID: RMAA-AND-2425799-1796656608222737199IBM
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656608222836788JAB
+Downloaded device log for testID: RMAA-AND-2425799-1796656608222836788JAB
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656608222924313RVV
+Downloaded device log for testID: RMAA-AND-2425799-1796656608222924313RVV
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656604456929212CKF
+Downloaded device log for testID: RMAA-AND-2425799-1796656604456929212CKF
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656604456967926JPZ
+Downloaded device log for testID: RMAA-AND-2425799-1796656604456967926JPZ
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796656604456995700GYQ
+Downloaded device log for testID: RMAA-AND-2425799-1796656604456995700GYQ
+Downloading report
+Downloaded espresso report to /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.iVri1X/reports/9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab/report.xml
+Job report downloaded successfully
+Context canceled
+context done and stopping SSE
+Stopping pipeline gracefully
+                             Stopping event manager
+                             Build Link: https://appautomation.lambdatest.com/build?jobid=9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab
+Quit requested from main goroutine....
+Waiting for the goroutines to exit
+All lifecycle goroutines exited
+main: all goroutines have finished.
+job_id: 9f6d9a43-0a02-43f9-b62b-9e3098d7b8ab
+shard_ids (task ids): HYPL-2425799-1796656594268468477SNK, HYPL-2425799-1796656594273527119FQZ
+job_status: PASSED  cli_exit_code: 0
+tests in HyperExecute report: 7  passed: 7  not passed: 0
+  shard HYPL-2425799-1796656594273527119FQZ: 3 tests
+    passed	Checkout > Ignored item	pixel 8 14
+    passed	Login > Login valid	pixel 8 14
+    passed	Calculator > Add numbers 2	pixel 8 14
+  shard HYPL-2425799-1796656594268468477SNK: 4 tests
+    passed	Login > Login invalid	pixel 8 14
+    passed	Checkout > Checkout item	pixel 8 14
+    passed	Calculator > Add numbers 1	pixel 8 14
+    passed	Calculator > Add numbers 3	pixel 8 14
+Files: reports/hyperexecute/20261207T151547Z_98696/
+Cucumber XML/ZIP by API: testmu-api/report.sh --job <job_id> [--shard <shard_id>] [--assets]
+exit=0

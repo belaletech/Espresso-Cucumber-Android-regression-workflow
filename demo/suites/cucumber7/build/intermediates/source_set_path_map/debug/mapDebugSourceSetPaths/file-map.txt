@@ -1,0 +1,9 @@
+com.example.regdemo.cucumber7-tracing-1.1.0-0 <redacted>/.gradle/caches/8.11.1/transforms/34d5f7a4d332d3b7e6b165d081bc2ccc/transformed/tracing-1.1.0/res
+com.example.regdemo.cucumber7-core-1.7.0-1 <redacted>/.gradle/caches/8.11.1/transforms/9c4764458ff9972fa814589ad68345c5/transformed/core-1.7.0/res
+com.example.regdemo.cucumber7-pngs-2 <redacted>/Desktop/ProdRegression/demo/suites/cucumber7/build/generated/res/pngs/debug
+com.example.regdemo.cucumber7-resValues-3 <redacted>/Desktop/ProdRegression/demo/suites/cucumber7/build/generated/res/resValues/debug
+com.example.regdemo.cucumber7-mergeDebugResources-4 <redacted>/Desktop/ProdRegression/demo/suites/cucumber7/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.example.regdemo.cucumber7-mergeDebugResources-5 <redacted>/Desktop/ProdRegression/demo/suites/cucumber7/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.example.regdemo.cucumber7-debug-6 <redacted>/Desktop/ProdRegression/demo/suites/cucumber7/build/intermediates/merged_res/debug/mergeDebugResources
+com.example.regdemo.cucumber7-debug-7 <redacted>/Desktop/ProdRegression/demo/suites/cucumber7/src/debug/res
+com.example.regdemo.cucumber7-main-8 <redacted>/Desktop/ProdRegression/demo/suites/cucumber7/src/main/res

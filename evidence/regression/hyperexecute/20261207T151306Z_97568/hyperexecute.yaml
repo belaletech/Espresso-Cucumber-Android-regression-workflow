@@ -1,0 +1,25 @@
+# HyperExecute: class shards, for plain Espresso suites only (no cucumberOptions).
+# Each shard runs the test classes listed in its values.
+# Copy this file, change the class names, and run: hyperexecute/run.sh --yaml <your-file>
+version: "0.2"
+concurrency: 2
+runson: android
+autosplit: false
+report: true
+framework:
+  name: "android/espresso"
+  args:
+    buildName: "reg-E05"
+    appPath: app.apk
+    testSuitePath: tests.apk
+    artifacts: true
+    deviceSelectionStrategy: any
+    devices: ["Pixel 8-14"]
+    shards:
+      mappings:
+        - name: login
+          strategy: class
+          values: ["com.example.regdemo.espresso.LoginEspressoTest"]
+        - name: checkout
+          strategy: class
+          values: ["com.example.regdemo.espresso.CheckoutEspressoTest"]

@@ -1,0 +1,13 @@
+HTTP/2 200 
+date: Mon, 07 Dec 2026 16:08:25 GMT
+content-type: application/json
+content-length: 367
+server: cloudflare
+access-control-allow-origin: *
+access-control-allow-methods: GET, POST, PUT, OPTIONS,PATCH
+access-control-allow-headers: Pragma,DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Content-Range,Range,Authorization,username,traceparent,tracestate,x-share-auth,x-share-auth-user,x-scoped-auth
+access-control-expose-headers: Pragma,DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Content-Range,Range
+cf-cache-status: DYNAMIC
+set-cookie: <redacted>
+cf-ray: a664c9f6ded6de29-DEL
+

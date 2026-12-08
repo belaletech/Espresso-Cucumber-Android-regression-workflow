@@ -1,0 +1,28 @@
+{
+  "data": [
+    {
+      "test_id": "RMAA-AND-2425799-1796655975775507508NLT",
+      "build_id": 32827263,
+      "build_name": "reg-A05-7x",
+      "status_ind": "passed",
+      "create_timestamp": "2026-12-07T15:06:18Z",
+      "start_timestamp": "2026-12-07T15:06:21Z",
+      "end_timestamp": "2026-12-07T15:06:28Z",
+      "platform": "android",
+      "version": "14",
+      "name": "Login invalid",
+      "session_id": "RMAA-AND-2425799-1796655975775507508NLT",
+      "device": "Pixel 8",
+      "duration": "7",
+      "appium_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796655975775507508NLT/log/appium",
+      "device_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796655975775507508NLT/log/devicelog",
+      "crash_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796655975775507508NLT/log/devicelog",
+      "console_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796655975775507508NLT/log/console",
+      "network_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796655975775507508NLT/log/network",
+      "command_logs": "https://mobile-api.lambdatest.com/mobile-automation/api/v1/sessions/RMAA-AND-2425799-1796655975775507508NLT/log/command",
+      "video_url": "<redacted>",
+      "screenshot_url": "<redacted>",
+      "is_muted": false
+    }
+  ]
+}

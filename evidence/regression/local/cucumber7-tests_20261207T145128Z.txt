@@ -1,0 +1,11 @@
+# way=local-emulator device=emulator-5554 model=sdk_gphone64_arm64 android=17 api=37
+# app=app-debug.apk test=cucumber7-tests.apk type=cucumber tags=@doesnotexist class=<none>
+# command: adb shell am instrument -w -r -e tags '@doesnotexist' com.example.regdemo.cucumber7/io.cucumber.android.runner.CucumberAndroidJUnitRunner
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.001
+
+OK (0 tests)
+
+
+INSTRUMENTATION_CODE: -1

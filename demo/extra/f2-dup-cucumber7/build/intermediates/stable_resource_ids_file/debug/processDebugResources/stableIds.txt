@@ -1,0 +1,2 @@
+com.example.regdemo.f2c7:style/WhiteBackgroundTheme = 0x7f010001
+com.example.regdemo.f2c7:style/WhiteBackgroundDialogTheme = 0x7f010000

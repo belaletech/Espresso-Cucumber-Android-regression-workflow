@@ -1,0 +1,8 @@
+# way=local-emulator device=emulator-5554 model=sdk_gphone64_arm64 android=17 api=37
+# app=app-debug.apk test=espresso-plain-tests.apk type=cucumber tags=@smoke class=<none>
+# command: adb shell am instrument -w -r -e tags '@smoke' com.example.regdemo.espresso/androidx.test.runner.AndroidJUnitRunner
+total: 4  passed: 4  failed: 0  ignored: 0
+passed: com.example.regdemo.espresso.CheckoutEspressoTest > checkoutWithOneItem
+passed: com.example.regdemo.espresso.CheckoutEspressoTest > checkoutWithEmptyCart
+passed: com.example.regdemo.espresso.LoginEspressoTest > validLoginShowsWelcome
+passed: com.example.regdemo.espresso.LoginEspressoTest > invalidLoginShowsError

@@ -1,0 +1,5 @@
+# way=local-emulator device=emulator-5554 model=sdk_gphone64_arm64 android=17 api=37
+# app=app-debug.apk test=extra-f2-dup-cucumber4.apk type=cucumber tags=@dup class=<none>
+# command: adb shell am instrument -w -r -e tags '@dup' com.example.regdemo.f2c4/io.cucumber.android.runner.CucumberAndroidJUnitRunner
+total: 1  passed: 0  failed: 1  ignored: 0
+FAILED (assertion): io.cucumber.junit.CucumberJUnitRunnerBuilder > initializationError

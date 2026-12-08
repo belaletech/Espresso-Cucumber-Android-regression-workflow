@@ -1,0 +1,24 @@
+# Regression B07: one shard with the 4.x '--' separator. Run: hyperexecute/run.sh --yaml hyperexecute/regression/b07-shard-dashdash.yaml --test dist/<suite>.apk
+version: "0.2"
+concurrency: 1
+runson: android
+autosplit: false
+report: true
+framework:
+  name: "android/espresso"
+  args:
+    buildName: "reg-B07-4x"
+    appPath: app.apk
+    testSuitePath: tests.apk
+    artifacts: true
+    singleRunnerInvocation: false
+    deviceSelectionStrategy: any
+    devices: ["Pixel 8-14"]
+    cucumberOptions:
+      tags: "not @Ignore"
+      plugins: ["json", "junit", "html"]
+    shards:
+      mappings:
+        - name: smoke-hh-fi-dashes
+          strategy: tags
+          values: ["@smoke--@HH--@FI"]

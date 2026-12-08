@@ -1,0 +1,6 @@
+# way=local-emulator device=emulator-5554 model=sdk_gphone64_arm64 android=17 api=37
+# app=app-debug.apk test=extra-f2-dup-cucumber7.apk type=cucumber tags=@dup class=<none>
+# command: adb shell am instrument -w -r -e tags '@dup' com.example.regdemo.f2c7/io.cucumber.android.runner.CucumberAndroidJUnitRunner
+total: 2  passed: 2  failed: 0  ignored: 0
+passed: Duplicate names > Same name 1
+passed: Duplicate names > Same name 2

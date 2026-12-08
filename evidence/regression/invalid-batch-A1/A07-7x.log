@@ -1,0 +1,12 @@
+HTTP 200  -> request: reports/testmu-api/run_20261207T150336Z_request.json  response: reports/testmu-api/run_20261207T150336Z_response.json
+{"status":["Success"],"buildId":["32827095"],"message":[""]}
+
+Build ID: 32827095
+20:33:39 build 32827095: queued
+20:34:09 build 32827095: passed
+build_id: 32827095
+status: passed
+tests: 1  passed: 1  failed: 0  other: 0
+  passed	Login invalid	Pixel 8 14	RMAA-AND-2425799-1796655835778319001DAL
+Summary: reports/testmu-api/build_32827095_summary.txt
+exit=0

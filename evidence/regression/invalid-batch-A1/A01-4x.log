@@ -1,0 +1,14 @@
+HTTP 200  -> request: reports/testmu-api/run_20261207T150336Z_request.json  response: reports/testmu-api/run_20261207T150336Z_response.json
+{"status":["Success"],"buildId":["32827091"],"message":[""]}
+
+Build ID: 32827091
+20:33:39 build 32827091: queued
+20:34:09 build 32827091: queued
+20:34:40 build 32827091: running
+20:35:10 build 32827091: failed
+build_id: 32827091
+status: failed
+tests: 1  passed: 0  failed: 1  other: 0
+  failed	Intentional failure	Pixel 8 14	RMAA-AND-2425799-1796655854776211547OVW
+Summary: reports/testmu-api/build_32827091_summary.txt
+exit=0

@@ -1,0 +1,6 @@
+build_id: 32827419
+build_name: reg-A10-7x
+status: passed
+tests: 2  passed: 2  failed: 0  other: 0
+  passed	Login invalid	Pixel 8 14	RMAA-AND-2425799-1796656117777515188JKR
+  passed	Login valid	Pixel 8 14	RMAA-AND-2425799-1796656117777529643MUX

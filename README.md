@@ -85,7 +85,10 @@ flowchart LR
 │   ├── make-report.py        builds reports/regression/REPORT.md and REPORT.html from results.csv
 │   └── _lib.sh, _local.sh, apkinfo.py   shared helpers
 ├── config.example.env        copy to config.env (your settings, not in Git)
-├── reports/                  output of every run (not in Git), except reports/regression/
+├── dist/                     the built demo APKs (from scripts/build.sh)
+├── reports/                  output of every run; reports/regression/ has the final report
+├── evidence/                 raw proof of the regression (API responses, logs) and Jira drafts;
+│                             credentials, signed download links and cookies are replaced by <redacted>
 ├── results.csv               every regression check: input, expected, actual, status, proof
 └── README.md
 ```

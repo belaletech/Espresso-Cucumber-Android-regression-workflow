@@ -1,0 +1,6 @@
+build_id: 32827697
+build_name: reg-E04
+status: passed
+tests: 2  passed: 2  failed: 0  other: 0
+  passed	invalidLoginShowsError	Pixel 8 14	RMAA-AND-2425799-1796656269338523785KEZ
+  passed	validLoginShowsWelcome	Pixel 8 14	RMAA-AND-2425799-1796656269338549661SNJ

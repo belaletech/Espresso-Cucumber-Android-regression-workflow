@@ -1,0 +1,5 @@
+build_id: 32827411
+build_name: reg-A09-4x
+status: passed
+tests: 1  passed: 1  failed: 0  other: 0
+  passed	Checkout item	Pixel 8 14	RMAA-AND-2425799-1796656108141610694NDZ

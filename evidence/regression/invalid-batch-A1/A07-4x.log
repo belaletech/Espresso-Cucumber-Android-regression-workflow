@@ -1,0 +1,21 @@
+HTTP 200  -> request: reports/testmu-api/run_20261207T150336Z_request.json  response: reports/testmu-api/run_20261207T150336Z_response.json
+{"status":["Success"],"buildId":["32827093"],"message":[""]}
+
+Build ID: 32827093
+20:33:39 build 32827093: queued
+20:34:09 build 32827093: running
+20:34:40 build 32827093: running
+20:35:10 build 32827093: failed
+build_id: 32827093
+status: failed
+tests: 8  passed: 7  failed: 1  other: 0
+  passed	Checkout item	Pixel 8 14	RMAA-AND-2425799-1796655833650882758EVI
+  passed	Ignored item	Pixel 8 14	RMAA-AND-2425799-1796655833650900363SRZ
+  failed	Intentional failure	Pixel 8 14	RMAA-AND-2425799-1796655833650926208KFZ
+  passed	Login invalid	Pixel 8 14	RMAA-AND-2425799-1796655833650949026VIC
+  passed	Login valid	Pixel 8 14	RMAA-AND-2425799-1796655833650962180TZE
+  passed	Add numbers 1	Pixel 8 14	RMAA-AND-2425799-1796655833650982115LPZ
+  passed	Add numbers 2	Pixel 8 14	RMAA-AND-2425799-1796655833650994792OOI
+  passed	Add numbers 3	Pixel 8 14	RMAA-AND-2425799-1796655833651007698BUV
+Summary: reports/testmu-api/build_32827093_summary.txt
+exit=0

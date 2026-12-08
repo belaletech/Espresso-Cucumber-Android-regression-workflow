@@ -1,0 +1,15 @@
+job_id: 7900af49-0f2a-473d-9bb0-e1d33d5a9926
+shard_ids (task ids): HYPL-2425799-1796656577147235647BPO, HYPL-2425799-1796656577152983452LYO
+job_status: failed  cli_exit_code: 1
+tests in HyperExecute report: 5  passed: 4  not passed: 1
+  shard HYPL-2425799-1796656577152983452LYO: 1 tests
+    failed	Intentional failure > Intentional failure	pixel 8 14
+  shard HYPL-2425799-1796656577147235647BPO: 4 tests
+    passed	Checkout > Checkout item	pixel 8 14
+    passed	Checkout > Ignored item	pixel 8 14
+    passed	Login > Login invalid	pixel 8 14
+    passed	Login > Login valid	pixel 8 14
+  log: 2026-12-07T20:45:50+05:30    error    ERR::JOB::STS     Job failed!
+  log: 2026-12-07T20:45:50+05:30    error    Exiting with error: Failed tasks found.
+  log: Exiting application due to error Failed tasks found.
+  log: Error: Failed tasks found.

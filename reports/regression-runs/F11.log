@@ -1,0 +1,16 @@
+HTTP 200  -> request: reports/testmu-api/run_20261207T151044Z_96423_request.json  response: reports/testmu-api/run_20261207T151044Z_96423_response.json
+{"status":["Success"],"buildId":["32827683"],"message":[""]}
+
+Build ID: 32827683
+20:40:46 build 32827683: queued
+20:41:16 build 32827683: passed
+testmu-api/run.sh: line 100: syntax error near unexpected token `)'
+exit=2
+20:43:33 build 32827683: passed
+build_id: 32827683
+build_name: reg-F11
+status: passed
+tests: 1  passed: 1  failed: 0  other: 0
+  passed	Login valid, with comma	Pixel 8 14	RMAA-AND-2425799-1796656261238269293ZVG
+Summary: reports/testmu-api/build_32827683_summary.txt
+exit=0

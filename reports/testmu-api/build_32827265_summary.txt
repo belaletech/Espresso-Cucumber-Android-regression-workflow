@@ -1,0 +1,5 @@
+build_id: 32827265
+build_name: reg-A07-7x
+status: failed
+tests: 1  passed: 0  failed: 1  other: 0
+  failed	Intentional failure	Pixel 8 14	RMAA-AND-2425799-1796655977743906256SUO

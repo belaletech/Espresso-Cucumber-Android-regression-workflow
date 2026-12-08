@@ -1,0 +1,177 @@
+version: "0.2"
+user: <redacted>
+key: '********'
+testSuites: []
+preDirectives:
+    commands: []
+    maxRetries: 0
+    shell: ""
+    workingDirectory: ""
+postDirectives:
+    commands: []
+    shell: ""
+    workingDirectory: ""
+runson: android
+autosplit: true
+concurrency: 2
+tunnelOpts:
+    testsPerTunnel: 10
+jobID: 7900af49-0f2a-473d-9bb0-e1d33d5a9926
+codeDirectory: hyperexecute-run.3b0hQ2
+report: true
+framework:
+    name: android/espresso
+    flags: []
+    discoveryFlags: []
+    discoveryMode: local
+    discoveryType: ""
+    runnerFlags: []
+    workingDirectory: ""
+    isTestNGXMLSuite: false
+    defaultReports: false
+    args:
+        appPath: app.apk
+        testSuitePath: tests.apk
+        xcTestPlanPath: ""
+        shards:
+            mappings:
+                - name: smoke
+                  strategy: tags
+                  values:
+                    - '@smoke'
+                - name: fail
+                  strategy: tags
+                  values:
+                    - '@fail'
+        filters:
+            attributes: []
+        devices:
+            - Pixel 8-14
+        deviceSelectionStrategy: any
+        appId: lt://APP10160452521796652327437666
+        testSuiteAppId: lt://APP10160452521796652339948306
+        xcTestPlanId: ""
+        video: true
+        deviceLog: true
+        buildName: reg-B02
+        reducedFilters:
+            tags:
+                - '@fail'
+        globalHttpProxy: true
+        skipXMLOnRun: false
+        skipInstall: false
+        disableReleaseDevice: false
+        platformName: ""
+        isRealMobile: null
+        avoidAppLaunch: false
+        queueTimeout: 0
+        uninstallPreviousBuild: false
+        language: ""
+        locale: ""
+        orientation: ""
+        preservedDevice: false
+        fixedIP: ""
+        resignApp: true
+        minorOsVersion: false
+        playwrightRD: false
+        mobileDC: true
+        skipUninstallPreviousBuild: false
+        isVirtualDevice: false
+        mitmProxy: false
+        localhost: false
+        networkHar: false
+        artifacts: true
+        otherApps: []
+        customData: {}
+        smartUI: null
+        darkMode: false
+        testRemarks: false
+        autoGrantPermissions: false
+        networkLogsOptions:
+            captureContent: false
+            excludeHosts: []
+            includeHosts: []
+        enableResultBundle: false
+        enableBluetooth: false
+        cucumberOptions:
+            plugins:
+                - json
+                - junit
+                - html
+    additional_args: null
+    licenseKey: ""
+    userdefinediscovery: false
+    toscaArgs: null
+    version: ""
+    downloadURL: ""
+    baseCommand: ""
+cypress: false
+betaFeature:
+    setPartiallyCompletedAsCompleted: false
+testType: android/espresso
+triggerSource: CLI
+combineTasksInMatrixMode: false
+captureScreenRecordingForScenarios: false
+maxRetriesPreSteps: 0
+triggerMode: true
+sourcePayload:
+    platform: realDevice
+    verifySSL: true
+collectLocalGitData: true
+dynamicAllocation: false
+appium: null
+platformConfig: null
+differentialUpload:
+    enabled: false
+    ttlHours: null
+    forcedDisabled: false
+project:
+    id: 01JZ04VMTPP1EQJFQK1R2VRP9Y
+    name: LambdaTest Default Project
+    type: custom
+meta: {}
+alwaysRunPostSteps: false
+errorCategorizedOnFailureOnly: false
+storageType: ""
+localHTTPProxy: ""
+regionConfig:
+    vm: []
+    storage:
+        region: ""
+        enabled: false
+        name: ""
+        platform: azure
+waitForArtefactsUpload: false
+unzipPayload: false
+projectpath: ""
+accessibilityJob: false
+globalPre:
+    mode: ""
+    commands: []
+    maxRetries: 0
+    shell: ""
+    workingDirectory: ""
+    completed: false
+    runson: ""
+    yamlPath: null
+    type: ""
+    location: ""
+globalPost:
+    mode: ""
+    commands: []
+    shell: ""
+    workingDirectory: ""
+    completed: false
+    runson: ""
+    downloadArtifacts: false
+    email:
+        to: []
+        metaInfo: []
+        linkValidity: 0
+        templatePath: ""
+    disableEmail: false
+slackChannel: ""
+whiteLabelProductTag: ""
+sprofilePath: ""
+ltOptions: {}
+onpremEnv: ""

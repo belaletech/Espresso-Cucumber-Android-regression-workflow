@@ -1,0 +1,18 @@
+{
+  "app": "lt://APP10160452521796652327437666",
+  "testSuite": "lt://APP10160171271796652337522542",
+  "device": [
+    "Pixel 8-14",
+    "Galaxy S23-13"
+  ],
+  "build": "reg-A17-4x",
+  "singleRunnerInvocation": false,
+  "cucumberOptions": {
+    "plugins": [
+      "json",
+      "junit",
+      "html"
+    ],
+    "tags": "@smoke and not @Ignore"
+  }
+}

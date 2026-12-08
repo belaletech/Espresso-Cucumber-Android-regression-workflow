@@ -1,0 +1,28 @@
+Temp folder: /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T//hyperexecute-run.2z1STS (only hyperexecute.yaml, app.apk, tests.apk)
+Running the HyperExecute CLI. This can take some minutes...
+cli os: darwin, cli arch: arm64
+Current binary version: 0.2.373, Environment: prod
+Upstream version details: {Name:cli Min:0.2.365 Max:0.2.373} 
+Generating TraceID for tracking request: 01M98GK46XAD19FE2FZ5V94C6T 
+Setting environment
+Parsing config
+Custom location for .hyperexecute.yaml specified. Using: hyperexecute.yaml
+using hyperexecute config from : hyperexecute.yaml
+Autodetecting test type in files of path : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.2z1STS
+2026-12-07T20:35:11+05:30    error    ERR::YML::VAL     Invalid yaml content: shards of a Cucumber suite support only the tags strategy    Error while loading hyperexecute configuration file
+Quit requested from main goroutine....
+Waiting for the goroutines to exit
+All lifecycle goroutines exited
+main: all goroutines have finished.
+Exiting application due to error ERR::YML::VAL     Invalid yaml content: shards of a Cucumber suite support only the tags strategy
+Error: ERR::YML::VAL     Invalid yaml content: shards of a Cucumber suite support only the tags strategy
+job_id: not found
+shard_ids (task ids): not found
+job_status: unknown  cli_exit_code: 1
+tests in CLI output: 0  passed: 0  failed: 0
+  log: 2026-12-07T20:35:11+05:30    error    ERR::YML::VAL     Invalid yaml content: shards of a Cucumber suite support only the tags strategy    Error while loading hyperexecute configuration file
+  log: Exiting application due to error ERR::YML::VAL     Invalid yaml content: shards of a Cucumber suite support only the tags strategy
+  log: Error: ERR::YML::VAL     Invalid yaml content: shards of a Cucumber suite support only the tags strategy
+Files: reports/hyperexecute/20261207T150510Z/
+Cucumber XML/ZIP by API: testmu-api/report.sh --job <job_id> [--shard <shard_id>] [--assets]
+exit=1

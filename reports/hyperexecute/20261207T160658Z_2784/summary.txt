@@ -1,0 +1,9 @@
+job_id: f12a985c-53a8-49ff-81de-0b834cb9a135
+shard_ids (task ids): HYPL-2425799-1796659656665595613PZT
+job_status: PASSED  cli_exit_code: 0
+tests in HyperExecute report: 4  passed: 4  not passed: 0
+  shard HYPL-2425799-1796659656665595613PZT: 4 tests
+    passed	Checkout > Checkout item	pixel 8 14
+    passed	Checkout > Ignored item	pixel 8 14
+    passed	Login > Login invalid	pixel 8 14
+    passed	Login > Login valid	pixel 8 14

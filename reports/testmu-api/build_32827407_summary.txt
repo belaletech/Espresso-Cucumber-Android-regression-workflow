@@ -1,0 +1,6 @@
+build_id: 32827407
+build_name: reg-A08-7x
+status: passed
+tests: 2  passed: 2  failed: 0  other: 0
+  passed	Login invalid	Pixel 8 14	RMAA-AND-2425799-1796656102978372102YCV
+  passed	Login valid	Pixel 8 14	RMAA-AND-2425799-1796656102978389773BHK

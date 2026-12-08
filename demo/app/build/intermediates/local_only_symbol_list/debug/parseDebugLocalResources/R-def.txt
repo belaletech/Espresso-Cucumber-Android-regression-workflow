@@ -1,0 +1,16 @@
+R_DEF: Internal format may change without notice
+local
+id add_button
+id add_item
+id cart_count
+id checkout
+id checkout_status
+id login_button
+id login_status
+id num_a
+id num_b
+id password
+id sum_result
+id username
+layout activity_main
+string app_name

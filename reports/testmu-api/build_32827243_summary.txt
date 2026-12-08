@@ -1,0 +1,12 @@
+build_id: 32827243
+build_name: reg-A01-4x
+status: failed
+tests: 8  passed: 7  failed: 1  other: 0
+  passed	Login invalid	Pixel 8 14	RMAA-AND-2425799-1796655963115610201MPK
+  passed	Login valid	Pixel 8 14	RMAA-AND-2425799-1796655963115629192HWE
+  passed	Add numbers 1	Pixel 8 14	RMAA-AND-2425799-1796655963115659237XAN
+  passed	Add numbers 2	Pixel 8 14	RMAA-AND-2425799-1796655963115672736FRN
+  passed	Add numbers 3	Pixel 8 14	RMAA-AND-2425799-1796655963115685441REL
+  passed	Checkout item	Pixel 8 14	RMAA-AND-2425799-1796655963115726290CFQ
+  passed	Ignored item	Pixel 8 14	RMAA-AND-2425799-1796655963115740101RJR
+  failed	Intentional failure	Pixel 8 14	RMAA-AND-2425799-1796655963115764931AQL

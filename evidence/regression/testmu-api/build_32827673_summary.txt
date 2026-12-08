@@ -1,0 +1,6 @@
+build_id: 32827673
+build_name: reg-F03
+status: failed
+tests: 2  passed: 0  failed: 2  other: 0
+  failed	Intentional failure	Pixel 8 14	RMAA-AND-2425799-1796656263552018932GQE
+  failed	Intentional failure	Pixel 8 14	RMAA-AND-2425799-1796656253177982065UIM

@@ -1,0 +1,14 @@
+com.example.regdemo:string/app_name = 0x7f030000
+com.example.regdemo:layout/activity_main = 0x7f020000
+com.example.regdemo:id/username = 0x7f01000b
+com.example.regdemo:id/password = 0x7f010009
+com.example.regdemo:id/sum_result = 0x7f01000a
+com.example.regdemo:id/num_b = 0x7f010008
+com.example.regdemo:id/add_button = 0x7f010000
+com.example.regdemo:id/login_status = 0x7f010006
+com.example.regdemo:id/num_a = 0x7f010007
+com.example.regdemo:id/login_button = 0x7f010005
+com.example.regdemo:id/checkout_status = 0x7f010004
+com.example.regdemo:id/add_item = 0x7f010001
+com.example.regdemo:id/checkout = 0x7f010003
+com.example.regdemo:id/cart_count = 0x7f010002

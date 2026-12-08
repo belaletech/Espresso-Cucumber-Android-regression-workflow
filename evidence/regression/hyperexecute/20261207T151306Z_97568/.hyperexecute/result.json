@@ -1,0 +1,28 @@
+{
+    "id": "8bb4d333-ece9-42cf-8050-8fd68f84affd",
+    "created_at": "0001-01-01T00:00:00Z",
+    "update_at": "0001-01-01T00:00:00Z",
+    "global_timeout": 0,
+    "tunnel_name": "",
+    "start_time": "0001-01-01T00:00:00Z",
+    "end_time": "0001-01-01T00:00:00Z",
+    "summary": {
+        "total_time": 0,
+        "execution_time": 0,
+        "total_tasks": 0,
+        "build_time_consumed": 0,
+        "jobTestExecutionTime": "",
+        "failed_tasks": 0,
+        "total_stage_info": {
+            "scenario": {
+                "StageFailedPercent": 0,
+                "StagePassPercent": 100,
+                "TotalStage": 4
+            }
+        },
+        "status": "passed",
+        "job_link": "https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=8bb4d333-ece9-42cf-8050-8fd68f84affd"
+    },
+    "tasks": [],
+    "test_ids": null
+}

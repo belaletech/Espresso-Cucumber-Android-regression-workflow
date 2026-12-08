@@ -1,0 +1,7 @@
+build_id: 32827105
+status: passed
+tests: 4  passed: 4  failed: 0  other: 0
+  passed	Checkout item	Pixel 8 14	RMAA-AND-2425799-1796655838461096154ROI
+  passed	Ignored item	Pixel 8 14	RMAA-AND-2425799-1796655838461119465IIZ
+  passed	Login invalid	Pixel 8 14	RMAA-AND-2425799-1796655838461149354RSQ
+  passed	Login valid	Pixel 8 14	RMAA-AND-2425799-1796655838461164495FZH

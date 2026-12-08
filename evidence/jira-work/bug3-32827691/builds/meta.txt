@@ -1,0 +1,6 @@
+request: GET https://mobile-api.lambdatest.com/mobile-automation/api/v1/builds/32827691
+auth: HTTP Basic, $LT_USERNAME:$LT_ACCESS_KEY (not saved)
+sent_utc: 2026-12-07T16:08:27Z
+sent_ist: 2026-12-07 21:38:27 IST
+http_code=200
+time_total_s=0.294525

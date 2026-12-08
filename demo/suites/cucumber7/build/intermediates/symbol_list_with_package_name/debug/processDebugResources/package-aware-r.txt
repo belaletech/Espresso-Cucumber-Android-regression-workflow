@@ -1,0 +1,3 @@
+com.example.regdemo.cucumber7
+style WhiteBackgroundDialogTheme
+style WhiteBackgroundTheme

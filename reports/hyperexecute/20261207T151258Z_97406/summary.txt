@@ -1,0 +1,6 @@
+job_id: 24854bca-3f4f-41a7-8f8f-a8c46ace5d5d
+shard_ids (task ids): HYPL-2425799-1796656417370740153DVM
+job_status: PASSED  cli_exit_code: 
+tests in HyperExecute report: 1  passed: 1  not passed: 0
+  shard HYPL-2425799-1796656417370740153DVM: 1 tests
+    passed	Login > Login valid	pixel 8 14

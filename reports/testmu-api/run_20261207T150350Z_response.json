@@ -1,0 +1,1 @@
+{"type":"error","title":"Bad Request Error","message":"cannot use cucumberOptions with clearPackageData when singleRunnerInvocation is true. Please provide a valid input"}

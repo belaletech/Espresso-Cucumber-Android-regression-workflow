@@ -1,0 +1,3 @@
+com.example.regdemo.f2c7
+style WhiteBackgroundDialogTheme
+style WhiteBackgroundTheme

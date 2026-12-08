@@ -1,0 +1,9 @@
+job_id: 98a96990-7025-4040-be45-cd5130d9a14b
+shard_ids (task ids): HYPL-2425799-1796656424554735093DBA
+job_status: INITIATED  cli_exit_code: 
+tests in HyperExecute report: no report.xml downloaded
+tests in CLI output: 0
+  log: Job 98a96990-7025-4040-be45-cd5130d9a14b has  ERROR
+  log: 2026-12-07T20:43:02+05:30    error    ERR::JOB::STS     Job error!
+  log: Status:  ERROR
+  log: ERROR

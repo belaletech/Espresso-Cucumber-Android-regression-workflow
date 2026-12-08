@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite failures="0" name="cucumber.runtime.formatter.JUnitFormatter" skipped="0" tests="3" time="8.37153">
+  <testcase classname="Login" name="Login invalid" time="3.072288">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I log in with username "demo" and password "wrong-password"............passed
+Then I see the login message "Invalid credentials"..........................passed
+]]></system-out>
+  </testcase>
+  <testcase classname="Calculator" name="Add numbers 1" time="2.685079">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I add the numbers 1 and 2..............................................passed
+Then the sum is "3".........................................................passed
+]]></system-out>
+  </testcase>
+  <testcase classname="Calculator" name="Add numbers 3" time="2.614163">
+    <system-out><![CDATA[Given the app is open.......................................................passed
+When I add the numbers 10 and -4............................................passed
+Then the sum is "6".........................................................passed
+]]></system-out>
+  </testcase>
+</testsuite>

@@ -1,0 +1,116 @@
+cli os: darwin, cli arch: arm64
+Current binary version: 0.2.373, Environment: prod
+Upstream version details: {Name:cli Min:0.2.365 Max:0.2.373} 
+Generating TraceID for tracking request: 01M98DYYXVJHPTF68YKEJZPFQA 
+Setting environment
+Parsing config
+Custom location for .hyperexecute.yaml specified. Using: hyperexecute.yaml
+using hyperexecute config from : hyperexecute.yaml
+Autodetecting test type in files of path : <redacted>/Desktop/ProdRegression/hyperexecute
+dynamic discovery redirect: flag off, keeping mode=dynamic
+Tunnel: false
+WARN: Screenshot download is currently not supported in Espresso/XCUI.
+Execution Plan
+Mode:    autosplit
+Runson:    android
+Concurrency:    1
+Framework:
+    Name:    android/espresso
+    Discovery Mode:    local
+    discoveryType:    
+Report:    disabled
+Warning: Checking data.json file in current directory, no dataJsonPath found in .hyperexecute.yaml
+Warning: data.json file doesn't exist
+version: 0.2
+Unique Id for App - lt://APP10160452521796652327437666
+Unique Id for TestSuite App - lt://APP10160452521796652339948306
+Job ID: 8acf0ff6-a0c8-48da-b1c8-2dd201af11de
+User - <redacted>, triggered job with ID 8acf0ff6-a0c8-48da-b1c8-2dd201af11de from CLI
+Starting event manager
+User has provided android/espresso as test type for the job with ID 8acf0ff6-a0c8-48da-b1c8-2dd201af11de
+SSE enabled, getting SSE connection
+number of entries in runtimes: 0, switching to new yaml format
+number of entries in partialreports: 0, switching to new yaml format
+policy enforce: feature flag off, skipping enforcement
+Uploading yaml : <redacted>/Desktop/ProdRegression/hyperexecute/.updatedhyperexecute.yaml
+Payload size: 4.06 kB, source path <redacted>/Desktop/ProdRegression/hyperexecute/.updatedhyperexecute.yaml
+Downloading dependency binary ...................
+Downloading dependency to upload files
+Payload size: 2.14 kB, source path /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-gitinfo-1271760914/git.diff
+connection to hyperexecute server established successfully.
+✔ Dependency binary downloaded successfully
+returning from fallback
+0.0 %, 0 Done, 0 Failed, 1 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0162
+0.0 %, 0 Done, 0 Failed, 1 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0086
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total,                              
+Total time taken to upload(min) :0.0667
+Azcopy output: 
+0.0 %, 0 Done, 0 Failed, 1 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0162
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total,                              
+Total time taken to upload(min) :0.0667
+, stderr: 
+File: <redacted>/Desktop/ProdRegression/hyperexecute/.updatedhyperexecute.yaml upload completed in 14.737911625s
+Payload size: 617 B, source path mask-8acf0ff6-a0c8-48da-b1c8-2dd201af11de.yaml
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total,                              
+Total time taken to upload(min) :0.0667
+Azcopy output: 
+0.0 %, 0 Done, 0 Failed, 1 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0086
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total,                              
+Total time taken to upload(min) :0.0667
+, stderr: 
+File: /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-gitinfo-1271760914/git.diff upload completed in 14.471217458s
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0025
+Total time taken to upload(min) :0.0333
+Azcopy output: 
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0025
+Total time taken to upload(min) :0.0333
+, stderr: 
+File: mask-8acf0ff6-a0c8-48da-b1c8-2dd201af11de.yaml upload completed in 2.06465425s
+[DEBUG] POST https://api-hyperexecute.lambdatest.com/dispatcher/api/dispatcher
+Dispatch attempt to https://api-hyperexecute.lambdatest.com/dispatcher returned status 200
+Task id: HYPL-2425799-1796653181534484543FXL
+Sending new task alert to stage manager for taskId: HYPL-2425799-1796653181534484543FXL
+Job 8acf0ff6-a0c8-48da-b1c8-2dd201af11de has started RUNNING
+Build Link: https://appautomation.lambdatest.com/build?jobid=8acf0ff6-a0c8-48da-b1c8-2dd201af11de
+✔ [1]  Login/Login valid (6s)
+Job 8acf0ff6-a0c8-48da-b1c8-2dd201af11de has PASSED
+Build Link: https://appautomation.lambdatest.com/build?jobid=8acf0ff6-a0c8-48da-b1c8-2dd201af11de
+Job status
+ ID: 8acf0ff6-a0c8-48da-b1c8-2dd201af11de
+ Status: PASSED
+ Remark: 
+ OrgID: 
+ Created: 0001-01-01 00:00:00 +0000 UTC
+ Updated: 0001-01-01 00:00:00 +0000 UTC
+ global timeout: 0
+ testsuite timeout: 0
+ retry on failure: false
+ start time: 0001-01-01 00:00:00 +0000 UTC
+ end time: 0001-01-01 00:00:00 +0000 UTC
+ duration: 0s
+Task status
+ PASSED 
+    Test Execution Time:                  
+    Job Duration Time:                    0s
+    Total Tasks:                          0
+    Cumulative Time Consumed:             0s
+    Total Stages:                         1
+    Pass discovery stage percentage:      0.00%
+    Failed discovery stage percentage:    0.00%
+    Pass pre stage percentage:            0.00%
+    Failed pre stage percentage:          0.00%
+    Pass test stage percentage:           100.00%
+    Failed test stage percentage:         0.00%
+    Pass post stage percentage:           0.00%
+    Failed post stage percentage:         0.00%
+    Failed Tasks:                         0
+Context canceled
+context done and stopping SSE
+Stopping event manager
+Stopping pipeline gracefully
+Build Link: https://appautomation.lambdatest.com/build?jobid=8acf0ff6-a0c8-48da-b1c8-2dd201af11de
+Quit requested from main goroutine....
+Waiting for the goroutines to exit
+All lifecycle goroutines exited
+main: all goroutines have finished.
+exit code 0

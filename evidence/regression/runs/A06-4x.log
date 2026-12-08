@@ -1,0 +1,16 @@
+HTTP 200  -> request: reports/testmu-api/run_20261207T150551Z_92884_request.json  response: reports/testmu-api/run_20261207T150551Z_92884_response.json
+{"status":["Success"],"buildId":["32827241"],"message":[""]}
+
+Build ID: 32827241
+20:35:53 build 32827241: queued
+20:36:24 build 32827241: running
+20:36:54 build 32827241: passed
+build_id: 32827241
+build_name: reg-A06-4x
+status: passed
+tests: 3  passed: 3  failed: 0  other: 0
+  passed	Add numbers 1	Pixel 8 14	RMAA-AND-2425799-1796655964928433350HAI
+  passed	Add numbers 2	Pixel 8 14	RMAA-AND-2425799-1796655964928470725KJQ
+  passed	Add numbers 3	Pixel 8 14	RMAA-AND-2425799-1796655964928489673WSG
+Summary: reports/testmu-api/build_32827241_summary.txt
+exit=0

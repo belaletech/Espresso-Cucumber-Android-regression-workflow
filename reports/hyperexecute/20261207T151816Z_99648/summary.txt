@@ -1,0 +1,8 @@
+job_id: not found
+shard_ids (task ids): not found
+job_status: unknown  cli_exit_code: 1
+tests in HyperExecute report: no report.xml downloaded
+tests in CLI output: 0
+  log: 2026-12-07T20:48:16+05:30    error    Cucumber could not start with the given cucumberOptions. Please check the tags expression, the feature paths and the name regular expression. Cause: java.lang.Exception: (jobId: 604eec3f-b1ea-4076-86de-63549ef46391) - Error doing test discovery.
+  log: Exiting application due to error Cucumber could not start with the given cucumberOptions. Please check the tags expression, the feature paths and the name regular expression. Cause: java.lang.Exception: (jobId: 604eec3f-b1ea-4076-86de-63549ef46391)
+  log: Error: Cucumber could not start with the given cucumberOptions. Please check the tags expression, the feature paths and the name regular expression. Cause: java.lang.Exception: (jobId: 604eec3f-b1ea-4076-86de-63549ef46391)

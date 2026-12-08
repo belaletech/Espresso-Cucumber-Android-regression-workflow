@@ -1,0 +1,15 @@
+HTTP 200  -> request: reports/testmu-api/run_20261207T151043Z_96366_request.json  response: reports/testmu-api/run_20261207T151043Z_96366_response.json
+{"status":["Success"],"buildId":["32827675"],"message":[""]}
+
+Build ID: 32827675
+20:40:45 build 32827675: queued
+20:41:16 build 32827675: error
+testmu-api/run.sh: line 100: syntax error near unexpected token `)'
+exit=2
+20:43:20 build 32827675: error
+build_id: 32827675
+build_name: reg-D12
+status: error
+tests: 0  passed: 0  failed: 0  other: 0
+Summary: reports/testmu-api/build_32827675_summary.txt
+exit=1

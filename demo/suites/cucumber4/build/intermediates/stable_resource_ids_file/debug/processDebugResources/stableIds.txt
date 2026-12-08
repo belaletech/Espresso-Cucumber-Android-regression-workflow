@@ -1,0 +1,2 @@
+com.example.regdemo.cucumber4:style/WhiteBackgroundTheme = 0x7f010001
+com.example.regdemo.cucumber4:style/WhiteBackgroundDialogTheme = 0x7f010000

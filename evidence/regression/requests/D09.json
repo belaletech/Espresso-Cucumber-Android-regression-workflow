@@ -1,0 +1,18 @@
+{
+  "app": "lt://APP10160452521796652327437666",
+  "testSuite": "lt://APP10160452521796652339948306",
+  "device": [
+    "Pixel 8-14"
+  ],
+  "build": "reg-D09",
+  "singleRunnerInvocation": false,
+  "class": [
+    "com.example.regdemo.cucumber7.CucumberTestOptions"
+  ],
+  "cucumberOptions": {
+    "tags": "@smoke",
+    "plugins": [
+      "json"
+    ]
+  }
+}

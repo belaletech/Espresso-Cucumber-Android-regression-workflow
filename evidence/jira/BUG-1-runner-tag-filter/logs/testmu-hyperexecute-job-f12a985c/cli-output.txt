@@ -1,0 +1,114 @@
+cli os: darwin, cli arch: arm64
+Current binary version: 0.2.373, Environment: prod
+Upstream version details: {Name:cli Min:0.2.365 Max:0.2.373} 
+Generating TraceID for tracking request: 01M98M48P9NCCAFYAAH9ZV2S72 
+Setting environment
+Parsing config
+Custom location for .hyperexecute.yaml specified. Using: hyperexecute.yaml
+using hyperexecute config from : hyperexecute.yaml
+Autodetecting test type in files of path : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.Y2SgsW
+dynamic discovery redirect: flag off, keeping mode=dynamic
+Tunnel: false
+WARN: Screenshot download is currently not supported in Espresso/XCUI.
+Execution Plan
+Mode:    autosplit
+Runson:    android
+Concurrency:    1
+Framework:
+    Name:    android/espresso
+    Discovery Mode:    local
+    discoveryType:    
+Report:    enabled
+Warning: Checking data.json file in current directory, no dataJsonPath found in .hyperexecute.yaml
+Warning: data.json file doesn't exist
+version: 0.2
+Unique Id for App - lt://APP10160452521796652327437666
+Unique Id for TestSuite App - lt://APP1016044391796655784638184
+Job ID: f12a985c-53a8-49ff-81de-0b834cb9a135
+Starting event manager
+User - <redacted>, triggered job with ID f12a985c-53a8-49ff-81de-0b834cb9a135 from CLI
+SSE enabled, getting SSE connection
+User has provided android/espresso as test type for the job with ID f12a985c-53a8-49ff-81de-0b834cb9a135
+number of entries in runtimes: 0, switching to new yaml format
+number of entries in partialreports: 0, switching to new yaml format
+policy enforce: feature flag off, skipping enforcement
+Uploading yaml : /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.Y2SgsW/.updatedhyperexecute.yaml
+Payload size: 3.81 kB, source path /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.Y2SgsW/.updatedhyperexecute.yaml
+Downloading dependency binary ...................
+Downloading dependency to upload files
+connection to hyperexecute server established successfully.
+✔ Dependency binary downloaded successfully
+returning from fallback
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0152
+Total time taken to upload(min) :0.0333
+Azcopy output: 
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0152
+Total time taken to upload(min) :0.0333
+, stderr: 
+File: /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.Y2SgsW/.updatedhyperexecute.yaml upload completed in 8.648680708s
+Payload size: 659 B, source path mask-f12a985c-53a8-49ff-81de-0b834cb9a135.yaml
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0026
+Total time taken to upload(min) :0.0333
+Azcopy output: 
+100.0 %, 1 Done, 0 Failed, 0 Pending, 0 Skipped, 1 Total, 2-sec Throughput (Mb/s): 0.0026
+Total time taken to upload(min) :0.0333
+, stderr: 
+File: mask-f12a985c-53a8-49ff-81de-0b834cb9a135.yaml upload completed in 2.059697375s
+[DEBUG] POST https://api-hyperexecute.lambdatest.com/dispatcher/api/dispatcher
+Dispatch attempt to https://api-hyperexecute.lambdatest.com/dispatcher returned status 200
+Task id: HYPL-2425799-1796659656665595613PZT
+Sending new task alert to stage manager for taskId: HYPL-2425799-1796659656665595613PZT
+Job f12a985c-53a8-49ff-81de-0b834cb9a135 has started RUNNING
+Build Link: https://appautomation.lambdatest.com/build?jobid=f12a985c-53a8-49ff-81de-0b834cb9a135
+Job f12a985c-53a8-49ff-81de-0b834cb9a135 has PASSED
+Build Link: https://appautomation.lambdatest.com/build?jobid=f12a985c-53a8-49ff-81de-0b834cb9a135
+Job status
+ ID: f12a985c-53a8-49ff-81de-0b834cb9a135
+ Status: PASSED
+ Remark: 
+ OrgID: 
+ Created: 0001-01-01 00:00:00 +0000 UTC
+ Updated: 0001-01-01 00:00:00 +0000 UTC
+ global timeout: 0
+ testsuite timeout: 0
+ retry on failure: false
+ start time: 0001-01-01 00:00:00 +0000 UTC
+ end time: 0001-01-01 00:00:00 +0000 UTC
+ duration: 0s
+Task status
+https://api-hyperexecute.lambdatest.com/sentinel/v1.0/tests/f12a985c-53a8-49ff-81de-0b834cb9a135
+ PASSED 
+    Test Execution Time:                  
+    Job Duration Time:                    0s
+    Total Tasks:                          0
+    Cumulative Time Consumed:             0s
+    Total Stages:                         4
+    Pass discovery stage percentage:      0.00%
+    Failed discovery stage percentage:    0.00%
+    Pass pre stage percentage:            0.00%
+    Failed pre stage percentage:          0.00%
+    Pass test stage percentage:           100.00%
+    Failed test stage percentage:         0.00%
+    Pass post stage percentage:           0.00%
+    Failed post stage percentage:         0.00%
+    Failed Tasks:                         0
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796659666898321899TGY
+Downloaded device log for testID: RMAA-AND-2425799-1796659666898321899TGY
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796659666898342750RIA
+Downloaded device log for testID: RMAA-AND-2425799-1796659666898342750RIA
+Downloaded device log for testID: RMAA-AND-2425799-1796659666898368160XAF
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796659666898368160XAF
+Downloaded instrumentation log for testID: RMAA-AND-2425799-1796659666898381079ZCZ
+Downloaded device log for testID: RMAA-AND-2425799-1796659666898381079ZCZ
+Downloading report
+Downloaded espresso report to /var/folders/bn/4wz85j193b36k2zh_rsvzfzm0000gr/T/hyperexecute-run.Y2SgsW/reports/f12a985c-53a8-49ff-81de-0b834cb9a135/report.xml
+Job report downloaded successfully
+Context canceled
+context done and stopping SSE
+Stopping event manager
+                                                          Stopping pipeline gracefully
+Build Link: https://appautomation.lambdatest.com/build?jobid=f12a985c-53a8-49ff-81de-0b834cb9a135
+Quit requested from main goroutine....
+Waiting for the goroutines to exit
+All lifecycle goroutines exited
+main: all goroutines have finished.

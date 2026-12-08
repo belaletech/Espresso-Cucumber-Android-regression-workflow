@@ -1,0 +1,10 @@
+job_id: 8bb4d333-ece9-42cf-8050-8fd68f84affd
+shard_ids (task ids): HYPL-2425799-1796656421906836356RJV, HYPL-2425799-1796656421911971557MGI
+job_status: PASSED  cli_exit_code: 
+tests in HyperExecute report: 4  passed: 4  not passed: 0
+  shard HYPL-2425799-1796656421911971557MGI: 2 tests
+    passed	com.example.regdemo.espresso.CheckoutEspressoTest > checkoutWithEmptyCart	pixel 8 14
+    passed	com.example.regdemo.espresso.CheckoutEspressoTest > checkoutWithOneItem	pixel 8 14
+  shard HYPL-2425799-1796656421906836356RJV: 2 tests
+    passed	com.example.regdemo.espresso.LoginEspressoTest > invalidLoginShowsError	pixel 8 14
+    passed	com.example.regdemo.espresso.LoginEspressoTest > validLoginShowsWelcome	pixel 8 14

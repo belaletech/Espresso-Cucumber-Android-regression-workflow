@@ -1,0 +1,7 @@
+job_id: b05b1b66-7ebb-409c-a06d-7bcf15787777
+shard_ids (task ids): HYPL-2425799-1796656606607367496QHF
+job_status: PASSED  cli_exit_code: 0
+tests in HyperExecute report: 2  passed: 2  not passed: 0
+  shard HYPL-2425799-1796656606607367496QHF: 2 tests
+    passed	Duplicate names > Same name 1	pixel 8 14
+    passed	Duplicate names > Same name 2	pixel 8 14

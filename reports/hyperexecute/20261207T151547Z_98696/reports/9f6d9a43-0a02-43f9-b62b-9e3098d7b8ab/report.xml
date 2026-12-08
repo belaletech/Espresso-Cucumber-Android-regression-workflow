@@ -1,0 +1,57 @@
+<testsuites>
+    <testsuite name="Checkout" tests="1" failures="0" timedout="0" errors="0" skipped="0" time="6" timestamp="2026-12-07T15:16:55Z">
+        <properties>
+            <property shard_id="HYPL-2425799-1796656594273527119FQZ"/>
+            <property devicename="pixel 8"/>
+            <property os="Android"/>
+            <property version="14"/>
+        </properties>
+        <testcase name="Ignored item" classname="Checkout" result="passed" test_id="RMAA-AND-2425799-1796656604456929212CKF" time="6.5451" video_url="<redacted>"/>
+    </testsuite>
+    <testsuite name="Login" tests="1" failures="0" timedout="0" errors="0" skipped="0" time="9" timestamp="2026-12-07T15:17:02Z">
+        <properties>
+            <property shard_id="HYPL-2425799-1796656594273527119FQZ"/>
+            <property devicename="pixel 8"/>
+            <property os="Android"/>
+            <property version="14"/>
+        </properties>
+        <testcase name="Login valid" classname="Login" result="passed" test_id="RMAA-AND-2425799-1796656604456967926JPZ" time="8.5799" video_url="<redacted>"/>
+    </testsuite>
+    <testsuite name="Calculator" tests="1" failures="0" timedout="0" errors="0" skipped="0" time="5" timestamp="2026-12-07T15:16:48Z">
+        <properties>
+            <property shard_id="HYPL-2425799-1796656594273527119FQZ"/>
+            <property devicename="pixel 8"/>
+            <property os="Android"/>
+            <property version="14"/>
+        </properties>
+        <testcase name="Add numbers 2" classname="Calculator" result="passed" test_id="RMAA-AND-2425799-1796656604456995700GYQ" time="6.592" video_url="<redacted>"/>
+    </testsuite>
+    <testsuite name="Login" tests="1" failures="0" timedout="0" errors="0" skipped="0" time="10" timestamp="2026-12-07T15:17:19Z">
+        <properties>
+            <property shard_id="HYPL-2425799-1796656594268468477SNK"/>
+            <property devicename="pixel 8"/>
+            <property os="Android"/>
+            <property version="14"/>
+        </properties>
+        <testcase name="Login invalid" classname="Login" result="passed" test_id="RMAA-AND-2425799-1796656608222924313RVV" time="9.7641" video_url="<redacted>"/>
+    </testsuite>
+    <testsuite name="Checkout" tests="1" failures="0" timedout="0" errors="0" skipped="0" time="8" timestamp="2026-12-07T15:17:10Z">
+        <properties>
+            <property shard_id="HYPL-2425799-1796656594268468477SNK"/>
+            <property devicename="pixel 8"/>
+            <property os="Android"/>
+            <property version="14"/>
+        </properties>
+        <testcase name="Checkout item" classname="Checkout" result="passed" test_id="RMAA-AND-2425799-1796656608222836788JAB" time="7.633" video_url="<redacted>"/>
+    </testsuite>
+    <testsuite name="Calculator" tests="2" failures="0" timedout="0" errors="0" skipped="0" time="18" timestamp="2026-12-07T15:16:51Z">
+        <properties>
+            <property shard_id="HYPL-2425799-1796656594268468477SNK"/>
+            <property devicename="pixel 8"/>
+            <property os="Android"/>
+            <property version="14"/>
+        </properties>
+        <testcase name="Add numbers 1" classname="Calculator" result="passed" test_id="RMAA-AND-2425799-1796656608222675982JJV" time="9.7342" video_url="<redacted>"/>
+        <testcase name="Add numbers 3" classname="Calculator" result="passed" test_id="RMAA-AND-2425799-1796656608222737199IBM" time="7.652" video_url="<redacted>"/>
+    </testsuite>
+</testsuites>

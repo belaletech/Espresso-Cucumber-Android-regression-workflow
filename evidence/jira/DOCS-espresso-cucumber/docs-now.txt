@@ -1,0 +1,24 @@
+What the live docs say now, per point. Read on 2026-12-08 (IST).
+Page: https://www.testmuai.com/support/docs/espresso-cucumber/  (page dateModified 2026-11-18)
+
+1. Shard ID
+"Download Cucumber Reports > Reports of a HyperExecute job": "Run the HyperExecute CLI with the `--verbose` flag to print the job ID and the shard IDs in the logs."
+Same section: GET /framework/jobs/{jobId}/report/cucumber?shard={shardId}
+Which value is the shard ID ("Task id: HYPL-..."): Not mentioned.
+
+2. "--" separator
+"Filter Scenarios > Filter by tags": "Pass a Cucumber tag expression. You can combine tags with `and`, `or`, `not` and parentheses."
+"--" and per-version tag syntax: Not mentioned.
+
+3. Duplicate scenario names
+Not mentioned.
+
+4. Tag filter inside a custom runner
+"Prerequisites": "A custom runner that extends `CucumberAndroidJUnitRunner` is also supported."
+Whether a tag filter set inside the runner applies: Not mentioned.
+
+5. One build per device
+"Run Cucumber Tests with the REST API > Step 2": example "device": ["Pixel 8-14", "Galaxy S23-13"] and "The response contains the build ID."
+One build (and one build ID) per device: Not mentioned.
+
+Already fixed on the live page: none.

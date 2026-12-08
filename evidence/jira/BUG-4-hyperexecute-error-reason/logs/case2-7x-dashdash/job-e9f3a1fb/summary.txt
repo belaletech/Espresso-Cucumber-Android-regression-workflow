@@ -1,0 +1,9 @@
+job_id: e9f3a1fb-1a2b-48b8-9e7f-e39a3f0f7a88
+shard_ids (task ids): HYPL-2425799-1796659750224750097ASE
+job_status: ERROR  cli_exit_code: 0
+tests in HyperExecute report: no report.xml downloaded
+tests in CLI output: 0
+  log: Job e9f3a1fb-1a2b-48b8-9e7f-e39a3f0f7a88 has  ERROR
+  log: 2026-12-07T21:38:44+05:30    error    ERR::JOB::STS     Job error!
+  log: Status:  ERROR
+  log: ERROR
